@@ -1,13 +1,58 @@
-<section class="relative pt-24 pb-12 lg:pt-40 lg:pb-24 bg-gradient-to-b from-white to-gray-50">
-  <div class="container mx-auto px-4">
-    <div class="flex flex-col lg:flex-row items-center gap-8 lg:gap-12">
-      <div class="lg:w-1/2 text-center lg:text-left">
-        <h1 class="text-3xl sm:text-4xl lg:text-5xl font-bold text-[#3A3A3A] mb-6">Odontologia integrada e personalizada</h1>
-        <p class="text-base sm:text-lg text-gray-600 mb-8">Cuidado completo, tecnologia e conforto para cada paciente.</p>
-        <a href="#contato" class="inline-flex justify-center px-8 py-3 bg-[#3A3A3A] text-white font-semibold rounded-full">Agendar Avaliação</a>
+---
+import { CLINIC } from '../../data/clinic';
+import { CLINIC_IMAGES } from '../../data/estrutura';
+import MediaSlot from '../MediaSlot.astro';
+import WhatsAppCTA from '../WhatsAppCTA.astro';
+import Icon from '../ui/Icon.astro';
+---
+
+<section id="inicio" class="relative overflow-hidden bg-cream pt-10 pb-16 md:pt-16 md:pb-24">
+  <div class="container-assad grid items-center gap-12 lg:grid-cols-2">
+    <div class="animate-on-scroll">
+      <p class="badge mb-5">
+        <Icon name="star" size={14} class="text-gold" />
+        {CLINIC.rating.displayValue} · {CLINIC.rating.count} avaliações no Google
+      </p>
+
+      <p class="eyebrow mb-4">Clínica odontológica particular · Curitiba</p>
+
+      <h1 class="text-[clamp(2.25rem,5vw,3.5rem)] leading-[1.1] font-semibold text-ink">
+        Sua saúde bucal cuidada por especialistas que trabalham juntos
+      </h1>
+
+      <p class="mt-5 max-w-xl text-base leading-relaxed text-body md:text-lg">
+        Ortodontia, implantes, DTM, harmonização orofacial e odontopediatria em um só lugar, com
+        estacionamento próprio e atendimento sem pressa.
+      </p>
+
+      <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+        <WhatsAppCTA label="Agendar avaliação pelo WhatsApp" location="hero" />
+        <a href="#estrutura" class="btn btn-outline">Conhecer a estrutura</a>
       </div>
-      <div class="lg:w-1/2 w-full rounded-2xl bg-gray-200 h-[280px] sm:h-[400px] lg:h-[500px] flex items-center justify-center">
-        <span class="font-bold text-[#3A3A3A]">Imagem principal<br />[Placeholder]</span>
+
+      <p class="mt-4 text-sm text-body/80">Atendimento particular · Estacionamento próprio</p>
+    </div>
+
+    <div class="relative animate-from-right" data-delay="150">
+      <MediaSlot
+        ratio="4/3"
+        ratioMd="4/5"
+        src={CLINIC_IMAGES.recepcao}
+        alt="Recepção da Assad Odontologia e Saúde"
+        label="Recepção"
+        priority
+        sizes="(min-width: 1024px) 45vw, 100vw"
+      />
+
+      <div class="absolute -bottom-8 -left-6 hidden w-40 md:block lg:w-52">
+        <MediaSlot
+          ratio="1/1"
+          src={CLINIC_IMAGES.salaDeEspera}
+          alt="Sala de espera da clínica"
+          label="Sala de espera"
+          sizes="200px"
+          class="border-4 border-cream shadow-card"
+        />
       </div>
     </div>
   </div>

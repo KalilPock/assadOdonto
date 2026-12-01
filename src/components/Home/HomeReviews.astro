@@ -1,0 +1,49 @@
+---
+import { CLINIC } from '../../data/clinic';
+import { REVIEWS } from '../../data/reviews';
+import SectionHeading from '../SectionHeading.astro';
+import ReviewsCarousel from '../ReviewsCarousel.astro';
+import Icon from '../ui/Icon.astro';
+
+const reviews = import.meta.env.PROD ? REVIEWS.filter((review) => !review.pending) : REVIEWS;
+const hasGoogleLink = /^https?:\/\//.test(CLINIC.googleReviewsUrl);
+---
+
+<section id="avaliacoes" class="section bg-sand">
+  <div class="container-assad">
+    <SectionHeading
+      eyebrow="Avaliações"
+      title="O que os pacientes dizem"
+    />
+
+    <div class="flex flex-col items-start gap-3 text-left">
+      <p class="font-serif text-5xl font-semibold text-ink">{CLINIC.rating.displayValue}</p>
+      <div class="flex gap-1 text-gold" aria-label={`${CLINIC.rating.displayValue} de 5 estrelas`}>
+        {Array.from({ length: 5 }).map(() => <Icon name="star" size={20} />)}
+      </div>
+      <p class="text-sm font-medium text-body">{CLINIC.rating.count} avaliações no Google</p>
+
+      {hasGoogleLink && (
+        <a
+          href={CLINIC.googleReviewsUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          data-maps-cta
+          data-event="click_google_maps"
+          data-cta-id="cta-maps-avaliacoes"
+          data-cta-location="final"
+          class="btn btn-outline mt-2 min-h-10 px-5 py-2 text-sm"
+        >
+          <Icon name="external-link" size={16} />
+          Ver todas as avaliações no Google
+        </a>
+      )}
+    </div>
+
+    {reviews.length > 0 && (
+      <div class="mt-12">
+        <ReviewsCarousel reviews={reviews} />
+      </div>
+    )}
+  </div>
+</section>

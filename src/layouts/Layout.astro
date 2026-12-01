@@ -1,94 +1,280 @@
 ---
 import '../styles/global.css';
-import '@fontsource/inter/latin-400.css';
-import '@fontsource/inter/latin-500.css';
-import '@fontsource/inter/latin-600.css';
-import '@fontsource/inter/latin-700.css';
+import { CLINIC } from '../data/clinic';
+import TopBar from '../components/TopBar.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import StickyMobileCTA from '../components/StickyMobileCTA.astro';
+import CookieBanner from '../components/CookieBanner.astro';
 
 interface Props {
-	title: string;
-    description?: string;
+  title: string;
+  description?: string;
+  canonicalPath?: string;
+  ogImage?: string;
+  ogImageAlt?: string;
+  noindex?: boolean;
+  jsonLd?: Record<string, unknown> | Array<Record<string, unknown>>;
+  headerVariant?: 'home' | 'lp';
 }
 
-const { title, description = "Odontologia integrada e especializada." } = Astro.props;
+const {
+  title,
+  description = 'Clínica odontológica particular em Curitiba com especialistas integrados, estacionamento próprio e cuidado completo para toda a família. Agende sua avaliação.',
+  canonicalPath = Astro.url.pathname,
+  ogImage = '/og-assad.jpg',
+  ogImageAlt = 'Assad Odontologia e Saúde — Clínica odontológica em Curitiba',
+  noindex = false,
+  jsonLd,
+  headerVariant = 'home',
+} = Astro.props;
+
+const navLinks = [
+  { label: 'Especialidades', href: '#especialidades' },
+  { label: 'Equipe', href: '#equipe' },
+  { label: 'Estrutura', href: '#estrutura' },
+  { label: 'Avaliações', href: '#avaliacoes' },
+  { label: 'Dúvidas', href: '#duvidas' },
+];
+
+const baseUrl = Astro.site ?? Astro.url;
+const canonicalUrl = new URL(canonicalPath, baseUrl).toString();
+const ogImageUrl = new URL(ogImage, baseUrl).toString();
+const hasValidGtm =
+  /^GTM-[A-Z0-9]{6,}$/.test(CLINIC.gtmId) && CLINIC.gtmId !== 'GTM-XXXXXXX';
 ---
 
 <!doctype html>
-<html lang="pt-BR" class="scroll-smooth">
-	<head>
-		<meta charset="UTF-8" />
-		<meta name="description" content={description} />
-		<meta name="viewport" content="width=device-width, initial-scale=1" />
-        <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data:;" />
-		<meta name="generator" content={Astro.generator} />
-		<title>{title}</title>
-        <slot name="head" />
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <meta name="robots" content={noindex ? 'noindex, nofollow' : 'index, follow'} />
+    <meta name="generator" content={Astro.generator} />
+    <title>{title}</title>
 
-        <style is:global>
-            :root {
-                --color-primary-gray: #3A3A3A;
-                --color-black: #0D0D0D;
-                --color-white: #FAFAFA;
-                --color-light-gray: #8C8C8C;
-            }
-        </style>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="canonical" href={canonicalUrl} />
 
-	</head>
-	<body class="font-sans antialiased text-[#3A3A3A] bg-white">
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:image" content={ogImageUrl} />
+    <meta property="og:image:alt" content={ogImageAlt} />
+    <meta name="twitter:card" content="summary_large_image" />
 
-		<slot />
+    <!--
+      CSP liberada para:
+      - googletagmanager.com: GTM e preview Tag Assistant
+      - google-analytics.com / analytics.google.com: GA4 via GTM
+      - googleadservices.com / g.doubleclick.net / google.com: Google Ads e Google Maps embed
+      - connect.facebook.net / facebook.com: Meta Pixel via GTM
+    -->
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://connect.facebook.net https://www.googleadservices.com https://googleads.g.doubleclick.net; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: https://www.googletagmanager.com https://*.google-analytics.com https://www.google.com https://www.facebook.com https://*.g.doubleclick.net; connect-src 'self' https://*.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com https://www.facebook.com https://connect.facebook.net https://*.g.doubleclick.net https://www.google.com; frame-src https://www.google.com https://www.googletagmanager.com; media-src 'self';"
+    />
 
-        <script>
-            // Enhanced scroll animation script
-            document.addEventListener('DOMContentLoaded', () => {
-                const observerOptions = {
-                    threshold: 0.1,
-                    rootMargin: '0px 0px -50px 0px'
-                };
+    <script is:inline>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() {
+        window.dataLayer.push(arguments);
+      }
+      gtag('consent', 'default', {
+        ad_storage: 'denied',
+        ad_user_data: 'denied',
+        ad_personalization: 'denied',
+        analytics_storage: 'denied',
+        wait_for_update: 500,
+      });
+      try {
+        var savedConsent = localStorage.getItem('assad_consent');
+        if (savedConsent === 'granted' || savedConsent === 'denied') {
+          gtag('consent', 'update', {
+            ad_storage: savedConsent,
+            ad_user_data: savedConsent,
+            ad_personalization: savedConsent,
+            analytics_storage: savedConsent,
+          });
+        }
+      } catch (e) {}
+    </script>
 
-                const observer = new IntersectionObserver((entries) => {
-                    entries.forEach(entry => {
-                        if (entry.isIntersecting) {
-                            // Handle delay if present
-                            const delay = entry.target.getAttribute('data-delay');
-                            if (delay) {
-                                setTimeout(() => {
-                                    entry.target.classList.remove('opacity-0', 'translate-y-10', 'translate-x-10', '-translate-x-10', 'scale-95');
-                                    entry.target.classList.add('opacity-100', 'translate-y-0', 'translate-x-0', 'scale-100');
-                                }, parseInt(delay));
-                            } else {
-                                entry.target.classList.remove('opacity-0', 'translate-y-10', 'translate-x-10', '-translate-x-10', 'scale-95');
-                                entry.target.classList.add('opacity-100', 'translate-y-0', 'translate-x-0', 'scale-100');
-                            }
-                            observer.unobserve(entry.target);
-                        }
-                    });
-                }, observerOptions);
-
-                // Standard fade up
-                document.querySelectorAll('.animate-on-scroll').forEach((el) => {
-                    el.classList.add('opacity-0', 'translate-y-10', 'transition-all', 'duration-700', 'ease-out');
-                    observer.observe(el);
-                });
-
-                // Fade in from left
-                document.querySelectorAll('.animate-from-left').forEach((el) => {
-                    el.classList.add('opacity-0', '-translate-x-10', 'transition-all', 'duration-700', 'ease-out');
-                    observer.observe(el);
-                });
-
-                // Fade in from right
-                document.querySelectorAll('.animate-from-right').forEach((el) => {
-                    el.classList.add('opacity-0', 'translate-x-10', 'transition-all', 'duration-700', 'ease-out');
-                    observer.observe(el);
-                });
-
-                // Scale up
-                document.querySelectorAll('.animate-scale').forEach((el) => {
-                    el.classList.add('opacity-0', 'scale-95', 'transition-all', 'duration-700', 'ease-out');
-                    observer.observe(el);
-                });
-            });
+    {
+      hasValidGtm && (
+        <script is:inline define:vars={{ gtmId: CLINIC.gtmId }}>
+          (function (w, d, s, l, i) {
+            w[l] = w[l] || [];
+            w[l].push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+            var f = d.getElementsByTagName(s)[0],
+              j = d.createElement(s),
+              dl = l != 'dataLayer' ? '&l=' + l : '';
+            j.async = true;
+            j.src = 'https://www.googletagmanager.com/gtm.js?id=' + i + dl;
+            f.parentNode.insertBefore(j, f);
+          })(window, document, 'script', 'dataLayer', gtmId);
         </script>
-	</body>
+      )
+    }
+
+    <script is:inline>
+      (function persistAttribution() {
+        var keys = [
+          'utm_source',
+          'utm_medium',
+          'utm_campaign',
+          'utm_content',
+          'utm_term',
+          'gclid',
+          'fbclid',
+        ];
+        try {
+          var params = new URLSearchParams(window.location.search);
+          var current = JSON.parse(sessionStorage.getItem('assad_attribution') || '{}');
+          var updated = false;
+          for (var i = 0; i < keys.length; i++) {
+            var val = params.get(keys[i]);
+            if (val) {
+              current[keys[i]] = val;
+              updated = true;
+            }
+          }
+          if (updated) {
+            sessionStorage.setItem('assad_attribution', JSON.stringify(current));
+          }
+        } catch (e) {}
+      })();
+    </script>
+
+    {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
+    <slot name="head" />
+  </head>
+  <body class="flex min-h-screen flex-col">
+    {
+      hasValidGtm && (
+        <noscript>
+          <iframe
+            src={`https://www.googletagmanager.com/ns.html?id=${CLINIC.gtmId}`}
+            height="0"
+            width="0"
+            style="display:none;visibility:hidden"
+          />
+        </noscript>
+      )
+    }
+
+    <TopBar />
+    <Header links={navLinks} variant={headerVariant} />
+
+    <div class="flex-1">
+      <slot />
+    </div>
+
+    <Footer links={navLinks} />
+    <StickyMobileCTA />
+    <CookieBanner />
+
+    <script>
+      import '../scripts/tracking.ts';
+    </script>
+
+    <script>
+      // Enhanced scroll animation script
+      document.addEventListener('DOMContentLoaded', () => {
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+        const observerOptions = {
+          threshold: 0.1,
+          rootMargin: '0px 0px -50px 0px',
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              const delay = entry.target.getAttribute('data-delay');
+              if (delay) {
+                setTimeout(() => {
+                  entry.target.classList.remove(
+                    'opacity-0',
+                    'translate-y-10',
+                    'translate-x-10',
+                    '-translate-x-10',
+                    'scale-95',
+                  );
+                  entry.target.classList.add(
+                    'opacity-100',
+                    'translate-y-0',
+                    'translate-x-0',
+                    'scale-100',
+                  );
+                }, parseInt(delay));
+              } else {
+                entry.target.classList.remove(
+                  'opacity-0',
+                  'translate-y-10',
+                  'translate-x-10',
+                  '-translate-x-10',
+                  'scale-95',
+                );
+                entry.target.classList.add(
+                  'opacity-100',
+                  'translate-y-0',
+                  'translate-x-0',
+                  'scale-100',
+                );
+              }
+              observer.unobserve(entry.target);
+            }
+          });
+        }, observerOptions);
+
+        document.querySelectorAll('.animate-on-scroll').forEach((el) => {
+          el.classList.add(
+            'opacity-0',
+            'translate-y-10',
+            'transition-all',
+            'duration-700',
+            'ease-out',
+          );
+          observer.observe(el);
+        });
+
+        document.querySelectorAll('.animate-from-left').forEach((el) => {
+          el.classList.add(
+            'opacity-0',
+            '-translate-x-10',
+            'transition-all',
+            'duration-700',
+            'ease-out',
+          );
+          observer.observe(el);
+        });
+
+        document.querySelectorAll('.animate-from-right').forEach((el) => {
+          el.classList.add(
+            'opacity-0',
+            'translate-x-10',
+            'transition-all',
+            'duration-700',
+            'ease-out',
+          );
+          observer.observe(el);
+        });
+
+        document.querySelectorAll('.animate-scale').forEach((el) => {
+          el.classList.add(
+            'opacity-0',
+            'scale-95',
+            'transition-all',
+            'duration-700',
+            'ease-out',
+          );
+          observer.observe(el);
+        });
+      });
+    </script>
+  </body>
 </html>

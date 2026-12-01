@@ -1,15 +1,123 @@
 ---
+import { CLINIC } from '../data/clinic';
+import WhatsAppCTA from './WhatsAppCTA.astro';
+import Icon from './ui/Icon.astro';
+
 interface Props {
   links?: Array<{ label: string; href: string }>;
+  variant?: 'home' | 'lp';
 }
 
-const { links = [] } = Astro.props;
+const { links = [], variant = 'home' } = Astro.props;
+
+const isHome = Astro.url.pathname === '/';
+const isLp = variant === 'lp';
+const resolve = (href: string) => (href.startsWith('#') && !isHome ? `/${href}` : href);
 ---
-<header class="fixed z-50 w-full bg-[#3A3A3A]/95 text-white shadow-sm">
-  <div class="container mx-auto flex items-center justify-between px-4 py-4">
-    <a href="/" class="font-bold">CLÍNICA</a>
-    <nav class="hidden items-center gap-6 md:flex">
-      {links.map((link) => <a href={link.href} class="hover:text-gray-200">{link.label}</a>)}
-    </nav>
+
+<header class="sticky top-0 z-40 border-b border-line/70 bg-cream/90 backdrop-blur-md">
+  <div class="container-assad flex items-center justify-between gap-4 py-3">
+    <a href="/" class="flex items-center gap-3" aria-label={`${CLINIC.name} — página inicial`}>
+      <img src="/logo-mark.svg" alt="" width="40" height="40" class="h-10 w-10" />
+      <span class="flex flex-col leading-none">
+        <span class="font-serif text-lg font-semibold text-ink">Assad</span>
+        <span class="mt-1 text-[10px] font-semibold uppercase tracking-[0.18em] text-gold-strong">
+          Odontologia e Saúde
+        </span>
+      </span>
+    </a>
+
+    {
+      !isLp && (
+        <nav class="hidden items-center gap-6 lg:flex" aria-label="Navegação principal">
+          {links.map((link) => (
+            <a
+              href={resolve(link.href)}
+              class="text-sm font-medium text-body transition-colors hover:text-gold-strong"
+            >
+              {link.label}
+            </a>
+          ))}
+        </nav>
+      )
+    }
+
+    <div class="flex items-center gap-2">
+      <div class="hidden sm:block">
+        <WhatsAppCTA label="Agendar" location="header" class="min-h-10 px-5 py-2 text-sm" />
+      </div>
+
+      {
+        !isLp && (
+          <button
+            type="button"
+            id="menu-toggle"
+            class="inline-flex h-11 w-11 items-center justify-center rounded-md border border-line text-ink lg:hidden"
+            aria-controls="mobile-menu"
+            aria-expanded="false"
+            aria-label="Abrir menu"
+          >
+            <span data-menu-icon="open">
+              <Icon name="menu" size={24} />
+            </span>
+            <span data-menu-icon="close" class="hidden">
+              <Icon name="x" size={24} />
+            </span>
+          </button>
+        )
+      }
+    </div>
   </div>
+
+  {
+    !isLp && (
+      <div id="mobile-menu" hidden class="border-t border-line bg-cream lg:hidden">
+        <nav class="container-assad flex flex-col gap-1 py-4" aria-label="Navegação mobile">
+          {links.map((link) => (
+            <a
+              href={resolve(link.href)}
+              class="rounded-md px-2 py-2.5 text-base font-medium text-body transition-colors hover:bg-sand hover:text-espresso"
+            >
+              {link.label}
+            </a>
+          ))}
+          <div class="mt-3">
+            <WhatsAppCTA label="Agendar no WhatsApp" location="header" class="w-full" />
+          </div>
+        </nav>
+      </div>
+    )
+  }
 </header>
+
+<script is:inline>
+  (function initMobileMenu() {
+    var toggle = document.getElementById('menu-toggle');
+    var menu = document.getElementById('mobile-menu');
+    if (!toggle || !menu) return;
+
+    function setOpen(open) {
+      toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+      toggle.setAttribute('aria-label', open ? 'Fechar menu' : 'Abrir menu');
+      menu.hidden = !open;
+      var openIcon = toggle.querySelector('[data-menu-icon="open"]');
+      var closeIcon = toggle.querySelector('[data-menu-icon="close"]');
+      if (openIcon) openIcon.classList.toggle('hidden', open);
+      if (closeIcon) closeIcon.classList.toggle('hidden', !open);
+    }
+
+    toggle.addEventListener('click', function () {
+      setOpen(toggle.getAttribute('aria-expanded') !== 'true');
+    });
+
+    menu.querySelectorAll('a').forEach(function (link) {
+      link.addEventListener('click', function () {
+        setOpen(false);
+      });
+    });
+
+    document.addEventListener('keydown', function (event) {
+      if (event.key === 'Escape') setOpen(false);
+    });
+  })();
+</script>

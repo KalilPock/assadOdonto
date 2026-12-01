@@ -1,0 +1,35 @@
+---
+import WhatsAppCTA from './WhatsAppCTA.astro';
+---
+
+<div
+  id="sticky-mobile-cta"
+  class="fixed inset-x-0 z-40 translate-y-full px-3 pb-3 pt-2 transition-transform duration-300 motion-reduce:transition-none md:hidden"
+  style="bottom: var(--cookie-h, 0px);"
+>
+  <WhatsAppCTA
+    label="Agendar no WhatsApp"
+    location="sticky_mobile"
+    class="w-full shadow-card"
+  />
+</div>
+
+<script is:inline>
+  (function initStickyCta() {
+    var bar = document.getElementById('sticky-mobile-cta');
+    if (!bar) return;
+
+    var shown = false;
+
+    function update() {
+      var shouldShow = window.scrollY > 400;
+      if (shouldShow === shown) return;
+      shown = shouldShow;
+      bar.classList.toggle('translate-y-full', !shouldShow);
+      bar.classList.toggle('translate-y-0', shouldShow);
+    }
+
+    update();
+    window.addEventListener('scroll', update, { passive: true });
+  })();
+</script>

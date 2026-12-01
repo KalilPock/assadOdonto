@@ -7,8 +7,13 @@ import sitemap from '@astrojs/sitemap';
 
 // https://astro.build/config
 export default defineConfig({
+  site: 'https://assadodontologia.com.br',
   vite: {
-    plugins: [tailwindcss()]
+    plugins: [tailwindcss()],
   },
-  integrations: [sitemap()]
+  integrations: [
+    sitemap({
+      filter: (page) => !page.endsWith('/404') && !page.endsWith('/404/'),
+    }),
+  ],
 });

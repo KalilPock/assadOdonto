@@ -1,0 +1,59 @@
+---
+import { buildWhatsAppUrl, WHATSAPP_MESSAGES } from '../lib/whatsapp';
+import Icon from './ui/Icon.astro';
+
+type CTALocation =
+  | 'header'
+  | 'hero'
+  | 'card'
+  | 'estrutura'
+  | 'faq'
+  | 'final'
+  | 'sticky_mobile'
+  | 'footer';
+
+interface Props {
+  label: string;
+  location: CTALocation;
+  specialty?: string;
+  eventName?: string;
+  ctaId?: string;
+  message?: string;
+  variant?: 'primary' | 'outline' | 'outline-dark';
+  showIcon?: boolean;
+  class?: string;
+}
+
+const {
+  label,
+  location,
+  specialty = 'home',
+  eventName = 'click_whatsapp_home',
+  ctaId = 'cta-wa-home',
+  message = WHATSAPP_MESSAGES.home,
+  variant = 'primary',
+  showIcon = true,
+  class: className = '',
+} = Astro.props;
+
+const variantClasses = {
+  primary: 'btn btn-primary',
+  outline: 'btn btn-outline',
+  'outline-dark': 'btn btn-outline-dark',
+}[variant];
+---
+
+<a
+  href={buildWhatsAppUrl(message)}
+  target="_blank"
+  rel="noopener noreferrer"
+  data-wa-cta
+  data-event={eventName}
+  data-specialty={specialty}
+  data-cta-id={ctaId}
+  data-cta-location={location}
+  class:list={[variantClasses, className]}
+>
+  {showIcon && <Icon name="whatsapp" size={18} />}
+  <span>{label}</span>
+</a>

@@ -1,0 +1,586 @@
+# PLAN.md — Landing Page Assad Odontologia e Saúde
+
+> Plano de execução para agente de código (OpenCode). Stack: Astro 5 + Tailwind CSS v4 (`@tailwindcss/vite`) + TypeScript strict. Fonte da verdade do cliente: `Briefing_Tecnico_Desenvolvedor_Site_Assad_Odontologia.docx` (Lumark & Co., v1.0, nov/2026).
+
+---
+
+## 0. Regras globais para o agente (leia antes de CADA etapa)
+
+1. Leia `AGENTS.md` e este arquivo. Execute **uma etapa por vez**, na ordem da seção 6. Ao terminar, rode `npm run build`, liste os arquivos alterados e **pare** para aprovação.
+2. **Escopo deste plano:** Home (`/`), `/politica-de-privacidade` e `/404`. As 5 landing pages (`/dtm-bruxismo`, `/implantes-periodontia`, `/ortodontia`, `/harmonizacao-orofacial`, `/odontopediatria`) ficam para outro plano, mas `WhatsAppCTA`, `Header` (prop `variant`) e `Footer` já nascem prontos para elas.
+3. **Nunca invente dados do cliente** (telefone, endereço, CEP, CRO, horários, depoimentos, valores). Use os placeholders `[PREENCHER]` centralizados em `src/data/clinic.ts`.
+4. **Nunca use Lorem Ipsum.** Todo texto vem da seção 3 deste plano.
+5. **Termos proibidos** em qualquer texto, `alt`, meta tag ou schema: "grátis", "gratuito", "promoção", "desconto", "orçamento", tabela de preços, promessa de cura ou de resultado garantido.
+6. **Dependências:** só adicione `@fontsource/playfair-display` e `@fontsource/plus-jakarta-sans`. Nada de jQuery, Slick, FontAwesome ou CDN. Nenhum script de terceiros no código: GA4, Meta Pixel e Google Ads entram **somente via GTM**.
+7. **Antes de editar um arquivo existente, leia-o** e preserve o que for reaproveitável (estrutura, classes, animações `.animate-on-scroll` etc.).
+8. **Mobile-first** desde o CSS base. Um único `<h1>` por rota. HTML semântico (`header`, `main`, `section`, `article`, `footer`).
+9. Mantenha as convenções do `AGENTS.md`: links de âncora `#secao` na home e `/#secao` em subpáginas; UI em pt-BR; animações de scroll via `IntersectionObserver` do `Layout.astro`.
+10. Respeite `prefers-reduced-motion` em qualquer animação nova.
+
+---
+
+## 1. Tokens de Design (Tailwind v4)
+
+### 1.1 Cores
+
+| Token Tailwind | Hex | Uso |
+|---|---|---|
+| `cream` | `#FAF8F4` | Fundo principal (off-white arquitetônico) |
+| `sand` | `#F2EDE4` | Seções alternadas, badges, FAQ |
+| `graphite` | `#1E1E1E` | Top bar, CTA final, rodapé; também texto de títulos |
+| `gold` | `#B58932` | Marca: ícones, estrelas, detalhes, bordas de destaque. **Não usar como fundo de botão com texto branco** (contraste ~3,2:1) |
+| `gold-strong` | `#8F691F` | Fundo do botão primário com texto branco (contraste ~5:1, AA) e texto de eyebrow |
+| `espresso` | `#4A3728` | Hover do botão primário, texto de ênfase |
+| `ink` | `#1E1E1E` | Texto de títulos |
+| `body` | `#555555` | Texto corrido (~7:1 sobre `cream`) |
+| `line` | `#E2DACB` | Bordas sutis de cards, divisórias |
+
+> O briefing sugere `#B58932` no botão. Pelo próprio item de acessibilidade (WCAG AA, 4,5:1), o botão primário usa `gold-strong` (`#8F691F`) com texto branco. `gold` fica para elementos decorativos e texto grande sobre fundo escuro.
+
+### 1.2 Tipografia (self-hosted, compatível com a CSP `font-src 'self'`)
+
+- **Títulos:** Playfair Display, pesos 600 e 700.
+- **Texto/UI:** Plus Jakarta Sans, pesos 400, 500, 600 e 700. Fallback: Inter, `system-ui`.
+- Importar apenas o subset `latin` de cada peso (cobre acentos do português).
+
+| Elemento | Estilo |
+|---|---|
+| H1 | serif 600, `clamp(2.25rem, 5vw, 3.5rem)`, `leading-[1.1]`, `text-ink` |
+| H2 | serif 600, `clamp(1.75rem, 3.5vw, 2.5rem)`, `leading-tight`, `text-ink` |
+| H3 | sans 600, `1.125rem` a `1.25rem`, `text-ink` |
+| Corpo | sans 400, `1rem/1.65`, `text-body` (lead: `1.125rem`) |
+| Eyebrow | sans 600, `text-xs uppercase tracking-[0.14em] text-gold-strong` |
+
+### 1.3 Código base (`src/styles/global.css`)
+
+Mantenha as regras existentes (`.privacy-policy`, animações) e acrescente/ajuste:
+
+```css
+@import "tailwindcss";
+@import "@fontsource/playfair-display/latin-600.css";
+@import "@fontsource/playfair-display/latin-700.css";
+@import "@fontsource/plus-jakarta-sans/latin-400.css";
+@import "@fontsource/plus-jakarta-sans/latin-500.css";
+@import "@fontsource/plus-jakarta-sans/latin-600.css";
+@import "@fontsource/plus-jakarta-sans/latin-700.css";
+
+@theme {
+  --color-cream: #FAF8F4;
+  --color-sand: #F2EDE4;
+  --color-graphite: #1E1E1E;
+  --color-gold: #B58932;
+  --color-gold-strong: #8F691F;
+  --color-espresso: #4A3728;
+  --color-ink: #1E1E1E;
+  --color-body: #555555;
+  --color-line: #E2DACB;
+
+  --font-serif: "Playfair Display", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", "Inter", system-ui, sans-serif;
+
+  /* sobrescreve rounded-sm / rounded-md / rounded-full-pill de propósito */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-pill: 9999px;
+
+  --shadow-card: 0 1px 2px rgb(30 30 30 / 0.04), 0 10px 28px -14px rgb(30 30 30 / 0.14);
+}
+
+@utility container-assad {
+  max-width: 1200px;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+  @media (min-width: 768px) { padding-inline: 2rem; }
+}
+
+@layer base {
+  html { scroll-behavior: smooth; scroll-padding-top: 6rem; }
+  body { @apply bg-cream font-sans text-body antialiased; }
+  h1, h2 { @apply font-serif text-ink; }
+  h3, h4 { @apply font-sans font-semibold text-ink; }
+  :focus-visible { outline: 2px solid var(--color-gold-strong); outline-offset: 3px; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+}
+
+@layer components {
+  .btn { @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-pill px-7 py-3.5 text-base font-semibold transition-colors duration-200; }
+  .btn-primary { @apply bg-gold-strong text-white shadow-card hover:bg-espresso; }
+  .btn-outline { @apply border border-gold-strong text-espresso hover:bg-sand; }
+  .btn-outline-dark { @apply border border-white/40 text-white hover:bg-white/10; } /* sobre fundo graphite */
+  .card { @apply rounded-md border border-line bg-white p-6 shadow-card md:p-8; }
+  .card-hover { @apply motion-safe:transition motion-safe:duration-200 motion-safe:hover:-translate-y-0.5 hover:border-gold; }
+  .badge { @apply inline-flex items-center gap-2 rounded-pill bg-sand px-3.5 py-1.5 text-sm font-semibold text-espresso; }
+  .eyebrow { @apply text-xs font-semibold uppercase tracking-[0.14em] text-gold-strong; }
+  .section { @apply py-16 md:py-24; }
+  .media-slot { aspect-ratio: var(--ar); }
+  @media (min-width: 768px) { .media-slot { aspect-ratio: var(--ar-md, var(--ar)); } }
+}
+```
+
+### 1.4 Padrões de componente
+
+- **Botão primário:** pílula, `bg-gold-strong` + texto branco, `min-h-12` (alvo de toque), hover `espresso`, foco visível.
+- **Botão secundário:** contorno `gold-strong`, texto `espresso`; em fundo escuro, `btn-outline-dark`.
+- **Card:** branco, borda `line`, raio 12px, `shadow-card`, hover discreto (sobe 2px e borda `gold`).
+- **Ritmo das seções:** alternar `bg-cream` e `bg-sand`; CTA final e rodapé em `bg-graphite` com texto `white` / `white/80`.
+- **Ícones:** SVG inline (traços estilo Lucide, `stroke-width: 1.75`) em `src/components/ui/Icon.astro`, sem biblioteca nova. Ícones decorativos em `text-gold`.
+
+---
+
+## 2. Mapeamento de Arquivos
+
+### 2.1 Arquivos existentes (editar / reaproveitar)
+
+| Arquivo | Ação | Detalhe |
+|---|---|---|
+| `src/layouts/Layout.astro` | **Editar** | Props de SEO (`title`, `description`, `canonicalPath`, `ogImage`, `noindex`, `jsonLd`); CSP ampliada; Consent Mode v2 + GTM; script de atribuição; `TopBar`, `Footer`, `StickyMobileCTA`, `CookieBanner`; manter o `IntersectionObserver` existente |
+| `src/styles/global.css` | **Editar** | Tokens e utilitários da seção 1.3 |
+| `src/components/Header.astro` | **Editar** | Navbar sticky com `backdrop-blur`; prop `variant="home" \| "lp"` (LP = só logo + CTA); manter prop `links` |
+| `src/components/Footer.astro` | **Editar** | Rodapé legal global (seção 3.12) |
+| `src/components/WhatsAppButton.astro` | **Renomear** (`git mv`) para `StickyMobileCTA.astro` e reescrever | Barra/botão fixo só em `< 768px` após scroll > 400px; atualizar imports |
+| `src/components/Home/HomeHero.astro` | **Editar** | Hero `#inicio` |
+| `src/components/Home/HomeDifferential.astro` | **Editar** | Grid de 4 diferenciais `#diferenciais` |
+| `src/components/Home/HomeSpecialties.astro` | **Editar** | 5 cards `#especialidades` |
+| `src/components/Home/HomeDoctors.astro` | **Editar** | Corpo clínico `#equipe` |
+| `src/components/Home/HomeInfrastructure.astro` | **Editar** | Bento grid `#estrutura` |
+| `src/components/Home/HomeStory.astro` | **Editar** | Vira a Jornada `#como-funciona` (leia antes: se houver texto de "história" aproveitável, relate no fim da etapa, não mantenha na página) |
+| `src/components/Home/HomeBeforeAfter.astro` | **Não importar** | Fora do briefing e sensível pelas normas do CFO/CRO. Manter o arquivo intacto, sem uso, até decisão do cliente |
+| `src/imagensRaio-x/*` | **Reaproveitar** | Miniaturas ilustrativas no passo "Diagnóstico sem pressa" da Jornada (ver 4.4). Não renomear a pasta |
+| `src/pages/index.astro` | **Editar** | Compor as 9 seções na ordem do briefing (2.3) |
+| `src/pages/politica-de-privacidade.astro` | **Editar** | Props de SEO; manter render do `.md` |
+| `src/content/politica-de-privacidade.md` | **Editar** | Cobrir cookies, GTM, GA4, Meta Pixel, Google Ads, redirecionamento ao WhatsApp e direitos LGPD |
+| `astro.config.mjs` | **Editar** | `site` definitivo; filtro do sitemap para excluir `/404` |
+| `public/robots.txt` | **Editar** | `Allow: /` + linha `Sitemap:` com o domínio |
+
+### 2.2 Arquivos novos
+
+| Arquivo | Função |
+|---|---|
+| `src/data/clinic.ts` | Fonte única de dados do cliente (nome, WhatsApp, endereço, CEP, geo, horários, CRO, RT, GTM ID, rating, URL do Maps) com `[PREENCHER]` |
+| `src/data/especialidades.ts`, `equipe.ts`, `estrutura.ts`, `reviews.ts`, `faq.ts` | Conteúdo tipado das seções (textos da seção 3) |
+| `src/lib/whatsapp.ts` | `buildWhatsAppUrl(message)` com `encodeURIComponent` (UTF-8) + tabela de mensagens por rota |
+| `src/lib/schema.ts` | `buildDentistSchema()` a partir de `clinic.ts`, omitindo campos ainda `[PREENCHER]` |
+| `src/scripts/tracking.ts` | Delegação de cliques `[data-wa-cta]` e `[data-maps-cta]` → `dataLayer` |
+| `src/components/TopBar.astro` | Faixa superior 32px `bg-graphite` |
+| `src/components/WhatsAppCTA.astro` | CTA parametrizado único (label, specialty, eventName, ctaId, message, location, variant) |
+| `src/components/MediaSlot.astro` | Foto/vídeo com `aspect-ratio` fixo e placeholder |
+| `src/components/FAQAccordion.astro` | `<details>/<summary>` nativo |
+| `src/components/ReviewsCarousel.astro` | CSS Scroll Snap + setas simples no desktop |
+| `src/components/MapFacade.astro` | Fachada do mapa; iframe só ao clicar |
+| `src/components/CookieBanner.astro` | LGPD + Consent Mode v2 |
+| `src/components/SectionHeading.astro` | Eyebrow + H2 + subtítulo reutilizável |
+| `src/components/ui/Icon.astro` | Ícones SVG inline |
+| `src/components/Home/HomeReviews.astro` | Avaliações `#avaliacoes` |
+| `src/components/Home/HomeFAQ.astro` | Dúvidas `#duvidas` |
+| `src/components/Home/HomeContact.astro` | CTA final + mapa + endereço/horários `#contato` |
+| `src/pages/404.astro` | Página de erro com logo, Home e WhatsApp |
+| `public/_headers` | Headers de segurança (Netlify) |
+| `public/og-assad.jpg` | 1200x630, < 300 KB (**fornecido pelo cliente**) |
+
+### 2.3 Composição de `src/pages/index.astro` (ordem do briefing)
+
+`HomeHero` → `HomeDifferential` → `HomeSpecialties` → `HomeDoctors` → `HomeInfrastructure` → `HomeReviews` → `HomeStory` (Jornada) → `HomeFAQ` → `HomeContact`. O `Footer` vem do `Layout`.
+
+### 2.4 Header (home)
+
+Links: `Especialidades` (`#especialidades`), `Equipe` (`#equipe`), `Estrutura` (`#estrutura`), `Avaliações` (`#avaliacoes`), `Dúvidas` (`#duvidas`). Botão: `WhatsAppCTA` com label "Agendar". Em `variant="lp"`: apenas logo + CTA.
+
+---
+
+## 3. Copy Final por Seção
+
+> Textos prontos. Itens marcados com ⚠️ dependem de confirmação do cliente (lista na seção 7). Não alterar a redação das mensagens de WhatsApp (seção 5.3).
+
+### 3.1 Top Bar
+- Esquerda: `[ENDERECO_RESUMIDO], Curitiba · Estacionamento próprio`
+- Direita (**uma única vez**): `CRO-PR CL-[PREENCHER]`
+
+### 3.2 Hero (`#inicio`)
+- Badge: `4,6 ★ · 51 avaliações no Google`
+- Eyebrow: `Clínica odontológica particular · Curitiba`
+- **H1:** `Sua saúde bucal cuidada por especialistas que trabalham juntos`
+- Subheadline: `Ortodontia, implantes, DTM, harmonização orofacial e odontopediatria em um só lugar, com estacionamento próprio e atendimento sem pressa.`
+- CTA primário: `Agendar avaliação pelo WhatsApp`
+- Link secundário: `Conhecer a estrutura` → `#estrutura`
+- Microcopy abaixo dos botões: `Atendimento particular · Estacionamento próprio`
+
+### 3.3 Diferenciais (`#diferenciais`)
+- Eyebrow: `Por que a Assad` · **H2:** `Cuidado completo, do diagnóstico ao acompanhamento`
+- 1. **Especialidades integradas** — `Ortodontia, implantes, DTM, harmonização e odontopediatria sob o mesmo teto. Os especialistas conversam entre si e planejam o seu caso juntos.`
+- 2. **Estacionamento próprio** — `Chegue com tranquilidade: a clínica conta com estacionamento no local, sem precisar procurar vaga.`
+- 3. **Para todas as gerações** — `Da primeira consulta da criança ao cuidado do adulto e do idoso, a família inteira pode ser atendida no mesmo lugar.`
+- 4. **Diagnóstico aprofundado** — `Antes de indicar qualquer tratamento, investigamos a causa. Exame clínico, imagem e uma escuta atenta orientam cada decisão.`
+
+### 3.4 Especialidades (`#especialidades`)
+- Eyebrow: `Especialidades` · **H2:** `Um especialista para cada necessidade`
+- Subtítulo: `Cada área é conduzida por um profissional dedicado, com planejamento individual e visão integrada do seu caso.`
+- Botão de cada card (WhatsApp): `Agendar avaliação` · Link de cada card: `Saiba mais` (só exibir se `lpReady: true`, pois as LPs ainda não existem)
+
+| Card | Especialista | Texto |
+|---|---|---|
+| DTM e Bruxismo | Dra. Yasmin Abdulla | `Dor na face ao acordar, estalos na mandíbula ou dentes que desgastam durante o sono? Investigamos a origem do problema e indicamos o cuidado adequado ao seu caso.` |
+| Implantes e Periodontia | Dr. Fábio Furquim | `Gengiva e osso saudáveis são a base para mastigar e sorrir com segurança. Planejamos periodontia e implantes de forma integrada.` |
+| Ortodontia | Dr. Rodrigo Assad | `Diagnóstico funcional e planejamento individualizado para crianças e adultos, olhando além do alinhamento dos dentes.` |
+| Harmonização Orofacial | Dra. Márcia Assad | `Abordagem preventiva e natural, que respeita as características e a identidade do seu rosto.` |
+| Odontopediatria | Dra. Márcia Assad | `Consultas acolhedoras e preventivas, no ritmo da criança, para construir desde cedo uma boa relação com o dentista.` |
+
+Rotas dos cards: `/dtm-bruxismo`, `/implantes-periodontia`, `/ortodontia`, `/harmonizacao-orofacial`, `/odontopediatria`.
+
+### 3.5 Corpo Clínico (`#equipe`)
+- Eyebrow: `Corpo clínico` · **H2:** `Profissionais que cuidam de você de forma integrada`
+- Subtítulo: `Quatro especialistas, uma única equipe. Seu caso é discutido em conjunto sempre que necessário.`
+- Cada card: foto 3:4, nome, especialidade, `CRO-PR [PREENCHER]`, mini-bio.
+
+| Profissional | Especialidade | Mini-bio |
+|---|---|---|
+| Dr. Rodrigo Assad | Ortodontia | `Atende crianças e adultos com foco em diagnóstico funcional e em planos de tratamento individualizados.` |
+| Dra. Yasmin Abdulla | DTM e Dor Orofacial | `Dedica-se ao diagnóstico e ao cuidado de DTM, bruxismo e dor orofacial, investigando a origem dos sintomas.` |
+| Dr. Fábio Furquim | Implantes e Periodontia | `Conduz o planejamento integrado de periodontia e implantes dentários, do cuidado com a gengiva à reabilitação.` |
+| Dra. Márcia Assad | Harmonização Orofacial e Odontopediatria | `Atua na harmonização orofacial preventiva e natural e no atendimento odontopediátrico acolhedor.` |
+
+> ⚠️ Acrescentar formação/pós-graduações somente após o cliente enviar as bios aprovadas (campo opcional `bioExtra` em `equipe.ts`).
+
+### 3.6 Estrutura (`#estrutura`)
+- Eyebrow: `Nossa estrutura` · **H2:** `Um espaço pensado para o seu conforto`
+- Subtítulo: `Conheça a clínica por dentro: ambientes reais, organizados para que você seja recebido com calma e atendido com atenção.`
+- Legendas dos slots: `Fachada`, `Recepção`, `Consultório`, `Sala de espera`, `Estacionamento próprio`, `Tour pela clínica` (vídeo).
+- Link abaixo do grid: `Quero conhecer a clínica` (WhatsApp, local `estrutura`).
+
+### 3.7 Avaliações (`#avaliacoes`)
+- Eyebrow: `Avaliações` · **H2:** `O que os pacientes dizem`
+- Selo: `4,6` + 5 estrelas + `51 avaliações no Google`
+- Botão externo: `Ver todas as avaliações no Google` (`rel="noopener noreferrer"`, `target="_blank"`)
+- **Depoimentos:** somente avaliações reais do Google (6 a 8, a enviar pela Lumark). **Proibido inventar.** Ver 4.5.
+
+### 3.8 Jornada (`#como-funciona`)
+- Eyebrow: `Como funciona` · **H2:** `Do primeiro contato ao plano de tratamento`
+- 1. **Escuta ativa** — `Começamos ouvindo você: sua queixa, seu histórico e o que você espera do tratamento.`
+- 2. **Diagnóstico sem pressa** — `Exame clínico e, quando indicado, exames de imagem para entender a causa antes de qualquer indicação.`
+- 3. **Plano integrado** — `Os especialistas planejam juntos e apresentam o caminho por etapas, explicado com clareza para você decidir com segurança.`
+- Layout: horizontal no desktop, vertical no mobile.
+
+### 3.9 FAQ (`#duvidas`)
+- Eyebrow: `Dúvidas frequentes` · **H2:** `Respostas rápidas antes de agendar`
+
+| Pergunta | Resposta |
+|---|---|
+| A clínica atende convênios? | `Nosso atendimento é particular. ⚠️ Se o seu plano oferece reembolso, nossa equipe pode orientar sobre a documentação pelo WhatsApp.` |
+| Existe estacionamento? | `Sim. A clínica possui estacionamento próprio no local, para você chegar e sair com tranquilidade.` |
+| Posso saber os valores antes da avaliação? | `Cada tratamento depende de um diagnóstico individual, por isso os valores só podem ser indicados com segurança após a avaliação com o especialista. Pelo WhatsApp, nossa equipe explica como funciona o atendimento e ajuda a escolher o melhor horário.` |
+| Vocês atendem a família toda? | `Sim. Atendemos crianças, adultos e idosos, com especialistas para cada fase. Nossa equipe ajuda a organizar a agenda da família.` |
+
+- Fechamento: `Ficou com outra dúvida?` + botão `Falar com a equipe` (WhatsApp, local `faq`).
+- Incluir `FAQPage` JSON-LD **não é necessário** nesta fase.
+
+### 3.10 CTA Final + Localização (`#contato`)
+- Faixa `bg-graphite`:
+  - **H2:** `Pronto para cuidar da sua saúde bucal com calma?`
+  - Texto: `Fale com nossa equipe pelo WhatsApp e agende sua avaliação. Atendimento particular, com estacionamento próprio.`
+  - Botão: `Agendar pelo WhatsApp`
+- Bloco Localização:
+  - Eyebrow `Localização` · **H2:** `Onde estamos`
+  - Endereço: `[ENDERECO_COMPLETO] — [CEP] — Curitiba/PR`
+  - Horários: `[HORARIOS_DE_ATENDIMENTO]`
+  - Texto: `Estacionamento próprio no local.`
+  - Botão do mapa (fachada): `Carregar mapa` · Link: `Abrir no Google Maps` (evento `click_google_maps`)
+
+### 3.11 CTAs de WhatsApp (resumo de labels por posição)
+
+| Posição | Label |
+|---|---|
+| Header (home) | `Agendar` |
+| Hero | `Agendar avaliação pelo WhatsApp` |
+| Cards de especialidade | `Agendar avaliação` |
+| Estrutura | `Quero conhecer a clínica` |
+| FAQ | `Falar com a equipe` |
+| CTA final | `Agendar pelo WhatsApp` |
+| Sticky mobile | `Agendar no WhatsApp` |
+| Rodapé | `Falar no WhatsApp` |
+
+### 3.12 Rodapé legal (todas as rotas)
+- Nome: `Assad Odontologia e Saúde`
+- Endereço e horários (de `clinic.ts`)
+- Registro: `CRO-PR CL-[PREENCHER]`
+- Responsável Técnico: `[NOME COMPLETO] — CRO-PR [NÚMERO]`
+- Links: `Política de Privacidade`, âncoras das seções, `Falar no WhatsApp`
+- Aviso: `Os resultados variam de acordo com cada paciente. Todo procedimento é indicado após avaliação clínica.`
+- `© {ano} Assad Odontologia e Saúde. Todos os direitos reservados.`
+
+### 3.13 Cookie Banner
+- Texto: `Usamos cookies para entender como o site é utilizado e melhorar sua experiência. Você pode aceitar ou recusar. Saiba mais na nossa Política de Privacidade.`
+- Botões: `Aceitar` · `Recusar`
+
+### 3.14 Página 404
+- **H1:** `Página não encontrada`
+- Texto: `O endereço que você acessou não existe ou foi movido. Volte para a página inicial ou fale com a nossa equipe.`
+- Botões: `Voltar para a Home` · `Falar no WhatsApp`
+
+---
+
+## 4. Estratégia de Mídia (Assets)
+
+### 4.1 Pastas
+
+```
+src/assets/clinica/   fachada.jpg, recepcao.jpg, consultorio-1.jpg, consultorio-2.jpg,
+                      sala-de-espera.jpg, estacionamento.jpg   (nomes sugeridos; jpg/jpeg/png/webp)
+src/assets/equipe/    rodrigo-assad.jpg, yasmin-abdulla.jpg, fabio-furquim.jpg, marcia-assad.jpg
+src/imagensRaio-x/    (já existe: raio-x.jpg, raio-x2.png, raio-x3.png)
+public/videos/        tour-clinica.mp4 (a enviar)  +  tour-clinica-poster.webp
+public/og-assad.jpg   1200x630, < 300 KB
+```
+
+> Observação: no `find` enviado, a única mídia presente é `src/imagensRaio-x/` e `src/assets/` está vazia. Ao receber as fotos dos consultórios, basta soltá-las em `src/assets/clinica/`. O código usa `import.meta.glob` e **não quebra se um arquivo estiver ausente** (o slot cai no placeholder).
+
+### 4.2 Componente `MediaSlot.astro` (contrato)
+
+Props: `ratio` (ex.: `"4/3"`), `ratioMd?` (ex.: `"4/5"`), `src?: ImageMetadata`, `alt: string`, `label?: string` (texto do placeholder), `priority?: boolean`, `sizes?: string`, `video?: { src: string; poster?: ImageMetadata | string }`, `class?: string`.
+
+Regras:
+- O wrapper recebe `class="media-slot"` e `style="--ar: {ratio}; --ar-md: {ratioMd}"`, **reservando o espaço antes do carregamento (CLS = 0)**.
+- Com `src`: `<Image>` de `astro:assets`, `width`/`height` explícitos, `widths=[400, 800, 1200]`, `format="webp"`, `class="h-full w-full object-cover"`. `priority` → `loading="eager"` + `fetchpriority="high"`; demais → `loading="lazy"` + `decoding="async"`.
+- Sem `src` e sem `video`: placeholder `bg-sand` com borda `line`, ícone de câmera `text-gold` e `label`, com `data-media-slot="empty"`.
+- Com `video`: `<video controls playsinline preload="none" poster=...>`. **Sem autoplay.** O poster é a imagem carregada na renderização.
+- Orçamento de peso: Hero < 180 KB; demais < 80 KB (otimizar na origem).
+
+### 4.3 Mapa de slots
+
+| Slot | Seção | Ratio mobile / desktop | Prioridade | Fonte | Status |
+|---|---|---|---|---|---|
+| Hero principal (fachada + recepção) | Hero | `4/3` / `4/5` | `eager` + `fetchpriority=high` | `clinica/fachada` (+ `recepcao` como detalhe sobreposto, `1/1`) | Fotos dos consultórios disponíveis |
+| Bento 1 (grande) | Estrutura | `4/3` / `4/3` | lazy | `clinica/recepcao` | Disponível |
+| Bento 2 | Estrutura | `1/1` / `1/1` | lazy | `clinica/consultorio-1` | Disponível |
+| Bento 3 | Estrutura | `1/1` / `1/1` | lazy | `clinica/consultorio-2` | Disponível |
+| Bento 4 | Estrutura | `4/3` / `16/10` | lazy | `clinica/sala-de-espera` | Disponível |
+| Bento 5 | Estrutura | `4/3` / `16/10` | lazy | `clinica/estacionamento` | Disponível |
+| Tour em vídeo | Estrutura | `16/9` / `16/9` | lazy, `preload="none"` | `public/videos/tour-clinica.mp4` | **Placeholder: cliente vai enviar** |
+| Retrato de cada doutor (x4) | Corpo clínico | `3/4` / `3/4` | lazy | `equipe/{slug}` | **Placeholder: cliente vai enviar** |
+| Miniaturas de raio-x (x3) | Jornada, passo 2 | `4/3` / `4/3` | lazy | `src/imagensRaio-x/*` | Disponível (ver 4.4) |
+| Fachada do mapa | Contato | `16/10` / `21/9` | lazy | Placeholder CSS (sem imagem externa) | Sem foto |
+| OG image | `<head>` | `1200x630` | n/a | `public/og-assad.jpg` | **Cliente vai enviar** |
+
+Layout do bento (`#estrutura`): mobile em coluna única; `md` em grid de 3 colunas com o Bento 1 ocupando 2 colunas e o vídeo em linha inteira (`col-span-3`). Slot sem mídia renderiza placeholder com o mesmo ratio.
+
+Padrão de leitura em `src/data/estrutura.ts`:
+
+```ts
+const files = import.meta.glob('../assets/clinica/*.{jpg,jpeg,png,webp}', { eager: true, import: 'default' });
+// resolve por nome: files['../assets/clinica/fachada.jpg'] ?? undefined  → undefined cai no placeholder
+```
+
+### 4.4 Raio-x (cuidados)
+- Usar as 3 imagens apenas como ilustração do exame de imagem, `alt` genérico: `Exemplo de exame radiográfico usado na etapa de diagnóstico.`
+- Sem legenda que sugira resultado, "antes e depois" ou paciente real.
+- ⚠️ Confirmar com o cliente que as imagens não contêm dados identificáveis e que há autorização de uso. Se não houver, **omitir** a faixa de miniaturas.
+
+### 4.5 Avaliações reais (estratégia de dados)
+- `src/data/reviews.ts` exporta `{ author, rating, text, pending?: boolean }[]`.
+- Enquanto o cliente não enviar as avaliações, manter até 3 itens com `pending: true` e texto `[DEPOIMENTO REAL PENDENTE]`. O componente **filtra `pending` quando `import.meta.env.PROD`** e, se a lista ficar vazia, mostra apenas o selo 4,6 + botão para o Google.
+- Nunca preencher com texto inventado.
+
+---
+
+## 5. SEO e Conversão
+
+### 5.1 Meta tags por rota
+
+| Rota | `<title>` | `<meta name="description">` | Robots |
+|---|---|---|---|
+| `/` | `Assad Odontologia e Saúde | Dentista Particular em Curitiba` | `Clínica odontológica particular em Curitiba com especialistas integrados, estacionamento próprio e cuidado completo para toda a família. Agende sua avaliação.` | index, follow |
+| `/politica-de-privacidade` | `Política de Privacidade | Assad Odontologia e Saúde` | `Saiba como a Assad Odontologia e Saúde trata seus dados pessoais, cookies e o redirecionamento ao WhatsApp, em conformidade com a LGPD.` | index, follow |
+| `/404` | `Página não encontrada | Assad Odontologia e Saúde` | `A página que você procura não foi encontrada.` | **noindex** |
+
+Todas as páginas: `<link rel="canonical">` absoluto (via `Astro.site`), `og:title`, `og:description`, `og:type="website"`, `og:url`, `og:locale="pt_BR"`, `og:image` (`/og-assad.jpg`, 1200x630), `og:image:alt`, `twitter:card="summary_large_image"`. `<html lang="pt-BR">` já existe.
+
+> Títulos e descrições das LPs estão na seção 05 do briefing e serão usados no plano das LPs.
+
+### 5.2 Schema.org (`Dentist`) — só na Home
+
+Gerado por `src/lib/schema.ts`, injetado em `<script type="application/ld+json">` no `<head>`:
+
+```ts
+{
+  "@context": "https://schema.org",
+  "@type": "Dentist",
+  "name": "Assad Odontologia e Saúde",
+  "url": "https://[DOMINIO_OFICIAL]",
+  "image": "https://[DOMINIO_OFICIAL]/og-assad.jpg",
+  "telephone": "+55-41-[TELEFONE]",
+  "priceRange": "$$$",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "[ENDERECO_COMPLETO]",
+    "addressLocality": "Curitiba",
+    "addressRegion": "PR",
+    "postalCode": "[CEP]",
+    "addressCountry": "BR"
+  },
+  "geo": { "@type": "GeoCoordinates", "latitude": "[LATITUDE]", "longitude": "[LONGITUDE]" },
+  "aggregateRating": { "@type": "AggregateRating", "ratingValue": "4.6", "reviewCount": "51" },
+  "amenityFeature": [{ "@type": "LocationFeatureSpecification", "name": "Estacionamento próprio", "value": true }],
+  "medicalSpecialty": ["Orthodontics", "Periodontics", "Prosthodontics", "PediatricDentistry"]
+}
+```
+
+- A função **omite** qualquer campo cujo valor ainda contenha `[`, para nunca publicar placeholder. Quando os horários chegarem, adicionar `openingHoursSpecification`.
+- Manter `aggregateRating` igual ao perfil do Google (4,6 / 51) e atualizar quando mudar. Validar no Rich Results Test: o Google pode ignorar avaliação própria em `LocalBusiness`, o que não gera erro.
+
+### 5.3 WhatsApp: links com mensagem pré-preenchida
+
+Padrão: `https://wa.me/{WHATSAPP}?text={encodeURIComponent(mensagem)}`, com `target="_blank"` e `rel="noopener noreferrer"`. `{WHATSAPP}` = `5541XXXXXXXXX` vindo de `clinic.ts`. **Não anexar UTMs à mensagem** (as frases servem de gatilho para rastreadores como Tintim/CRM).
+
+| Onde | `eventName` | `data-cta-id` | Mensagem (exata) |
+|---|---|---|---|
+| Home: Header / Hero / CTA final / Sticky / Rodapé | `click_whatsapp_home` | `cta-wa-home` | `Olá! Vim pelo site da Assad Odontologia e gostaria de agendar uma avaliação.` |
+| Home: cards de especialidade ⚠️ | `click_whatsapp_home` | `cta-wa-home` | `Olá! Vim pelo site da Assad Odontologia e gostaria de agendar uma avaliação em {Especialidade} com {Profissional}.` (ex.: `...em DTM e Bruxismo com a Dra. Yasmin.`) |
+| LP `/dtm-bruxismo` (futuro) | `click_whatsapp_dtm` | `cta-wa-dtm` | `Olá! Vim pela página de DTM e Bruxismo e gostaria de agendar uma avaliação com a Dra. Yasmin.` |
+| LP `/implantes-periodontia` (futuro) | `click_whatsapp_implantes` | `cta-wa-implantes` | `Olá! Vim pela página de Implantes e Periodontia e gostaria de agendar um planejamento com o Dr. Fábio.` |
+| LP `/ortodontia` (futuro) | `click_whatsapp_ortodontia` | `cta-wa-ortodontia` | `Olá! Vim pela página de Ortodontia e gostaria de agendar uma avaliação com o Dr. Rodrigo.` |
+| LP `/harmonizacao-orofacial` (futuro) | `click_whatsapp_hof` | `cta-wa-hof` | `Olá! Vim pela página de Harmonização Orofacial e gostaria de agendar uma avaliação com a Dra. Márcia.` |
+| LP `/odontopediatria` (futuro) | `click_whatsapp_odped` | `cta-wa-odped` | `Olá! Vim pela página de Odontopediatria e gostaria de agendar a consulta preventiva do meu filho com a Dra. Márcia.` |
+| Mapa (qualquer rota) | `click_google_maps` | `cta-maps-rota` | (abre o link do Google Maps) |
+
+Atributos no `<a>`: `data-wa-cta`, `data-event`, `data-specialty`, `data-cta-id`, `data-cta-location` (`header` \| `hero` \| `card` \| `estrutura` \| `faq` \| `final` \| `sticky_mobile` \| `footer`).
+
+### 5.4 Tracking (GTM + dataLayer)
+
+1. **GTM:** snippet do `<head>` o mais alto possível, `<noscript>` logo após `<body>`. Renderizar **somente se** `GTM_ID` casar com `/^GTM-[A-Z0-9]{6,}$/` e não for `GTM-XXXXXXX`. Nada de GA4/Pixel/Ads hardcoded.
+2. **Consent Mode v2:** antes do GTM, `window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments)}` e `gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',wait_for_update:500})`. O `CookieBanner` chama `gtag('consent','update',...)` com `granted`/`denied` e guarda em `localStorage` (`assad_consent`); em visitas seguintes aplica a escolha salva imediatamente.
+3. **Atribuição (inline, `is:inline`, em todas as páginas):** `persistAttribution()` do briefing, salvando `utm_source`, `utm_medium`, `utm_campaign`, `utm_content`, `utm_term`, `gclid`, `fbclid` em `sessionStorage['assad_attribution']` (só sobrescreve quando houver parâmetro novo).
+4. **Clique (`src/scripts/tracking.ts`, importado no Layout, listener único por delegação):**
+
+```ts
+document.addEventListener('click', (e) => {
+  const el = (e.target as Element).closest<HTMLElement>('[data-wa-cta],[data-maps-cta]');
+  if (!el) return;
+  const w = window as any; w.dataLayer = w.dataLayer || [];
+  let utms = {}; try { utms = JSON.parse(sessionStorage.getItem('assad_attribution') || '{}'); } catch {}
+  const isWa = el.hasAttribute('data-wa-cta');
+  w.dataLayer.push({
+    event: isWa ? el.dataset.event : 'click_google_maps',
+    conversion_category: isWa ? 'lead_whatsapp' : 'engagement_local',
+    specialty: el.dataset.specialty ?? 'home',
+    cta_location: el.dataset.ctaLocation,
+    cta_id: el.dataset.ctaId,
+    event_id: 'wa_' + Date.now() + '_' + Math.random().toString(36).slice(2, 8),
+    page_path: location.pathname,
+    ...utms,
+  });
+});
+```
+
+Garantir **1 evento por clique** (sem listeners duplicados por componente) e `event_id` único (deduplicação com a futura CAPI).
+
+### 5.5 CSP (atualizar a `<meta>` do `Layout.astro`)
+
+A CSP atual bloquearia GTM, Google Maps e as tags da Lumark. Substituir por:
+
+```
+default-src 'self';
+script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://connect.facebook.net https://www.googleadservices.com https://googleads.g.doubleclick.net;
+style-src 'self' 'unsafe-inline';
+font-src 'self' data:;
+img-src 'self' data: https://www.googletagmanager.com https://*.google-analytics.com https://www.google.com https://www.facebook.com https://*.g.doubleclick.net;
+connect-src 'self' https://*.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com https://www.facebook.com https://connect.facebook.net https://*.g.doubleclick.net https://www.google.com;
+frame-src https://www.google.com https://www.googletagmanager.com;
+media-src 'self';
+```
+
+Ao validar no Tag Assistant, se aparecer bloqueio de CSP no console, ajustar apenas o domínio bloqueado. Registrar em comentário no Layout o motivo de cada domínio liberado.
+
+### 5.6 Headers de segurança (`public/_headers`)
+
+```
+/*
+  Strict-Transport-Security: max-age=31536000; includeSubDomains
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: SAMEORIGIN
+  Referrer-Policy: strict-origin-when-cross-origin
+/_astro/*
+  Cache-Control: public, max-age=31536000, immutable
+```
+
+### 5.7 Performance e acessibilidade (metas)
+PageSpeed Mobile ≥ 90, LCP < 2,5 s, CLS < 0,1, INP < 200 ms. Todas as `<img>` com `width`/`height`; só Hero eager; mapa em facade; sem iframe síncrono; contraste AA; `aria-label` em botões só de ícone; foco visível; FAQ por teclado; `aria-live` não necessário.
+
+---
+
+## 6. Checklist de Execução (5 etapas)
+
+> Cole no OpenCode, uma etapa por vez: `Execute a Etapa N de docs/PLAN.md (seção 6). Siga as regras da seção 0 e pare ao final para eu aprovar.`
+
+### Etapa 1 — Fundações (tokens, dados, Layout, segurança)
+**Tarefas**
+1. `npm i @fontsource/playfair-display @fontsource/plus-jakarta-sans`; aplicar a seção 1.3 em `src/styles/global.css` (remover imports do `@fontsource/inter` e, ao final, `npm uninstall @fontsource/inter` se nada mais o usar).
+2. Criar `src/data/clinic.ts` com todos os campos em `[PREENCHER]`/`5541000000000`/`GTM-XXXXXXX`, mais rating `4.6` e `51`.
+3. Criar `src/lib/whatsapp.ts` (`buildWhatsAppUrl` + tabela de mensagens da 5.3).
+4. Reescrever `Layout.astro`: props de SEO (5.1), CSP (5.5), Consent Mode + GTM condicional (5.4), script de atribuição, `<slot name="head" />` para JSON-LD, canonical absoluto. Manter o `IntersectionObserver`.
+5. Criar `public/_headers` (5.6); ajustar `astro.config.mjs` (`site`, sitemap excluindo `/404`) e `public/robots.txt`.
+6. Criar `src/scripts/tracking.ts` (5.4) e importá-lo no Layout.
+
+**Pronto quando:** `npm run build` passa; `dist/index.html` contém title, description, canonical, OG e **não** contém GTM (ID ainda placeholder); nenhum `Lorem`.
+**Commit:** `chore: tokens, fontes locais, layout seo, csp e tracking base`
+
+### Etapa 2 — Componentes base
+**Tarefas**
+1. `ui/Icon.astro`, `SectionHeading.astro`, `MediaSlot.astro` (4.2), `WhatsAppCTA.astro` (5.3), `TopBar.astro`.
+2. Editar `Header.astro` (sticky, `backdrop-blur`, `variant`, menu mobile com `<details>` ou botão com `aria-expanded`, sem JS pesado) e `Footer.astro` (3.12).
+3. `git mv WhatsAppButton.astro StickyMobileCTA.astro` e reescrever: `< 768px`, aparece após scroll > 400px (`IntersectionObserver` em sentinela), respeita `--cookie-h`.
+4. `CookieBanner.astro` (3.13): define `--cookie-h` no `<html>` ao exibir e `0` ao fechar; não bloqueia o CTA.
+5. Incluir `TopBar`, `Footer`, `StickyMobileCTA` e `CookieBanner` no Layout.
+
+**Pronto quando:** build passa; Header, Top Bar e Footer aparecem em `/` e `/politica-de-privacidade`; CRO aparece uma vez na Top Bar; o clique em qualquer `WhatsAppCTA` empurra **1** evento no `dataLayer` (testar no console).
+**Commit:** `feat: componentes base (cta whatsapp, mediaslot, header, footer, cookies)`
+
+### Etapa 3 — Home, dobras 1 a 5
+**Tarefas**
+1. Criar `src/data/especialidades.ts`, `equipe.ts`, `estrutura.ts` com a copy da seção 3 (`lpReady: false` em todas as LPs).
+2. Editar `HomeHero`, `HomeDifferential`, `HomeSpecialties`, `HomeDoctors`, `HomeInfrastructure` conforme 3.2 a 3.6 e o mapa de slots 4.3 (Hero com `priority`; `import.meta.glob` das fotos).
+3. Registrar essas 5 seções em `index.astro` (ordem 2.3) com `id` de âncora corretos e animações `.animate-on-scroll`.
+
+**Pronto quando:** build passa; um único `<h1>`; sem overflow horizontal em 360/390/768/1440px; slots vazios mostram placeholder com ratio fixo (sem pulo de layout); cards de especialidade sem link "Saiba mais" enquanto `lpReady` for `false`.
+**Commit:** `feat(home): hero, diferenciais, especialidades, equipe e estrutura`
+
+### Etapa 4 — Home, dobras 6 a 9 + páginas auxiliares
+**Tarefas**
+1. `ReviewsCarousel.astro` + `HomeReviews.astro` + `src/data/reviews.ts` (3.7 e 4.5).
+2. Editar `HomeStory.astro` → Jornada (3.8), com miniaturas de raio-x conforme 4.4.
+3. `FAQAccordion.astro` + `HomeFAQ.astro` + `src/data/faq.ts` (3.9).
+4. `MapFacade.astro` + `HomeContact.astro` (3.10): iframe só ao clicar, `loading="lazy"`, link com `data-maps-cta` e `data-cta-id="cta-maps-rota"`.
+5. Finalizar `index.astro` com as 9 seções; criar `404.astro` (3.14); atualizar `politica-de-privacidade.astro` (props de SEO) e o `.md` (tópicos: dados coletados, cookies, GTM/GA4/Pixel/Google Ads, redirecionamento ao WhatsApp, direitos do titular, contato do controlador `[PREENCHER]`).
+
+**Pronto quando:** build passa; FAQ abre/fecha pelo teclado; nenhum iframe do Google no HTML inicial; `dist/404.html` tem `noindex`; avaliações `pending` não aparecem no build de produção.
+**Commit:** `feat(home): avaliacoes, jornada, faq, contato, 404 e privacidade`
+
+### Etapa 5 — SEO, Schema, QA e performance
+**Tarefas**
+1. `src/lib/schema.ts` (5.2) e injeção do JSON-LD apenas na Home.
+2. Conferir meta tags/OG por rota (5.1) e `og:image` (se `public/og-assad.jpg` ainda não existir, registrar como pendência, sem inventar imagem).
+3. Auditoria automática:
+   - `grep -rniE "lorem|gratuit|grátis|promoç|desconto|orçamento" src dist` → deve retornar vazio.
+   - `grep -rn "\[PREENCHER\]\|\[ENDERECO\|\[CEP\]\|GTM-XXXXXXX\|5541000000000" dist` → listar o que resta (esperado até o cliente enviar os dados) e gerar relatório.
+   - `grep -r 'data-media-slot="empty"' dist` → listar slots ainda sem mídia.
+   - Contar `<h1>` por página (exatamente 1) e confirmar `alt` em todas as `<img>`.
+4. Revisar contraste (texto branco só sobre `gold-strong`/`espresso`/`graphite`), `width`/`height` em imagens, fontes só `latin` e pesos usados.
+5. Gerar `docs/QA.md` espelhando o checklist da seção 9 do briefing (Performance, Responsividade, WhatsApp, GTM, SEO/Schema, DNS/SSL, Conformidade) com o status de cada item e o que depende do cliente.
+
+**Pronto quando:** build passa; relatório da auditoria entregue; `docs/QA.md` criado; nenhuma violação de termos proibidos.
+**Commit:** `feat: schema dentist, auditoria seo e checklist de qa`
+
+---
+
+## 7. Pendências do cliente (bloqueiam o go-live, não o desenvolvimento)
+
+| Insumo | Onde entra |
+|---|---|
+| Número oficial do WhatsApp (`5541XXXXXXXXX`) | `clinic.ts` |
+| ID do container GTM (`GTM-XXXXXXX`) | `clinic.ts` |
+| Endereço completo, CEP, coordenadas, link/embed do Google Maps, horários | `clinic.ts`, Top Bar, Contato, Rodapé, Schema |
+| CRO-PR CL da clínica; nome + CRO-PR do Responsável Técnico; CRO-PR dos 4 doutores | Top Bar, Rodapé, cards de equipe |
+| Fotos dos 4 doutores (3:4), fotos dos consultórios, vídeo do tour, OG image 1200x630, logo SVG | `src/assets`, `public` |
+| 6 a 8 avaliações reais do Google | `reviews.ts` |
+| Domínio oficial e DNS/hospedagem | `astro.config.mjs`, canonical, Schema, sitemap |
+| ⚠️ Confirmar: atendimento por convênio/reembolso (FAQ) | `faq.ts` |
+| ⚠️ Confirmar: mensagem de WhatsApp dos cards da Home (5.3) com a Lumark/Tintim | `especialidades.ts` |
+| ⚠️ Confirmar: uso dos raio-x (sem dados identificáveis, com autorização) e destino do `HomeBeforeAfter` | Jornada |
+| Bios aprovadas dos doutores (formação) | `equipe.ts` (`bioExtra`) |

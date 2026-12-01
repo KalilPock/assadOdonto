@@ -1,37 +1,29 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import Header from '../components/Header.astro';
+import { buildDentistSchema } from '../lib/schema';
 import HomeHero from '../components/Home/HomeHero.astro';
 import HomeDifferential from '../components/Home/HomeDifferential.astro';
-import HomeSpecialties from '../components/Home/HomeSpecialties.astro';
-import HomeDoctors from '../components/Home/HomeDoctors.astro';
-import HomeStory from '../components/Home/HomeStory.astro';
-import HomeBeforeAfter from '../components/Home/HomeBeforeAfter.astro';
 import HomeInfrastructure from '../components/Home/HomeInfrastructure.astro';
-import Footer from '../components/Footer.astro';
-import WhatsAppButton from '../components/WhatsAppButton.astro';
+import HomeSpecialties from '../components/Home/HomeSpecialties.astro';
+import HomeReviews from '../components/Home/HomeReviews.astro';
+import HomeStory from '../components/Home/HomeStory.astro';
+import HomeDoctors from '../components/Home/HomeDoctors.astro';
+import HomeFAQ from '../components/Home/HomeFAQ.astro';
+import HomeContact from '../components/Home/HomeContact.astro';
 
-const navLinks = [
-  { label: 'O Diferencial', href: '#diferencial' },
-  { label: 'Especialidades', href: '#especialidades' },
-  { label: 'Corpo Clínico', href: '#corpo-clinico' },
-  { label: 'Nossa História', href: '#historia' },
-  { label: 'Resultados', href: '#resultados' },
-  { label: 'Infraestrutura', href: '#infraestrutura' },
-];
+const jsonLd = buildDentistSchema();
 ---
 
-<Layout title="Clínica - Odontologia Integrada">
-	<Header links={navLinks} />
+<Layout title="Clínica - Odontologia Integrada" jsonLd={jsonLd}>
 	<main>
 		<HomeHero />
 		<HomeDifferential />
-        <HomeSpecialties />
-        <HomeDoctors />
-        <HomeStory />
-        <HomeBeforeAfter />
-        <HomeInfrastructure />
+		<HomeInfrastructure />
+		<HomeSpecialties />
+		<HomeReviews />
+		<HomeStory />
+		<HomeDoctors />
+		<HomeFAQ />
+		<HomeContact />
 	</main>
-	<Footer />
-    <WhatsAppButton />
 </Layout>

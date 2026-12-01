@@ -1,2 +1,4 @@
 User-agent: *
 Allow: /
+
+Sitemap: https://assadodontologia.com.br/sitemap-index.xml

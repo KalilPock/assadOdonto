@@ -6,6 +6,10 @@ dist/
 # dependencies
 node_modules/
 
+# raw client assets (keep only optimized src/assets/clinica and src/assets/equipe)
+src/assets/ASSAD ODONTOLOGIA/
+src/assets/Fotos Assad Odontologia\ /
+
 # logs
 npm-debug.log*
 yarn-debug.log*

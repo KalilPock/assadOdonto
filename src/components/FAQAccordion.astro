@@ -1,0 +1,28 @@
+---
+import type { FaqItem } from '../../data/faq';
+import Icon from './ui/Icon.astro';
+
+interface Props {
+  items: FaqItem[];
+}
+
+const { items } = Astro.props;
+---
+
+<div class="mx-auto flex max-w-3xl flex-col gap-3">
+  {
+    items.map((item) => (
+      <details class="group card overflow-hidden p-0">
+        <summary class="flex cursor-pointer list-none items-center justify-between gap-4 px-6 py-5 text-left text-base font-semibold text-ink [&::-webkit-details-marker]:hidden">
+          <span>{item.question}</span>
+          <span class="text-gold transition-transform duration-200 group-open:rotate-180">
+            <Icon name="chevron-down" size={20} />
+          </span>
+        </summary>
+        <div class="px-6 pb-5 text-sm leading-relaxed text-body">
+          {item.answer}
+        </div>
+      </details>
+    ))
+  }
+</div>

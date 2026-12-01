@@ -1,0 +1,31 @@
+export const CLINIC = {
+  name: 'Assad Odontologia e Saúde',
+  domain: 'https://assadodontologia.com.br',
+  whatsapp: '5541000000000',
+  phone: '[PREENCHER]',
+  email: '[PREENCHER]',
+  addressShort: '[ENDERECO_RESUMIDO]',
+  addressFull: '[ENDERECO_COMPLETO]',
+  cep: '[CEP]',
+  city: 'Curitiba',
+  state: 'PR',
+  geo: {
+    latitude: '[LATITUDE]',
+    longitude: '[LONGITUDE]',
+  },
+  hours: '[HORARIOS_DE_ATENDIMENTO]',
+  croCl: 'CRO-PR CL-[PREENCHER]',
+  technicalDirector: {
+    name: '[NOME COMPLETO]',
+    cro: 'CRO-PR [NÚMERO]',
+  },
+  gtmId: 'GTM-XXXXXXX',
+  rating: {
+    value: '4.6',
+    displayValue: '4,6',
+    count: '51',
+  },
+  mapsUrl: '[PREENCHER]',
+  mapsEmbedUrl: '[PREENCHER]',
+  googleReviewsUrl: '[PREENCHER]',
+} as const;

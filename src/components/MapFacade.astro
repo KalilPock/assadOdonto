@@ -1,0 +1,80 @@
+---
+import Icon from './ui/Icon.astro';
+
+interface Props {
+  embedUrl?: string;
+  mapsUrl?: string;
+}
+
+const { embedUrl = '', mapsUrl = '' } = Astro.props;
+
+const hasEmbed = /^https?:\/\//.test(embedUrl);
+const hasMapsLink = /^https?:\/\//.test(mapsUrl);
+---
+
+<div>
+  <div
+    id="map-facade"
+    class="media-slot relative w-full overflow-hidden rounded-md border border-white/15 bg-white/5"
+    style="--ar: 16/10; --ar-md: 21/9;"
+  >
+    {
+      hasEmbed ? (
+        <button
+          type="button"
+          id="map-load"
+          data-map-src={embedUrl}
+          class="flex h-full w-full flex-col items-center justify-center gap-2 text-white/80 transition-colors hover:bg-white/10"
+        >
+          <Icon name="map-pin" size={28} class="text-gold" />
+          <span class="text-sm font-semibold">Carregar mapa</span>
+        </button>
+      ) : (
+        <div class="flex h-full w-full flex-col items-center justify-center gap-2 text-white/60">
+          <Icon name="map-pin" size={28} class="text-gold" />
+          <span class="text-sm font-medium">Mapa da clínica</span>
+        </div>
+      )
+    }
+  </div>
+
+  {
+    hasMapsLink && (
+      <a
+        href={mapsUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        data-maps-cta
+        data-event="click_google_maps"
+        data-cta-id="cta-maps-rota"
+        data-cta-location="final"
+        class="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-gold transition-colors hover:text-white"
+      >
+        <Icon name="external-link" size={16} />
+        Abrir no Google Maps
+      </a>
+    )
+  }
+</div>
+
+<script is:inline>
+  (function initMapFacade() {
+    var button = document.getElementById('map-load');
+    var facade = document.getElementById('map-facade');
+    if (!button || !facade) return;
+
+    button.addEventListener('click', function () {
+      var src = button.getAttribute('data-map-src');
+      if (!src) return;
+      var iframe = document.createElement('iframe');
+      iframe.src = src;
+      iframe.title = 'Mapa da localização da clínica';
+      iframe.loading = 'lazy';
+      iframe.className = 'h-full w-full border-0';
+      iframe.setAttribute('allowfullscreen', '');
+      iframe.setAttribute('referrerpolicy', 'no-referrer-when-downgrade');
+      facade.innerHTML = '';
+      facade.appendChild(iframe);
+    });
+  })();
+</script>

@@ -1,0 +1,73 @@
+---
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import Icon from './ui/Icon.astro';
+
+interface Props {
+  ratio: string;
+  ratioMd?: string;
+  src?: ImageMetadata;
+  alt: string;
+  label?: string;
+  priority?: boolean;
+  sizes?: string;
+  video?: {
+    src: string;
+    poster?: ImageMetadata | string;
+  };
+  class?: string;
+}
+
+const {
+  ratio,
+  ratioMd,
+  src,
+  alt,
+  label = alt,
+  priority = false,
+  sizes = '(min-width: 1024px) 50vw, 100vw',
+  video,
+  class: className = '',
+} = Astro.props;
+
+const poster = video?.poster;
+const posterSrc = typeof poster === 'string' ? poster : poster?.src;
+---
+
+<div
+  class:list={['media-slot relative w-full overflow-hidden rounded-md', className]}
+  style={`--ar: ${ratio};${ratioMd ? ` --ar-md: ${ratioMd};` : ''}`}
+  data-media-slot={!src && !video ? 'empty' : undefined}
+>
+  {
+    video ? (
+      <video
+        controls
+        playsinline
+        preload="none"
+        poster={posterSrc}
+        aria-label={alt}
+        class="h-full w-full bg-graphite object-cover"
+      >
+        <source src={video.src} type="video/mp4" />
+      </video>
+    ) : src ? (
+      <Image
+        src={src}
+        alt={alt}
+        widths={[400, 800, 1200]}
+        sizes={sizes}
+        format="webp"
+        loading={priority ? 'eager' : 'lazy'}
+        fetchpriority={priority ? 'high' : undefined}
+        decoding={priority ? 'sync' : 'async'}
+        class="h-full w-full object-cover"
+      />
+    ) : (
+      <div class="flex h-full w-full flex-col items-center justify-center gap-2 border border-line bg-sand p-6 text-center">
+        <Icon name="camera" size={28} class="text-gold" />
+        <span class="text-sm font-medium text-espresso">{label}</span>
+      </div>
+    )
+  }
+</div>

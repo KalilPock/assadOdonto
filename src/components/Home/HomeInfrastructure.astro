@@ -1,14 +1,52 @@
-<section id="infraestrutura" class="py-12 md:py-20 bg-white">
-  <div class="container mx-auto px-4">
-    <div class="text-center max-w-3xl mx-auto mb-10">
-      <h2 class="text-sm font-bold tracking-widest uppercase text-[#3A3A3A] mb-3">Infraestrutura</h2>
-      <h3 class="text-3xl md:text-4xl font-bold text-black mb-4">Tecnologia e conforto</h3>
-      <p class="text-gray-600">[Apresente aqui os ambientes da nova clínica.]</p>
+---
+import { CLINIC_IMAGES, ESTRUTURA_SLOTS, TOUR_VIDEO } from '../../data/estrutura';
+import MediaSlot from '../MediaSlot.astro';
+import SectionHeading from '../SectionHeading.astro';
+import WhatsAppCTA from '../WhatsAppCTA.astro';
+---
+
+<section id="estrutura" class="section bg-graphite text-white">
+  <div class="container-assad">
+    <SectionHeading
+      eyebrow="Nossa estrutura"
+      title="Um espaço pensado para o seu conforto"
+      subtitle="Conheça a clínica por dentro: ambientes reais, organizados para que você seja recebido com calma e atendido com atenção."
+      tone="light"
+    />
+
+    <div class="grid grid-cols-1 gap-4 md:grid-cols-3">
+      {
+        ESTRUTURA_SLOTS.map((slot) => (
+          <div class:list={[slot.span, 'animate-on-scroll']}>
+            <MediaSlot
+              ratio={slot.ratio}
+              ratioMd={slot.ratioMd}
+              src={CLINIC_IMAGES[slot.key]}
+              alt={slot.alt}
+              label={slot.label}
+              sizes="(min-width: 768px) 33vw, 100vw"
+            />
+          </div>
+        ))
+      }
+
+      <div class="md:col-span-3 animate-on-scroll">
+        <MediaSlot
+          ratio="16/9"
+          video={TOUR_VIDEO}
+          alt={TOUR_VIDEO.alt}
+          label={TOUR_VIDEO.label}
+          sizes="(min-width: 768px) 100vw, 100vw"
+        />
+      </div>
     </div>
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-      {[1, 2, 3, 4, 5, 6].map(() => (
-        <div class="h-64 rounded-2xl bg-gray-200 flex items-center justify-center text-[#3A3A3A] font-bold">Imagem da estrutura<br />[Placeholder]</div>
-      ))}
+
+    <div class="mt-10 text-center">
+      <WhatsAppCTA
+        label="Quero conhecer a clínica"
+        location="estrutura"
+        variant="outline-dark"
+      />
     </div>
   </div>
 </section>

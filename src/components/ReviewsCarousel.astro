@@ -1,0 +1,75 @@
+---
+import type { Review } from '../../data/reviews';
+import Icon from './ui/Icon.astro';
+
+interface Props {
+  reviews: Review[];
+}
+
+const { reviews } = Astro.props;
+---
+
+<div class="relative">
+  <div
+    id="reviews-track"
+    class="flex snap-x snap-mandatory gap-4 overflow-x-auto pb-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+  >
+    {
+      reviews.map((review) => (
+        <article class="card w-[85%] shrink-0 snap-start sm:w-[48%] lg:w-[32%]">
+          <div class="flex gap-0.5 text-gold" aria-label={`${review.rating} de 5 estrelas`}>
+            {Array.from({ length: 5 }).map((_, i) => (
+              <Icon name="star" size={16} class={i < review.rating ? 'text-gold' : 'text-line'} />
+            ))}
+          </div>
+          <blockquote class="mt-4 text-sm leading-relaxed text-body">“{review.text}”</blockquote>
+          <p class="mt-4 text-sm font-semibold text-espresso">{review.author}</p>
+        </article>
+      ))
+    }
+  </div>
+
+  {
+    reviews.length > 1 && (
+      <div class="mt-2 flex justify-end gap-2">
+        <button
+          type="button"
+          data-carousel-prev
+          class="inline-flex h-10 w-10 items-center justify-center rounded-pill border border-line bg-white text-espresso transition-colors hover:border-gold hover:text-gold-strong"
+          aria-label="Avaliação anterior"
+        >
+          <Icon name="chevron-left" size={20} />
+        </button>
+        <button
+          type="button"
+          data-carousel-next
+          class="inline-flex h-10 w-10 items-center justify-center rounded-pill border border-line bg-white text-espresso transition-colors hover:border-gold hover:text-gold-strong"
+          aria-label="Próxima avaliação"
+        >
+          <Icon name="chevron-right" size={20} />
+        </button>
+      </div>
+    )
+  }
+</div>
+
+<script is:inline>
+  (function initReviewsCarousel() {
+    var track = document.getElementById('reviews-track');
+    if (!track) return;
+
+    var prev = document.querySelector('[data-carousel-prev]');
+    var next = document.querySelector('[data-carousel-next]');
+    var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var behavior = reduced ? 'auto' : 'smooth';
+
+    function step(direction) {
+      var card = track.querySelector('article');
+      var amount = card ? card.getBoundingClientRect().width + 16 : track.clientWidth * 0.8;
+      track.scrollBy({ left: direction * amount, behavior: behavior });
+    }
+
+    if (prev) prev.addEventListener('click', function () { step(-1); });
+    if (next) next.addEventListener('click', function () { step(1); });
+  })();
+</script>

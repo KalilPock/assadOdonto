@@ -1,0 +1,24 @@
+---
+import { FAQ_ITEMS } from '../../data/faq';
+import FAQAccordion from '../FAQAccordion.astro';
+import SectionHeading from '../SectionHeading.astro';
+import WhatsAppCTA from '../WhatsAppCTA.astro';
+---
+
+<section id="duvidas" class="section bg-cream">
+  <div class="container-assad">
+    <SectionHeading
+      eyebrow="Dúvidas frequentes"
+      title="Respostas rápidas antes de agendar"
+    />
+
+    <FAQAccordion items={FAQ_ITEMS} />
+
+    <div class="mt-10 text-center">
+      <p class="text-base font-semibold text-ink">Ficou com outra dúvida?</p>
+      <div class="mt-4">
+        <WhatsAppCTA label="Falar com a equipe" location="faq" variant="outline" />
+      </div>
+    </div>
+  </div>
+</section>

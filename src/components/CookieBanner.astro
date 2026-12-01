@@ -1,0 +1,71 @@
+<div
+  id="cookie-banner"
+  role="region"
+  aria-label="Aviso de cookies"
+  hidden
+  class="fixed inset-x-0 bottom-0 z-50 border-t border-line bg-cream/95 shadow-card backdrop-blur-md"
+>
+  <div class="container-assad flex flex-col gap-3 py-4 md:flex-row md:items-center md:justify-between">
+    <p class="text-sm leading-relaxed text-body">
+      Usamos cookies para entender como o site é utilizado e melhorar sua experiência. Você pode
+      aceitar ou recusar. Saiba mais na nossa{' '}
+      <a href="/politica-de-privacidade" class="font-semibold text-espresso underline underline-offset-2 hover:text-gold-strong">
+        Política de Privacidade
+      </a>
+      .
+    </p>
+    <div class="flex shrink-0 items-center gap-3">
+      <button type="button" id="cookie-reject" class="btn btn-outline min-h-10 px-5 py-2 text-sm">
+        Recusar
+      </button>
+      <button type="button" id="cookie-accept" class="btn btn-primary min-h-10 px-5 py-2 text-sm">
+        Aceitar
+      </button>
+    </div>
+  </div>
+</div>
+
+<script is:inline>
+  (function initCookieBanner() {
+    var banner = document.getElementById('cookie-banner');
+    if (!banner) return;
+
+    function syncHeight() {
+      var h = banner.hidden ? 0 : banner.offsetHeight;
+      document.documentElement.style.setProperty('--cookie-h', h + 'px');
+    }
+
+    function applyChoice(choice) {
+      try {
+        localStorage.setItem('assad_consent', choice);
+      } catch (e) {}
+      if (typeof window.gtag === 'function') {
+        window.gtag('consent', 'update', {
+          ad_storage: choice,
+          ad_user_data: choice,
+          ad_personalization: choice,
+          analytics_storage: choice,
+        });
+      }
+      banner.hidden = true;
+      syncHeight();
+    }
+
+    try {
+      var saved = localStorage.getItem('assad_consent');
+      if (saved === 'granted' || saved === 'denied') {
+        syncHeight();
+        return;
+      }
+    } catch (e) {}
+
+    banner.hidden = false;
+    syncHeight();
+    window.addEventListener('resize', syncHeight, { passive: true });
+
+    var acceptBtn = document.getElementById('cookie-accept');
+    var rejectBtn = document.getElementById('cookie-reject');
+    if (acceptBtn) acceptBtn.addEventListener('click', function () { applyChoice('granted'); });
+    if (rejectBtn) rejectBtn.addEventListener('click', function () { applyChoice('denied'); });
+  })();
+</script>
