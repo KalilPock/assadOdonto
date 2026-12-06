@@ -1,0 +1,48 @@
+---
+import type { LpContent } from '../../data/lps';
+import SectionHeading from '../SectionHeading.astro';
+import WhatsAppCTA from '../WhatsAppCTA.astro';
+import Icon from '../ui/Icon.astro';
+
+interface Props {
+  lp: LpContent;
+}
+
+const { lp } = Astro.props;
+---
+
+<section id="sintomas" class="section bg-sand">
+  <div class="container-assad">
+    <SectionHeading
+      eyebrow={lp.symptoms.eyebrow}
+      title={lp.symptoms.title}
+      subtitle={lp.symptoms.subtitle}
+    />
+
+    <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      {
+        lp.symptoms.items.map((item, index) => (
+          <article class="card card-hover animate-on-scroll" data-delay={index * 70}>
+            <span class="mb-4 inline-flex h-11 w-11 items-center justify-center rounded-md bg-sand text-gold">
+              <Icon name={item.icon} size={22} />
+            </span>
+            <h3 class="text-lg font-semibold text-ink">{item.title}</h3>
+            <p class="mt-2 text-sm leading-relaxed text-body">{item.text}</p>
+          </article>
+        ))
+      }
+    </div>
+
+    <div class="mt-10 text-center">
+      <WhatsAppCTA
+        label="Agendar avaliação"
+        location="card"
+        message={lp.cta.message}
+        eventName={lp.cta.eventName}
+        ctaId={lp.cta.ctaId}
+        specialty={lp.cta.specialty}
+        variant="outline"
+      />
+    </div>
+  </div>
+</section>

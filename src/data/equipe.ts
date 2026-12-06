@@ -58,3 +58,7 @@ export const EQUIPE: Doctor[] = [
     photo: photo('marcia-assad'),
   },
 ];
+
+export function getDoctor(slug: string): Doctor | undefined {
+  return EQUIPE.find((doctor) => doctor.slug === slug);
+}

@@ -7,7 +7,7 @@
 ## 0. Regras globais para o agente (leia antes de CADA etapa)
 
 1. Leia `AGENTS.md` e este arquivo. Execute **uma etapa por vez**, na ordem da seção 6. Ao terminar, rode `npm run build`, liste os arquivos alterados e **pare** para aprovação.
-2. **Escopo deste plano:** Home (`/`), `/politica-de-privacidade` e `/404`. As 5 landing pages (`/dtm-bruxismo`, `/implantes-periodontia`, `/ortodontia`, `/harmonizacao-orofacial`, `/odontopediatria`) ficam para outro plano, mas `WhatsAppCTA`, `Header` (prop `variant`) e `Footer` já nascem prontos para elas.
+2. **Escopo deste plano:** Home (`/`), `/politica-de-privacidade`, `/404` e as 5 landing pages (`/dtm-bruxismo`, `/implantes-periodontia`, `/ortodontia`, `/harmonizacao-orofacial`, `/odontopediatria`). A partir de dez/2026 o escopo foi ampliado conforme `docs/escopo-lucas.md`; o acompanhamento está na seção 8.
 3. **Nunca invente dados do cliente** (telefone, endereço, CEP, CRO, horários, depoimentos, valores). Use os placeholders `[PREENCHER]` centralizados em `src/data/clinic.ts`.
 4. **Nunca use Lorem Ipsum.** Todo texto vem da seção 3 deste plano.
 5. **Termos proibidos** em qualquer texto, `alt`, meta tag ou schema: "grátis", "gratuito", "promoção", "desconto", "orçamento", tabela de preços, promessa de cura ou de resultado garantido.
@@ -347,14 +347,14 @@ Regras:
 
 | Slot | Seção | Ratio mobile / desktop | Prioridade | Fonte | Status |
 |---|---|---|---|---|---|
-| Hero principal (fachada + recepção) | Hero | `4/3` / `4/5` | `eager` + `fetchpriority=high` | `clinica/fachada` (+ `recepcao` como detalhe sobreposto, `1/1`) | Fotos dos consultórios disponíveis |
-| Bento 1 (grande) | Estrutura | `4/3` / `4/3` | lazy | `clinica/recepcao` | Disponível |
-| Bento 2 | Estrutura | `1/1` / `1/1` | lazy | `clinica/consultorio-1` | Disponível |
-| Bento 3 | Estrutura | `1/1` / `1/1` | lazy | `clinica/consultorio-2` | Disponível |
-| Bento 4 | Estrutura | `4/3` / `16/10` | lazy | `clinica/sala-de-espera` | Disponível |
-| Bento 5 | Estrutura | `4/3` / `16/10` | lazy | `clinica/estacionamento` | Disponível |
-| Tour em vídeo | Estrutura | `16/9` / `16/9` | lazy, `preload="none"` | `public/videos/tour-clinica.mp4` | **Placeholder: cliente vai enviar** |
-| Retrato de cada doutor (x4) | Corpo clínico | `3/4` / `3/4` | lazy | `equipe/{slug}` | **Placeholder: cliente vai enviar** |
+| Hero principal (fachada + recepção) | Hero | `4/3` / `4/5` | `eager` + `fetchpriority=high` | `clinica/fachada` (+ `recepcao` como detalhe sobreposto, `1/1`); fallback `recepcao` + `sala-de-espera` | **Fachada pendente** |
+| Bento 1 (grande) | Estrutura | `4/3` / `4/3` | lazy | `clinica/consultorio-1` | Disponível |
+| Bento 2 | Estrutura | `1/1` / `1/1` | lazy | `clinica/consultorio-2` | Disponível |
+| Bento 3 | Estrutura | `1/1` / `1/1` | lazy | `clinica/consultorio-3` | Disponível |
+| Bento 4 | Estrutura | `4/3` / `16/10` | lazy | `clinica/laboratorio` | Disponível |
+| Bento 5 | Estrutura | `4/3` / `16/10` | lazy | `clinica/estacionamento` | **Foto pendente** |
+| Tour em vídeo | Estrutura | `16/9` / `16/9` | lazy, `preload="none"` | `public/videos/tour-clinica.mp4` | Disponível |
+| Retrato de cada doutor (x4) | Corpo clínico | `3/4` / `3/4` | lazy | `equipe/{slug}` | 3 disponíveis; **Rodrigo pendente** |
 | Miniaturas de raio-x (x3) | Jornada, passo 2 | `4/3` / `4/3` | lazy | `src/imagensRaio-x/*` | Disponível (ver 4.4) |
 | Fachada do mapa | Contato | `16/10` / `21/9` | lazy | Placeholder CSS (sem imagem externa) | Sem foto |
 | OG image | `<head>` | `1200x630` | n/a | `public/og-assad.jpg` | **Cliente vai enviar** |
@@ -584,3 +584,73 @@ PageSpeed Mobile ≥ 90, LCP < 2,5 s, CLS < 0,1, INP < 200 ms. Todas as `<img>` 
 | ⚠️ Confirmar: mensagem de WhatsApp dos cards da Home (5.3) com a Lumark/Tintim | `especialidades.ts` |
 | ⚠️ Confirmar: uso dos raio-x (sem dados identificáveis, com autorização) e destino do `HomeBeforeAfter` | Jornada |
 | Bios aprovadas dos doutores (formação) | `equipe.ts` (`bioExtra`) |
+
+---
+
+## 8. Execução pós-escopo (dez/2026)
+
+> Origem: `docs/escopo-lucas.md` (revisão de 6 dez/2026 contra o Briefing v1.0). Esta seção substitui a antiga divisão “Home neste plano / LPs em outro plano”. Regra: avançar em ordem, rodar `npm run build` ao fim de cada fase e não publicar enquanto a Fase 0 estiver aberta.
+
+### Fase 0 — Insumos e decisões (bloqueia go-live, não o código)
+
+- [ ] **T0.1** Dados oficiais em `src/data/clinic.ts`: WhatsApp `5541XXXXXXXXX`, endereço completo, CEP, coordenadas, horários, CRO-PR CL, nome/CRO do RT, CRO dos 4 especialistas, GTM ID, `mapsUrl`, `mapsEmbedUrl` e `googleReviewsUrl`.
+- [ ] **T0.2** Confirmar com Lumark/Tintim a matriz das mensagens dos cards da Home (mensagem por rota + evento/`cta-id` por rota).
+- [ ] **T0.3** Receber mídias: fachada, estacionamento, foto do Dr. Rodrigo, `public/og-assad.jpg` 1200x630 e 6–8 avaliações reais do Google.
+- [ ] **T0.4** Aprovar a copy das 5 LPs (estrutura na seção 08 do briefing; texto final validado pela Lumark).
+
+### Fase 1 — Correções globais e Home
+
+- [x] **T1.1** `src/pages/index.astro`: título alterado para `Assad Odontologia e Saúde | Dentista Particular em Curitiba` e 9 seções reordenadas.
+- [x] **T1.2** `HomeFAQ` ajustado para `bg-sand` para manter o ritmo cream/sand após a reordenação.
+- [x] **T1.3** `src/data/equipe.ts`: fotos movidas de `src/assets/doutores/` para `src/assets/equipe/` com os slugs esperados; fontes comprimidas para ~100 KB. Dr. Rodrigo segue pendente.
+- [x] **T1.4** `src/data/estrutura.ts`: recepção/sala de espera removidas da Estrutura; incluídos `consultorio-3` e `laboratorio`; `estacionamento` fica como placeholder até a foto chegar.
+- [x] **T1.5** `HomeHero`: usa `fachada` quando existir; fallback `recepcao` + `sala-de-espera` sem repetir a Estrutura.
+- [x] **T1.6** Cards de especialidade: mensagens, eventos e `data-cta-id` alinhados à matriz por rota (`dtm`, `implantes`, `ortodontia`, `hof`, `odped`). O link “Saiba mais” fica para a Fase 2, quando as LPs existirem.
+- [ ] **T1.7** `HomeReviews` + `reviews.ts`: inserir 6–8 avaliações reais e habilitar o link do Google.
+- [ ] **T1.8** `HomeContact` + `MapFacade`: preencher `mapsUrl` e `mapsEmbedUrl` reais.
+- [ ] **T1.9** Preencher dados legais no `TopBar`, `Footer`, `HomeContact` e `Schema`.
+- [ ] **T1.10** Adicionar `public/og-assad.jpg` e validar `og:image`.
+- [x] **T1.11** Validado no build: 1 único `<h1>`, ordem das âncoras correta e título correto.
+- [x] **T1.12** `npm run build` passou após as alterações da Fase 1.
+
+### Fase 2 — Infraestrutura das LPs + 404
+
+- [ ] **T2.1** Criar `src/data/lps.ts` com conteúdo tipado das 5 rotas.
+- [ ] **T2.2** Criar `src/layouts/LpLayout.astro` com `headerVariant="lp"`, SEO/canonical e contexto de CTA.
+- [ ] **T2.3** Criar `src/components/lp/LpHero.astro`, `LpSymptoms.astro`, `LpMethod.astro`, `LpSpecialist.astro`, `LpProof.astro` e `LpFaq.astro`.
+- [ ] **T2.4** Parametrizar `Layout`, `Header`, `Footer` e `StickyMobileCTA` para usar mensagem/evento/`cta-id` da rota.
+- [ ] **T2.5** Criar `src/pages/404.astro` com `noindex`.
+- [ ] **T2.6** Criar as 5 páginas em `src/pages/` consumindo `LpLayout`.
+- [ ] **T2.7** Habilitar `lpReady: true` em `especialidades.ts` e exibir o link “Saiba mais” em todos os cards.
+- [ ] **T2.8** `npm run build` e validação do template.
+
+### Fase 3 — Sprint 1
+
+- [ ] **T3.1** Finalizar `/dtm-bruxismo`.
+- [ ] **T3.2** Finalizar `/implantes-periodontia`.
+- [ ] **T3.3** QA Sprint 1 (build, links, WhatsApp UTF-8, 1 evento por clique, canonical, títulos, responsividade).
+
+### Fase 4 — Sprint 2 e 3
+
+- [ ] **T4.1** Finalizar `/ortodontia`.
+- [ ] **T4.2** Finalizar `/harmonizacao-orofacial`.
+- [ ] **T4.3** Finalizar `/odontopediatria`.
+- [ ] **T4.4** QA das três rotas.
+
+### Fase 5 — Privacidade, tracking e QA final
+
+- [ ] **T5.1** Atualizar `politica-de-privacidade.astro` e reescrever o `.md` com cookies, GTM, GA4, Meta Pixel, Google Ads, redirecionamento ao WhatsApp, bases legais, retenção, direitos e contato do controlador.
+- [ ] **T5.2** Validar GTM + Consent Mode v2 + CSP quando o ID real chegar.
+- [ ] **T5.3** Validar Schema `Dentist`, sitemap sem `/404`, `robots.txt`, `_headers` e canonical em todas as rotas.
+- [ ] **T5.4** Medir PageSpeed/LCP/CLS/INP; revisar contraste, foco, FAQ por teclado e `alt`.
+- [ ] **T5.5** Rodar auditorias de termos proibidos, placeholders, `<h1>` e slots vazios.
+- [ ] **T5.6** Gerar `docs/QA.md`.
+- [ ] **T5.7** Go-live: domínio, DNS/SSL, dados legais publicados e WhatsApp testado em iOS, Android e desktop.
+
+### Decisões pendentes
+
+1. Mensagem dos cards da Home: recomendação é usar as mensagens por rota da matriz + eventos `click_whatsapp_*` da rota (já implementado na Fase 1).
+2. Copy das LPs: redigir a partir do briefing e validar com a Lumark.
+3. Fotos: padronizar `src/assets/equipe/` (já feito); falta `rodrigo-assad` e a fachada.
+4. Endereço oficial: o escopo traz `R. Alferes Ângelo Sampaio, 542-618 - Água Verde, Curitiba`, mas sem CEP e com numeração em faixa.
+5. Manter o aviso “Os resultados variam de acordo com cada paciente” no rodapé (exigência do briefing).

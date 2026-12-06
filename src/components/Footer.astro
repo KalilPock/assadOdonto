@@ -1,13 +1,15 @@
 ---
 import { CLINIC } from '../data/clinic';
+import { HOME_CTA, type CtaContext } from '../lib/whatsapp';
 import WhatsAppCTA from './WhatsAppCTA.astro';
 import Icon from './ui/Icon.astro';
 
 interface Props {
   links?: Array<{ label: string; href: string }>;
+  cta?: CtaContext;
 }
 
-const { links = [] } = Astro.props;
+const { links = [], cta = HOME_CTA } = Astro.props;
 
 const isHome = Astro.url.pathname === '/';
 const resolve = (href: string) => (href.startsWith('#') && !isHome ? `/${href}` : href);
@@ -72,6 +74,10 @@ const year = new Date().getFullYear();
           <WhatsAppCTA
             label="Falar no WhatsApp"
             location="footer"
+            message={cta.message}
+            eventName={cta.eventName}
+            ctaId={cta.ctaId}
+            specialty={cta.specialty}
             variant="outline-dark"
             class="w-full"
           />

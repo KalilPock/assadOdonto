@@ -1,6 +1,7 @@
 ---
 import '../styles/global.css';
 import { CLINIC } from '../data/clinic';
+import { HOME_CTA, type CtaContext } from '../lib/whatsapp';
 import TopBar from '../components/TopBar.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
@@ -16,6 +17,7 @@ interface Props {
   noindex?: boolean;
   jsonLd?: Record<string, unknown> | Array<Record<string, unknown>>;
   headerVariant?: 'home' | 'lp';
+  cta?: CtaContext;
 }
 
 const {
@@ -27,6 +29,7 @@ const {
   noindex = false,
   jsonLd,
   headerVariant = 'home',
+  cta = HOME_CTA,
 } = Astro.props;
 
 const navLinks = [
@@ -167,14 +170,14 @@ const hasValidGtm =
     }
 
     <TopBar />
-    <Header links={navLinks} variant={headerVariant} />
+    <Header links={navLinks} variant={headerVariant} cta={cta} />
 
     <div class="flex-1">
       <slot />
     </div>
 
-    <Footer links={navLinks} />
-    <StickyMobileCTA />
+    <Footer links={navLinks} cta={cta} />
+    <StickyMobileCTA cta={cta} />
     <CookieBanner />
 
     <script>

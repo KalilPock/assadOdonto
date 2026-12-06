@@ -1,6 +1,6 @@
 ---
 import { ESPECIALIDADES } from '../../data/especialidades';
-import { buildSpecialtyMessage } from '../../lib/whatsapp';
+import { SPECIALTY_CTA, WHATSAPP_MESSAGES } from '../../lib/whatsapp';
 import SectionHeading from '../SectionHeading.astro';
 import WhatsAppCTA from '../WhatsAppCTA.astro';
 import Icon from '../ui/Icon.astro';
@@ -37,7 +37,9 @@ const [featured, secondary] = [ESPECIALIDADES.slice(0, 2), ESPECIALIDADES.slice(
                   label="Agendar avaliação"
                   location="card"
                   specialty={spec.slug}
-                  message={buildSpecialtyMessage(spec.title, spec.doctor)}
+                  message={WHATSAPP_MESSAGES[spec.ctaKey]}
+                  eventName={SPECIALTY_CTA[spec.ctaKey].eventName}
+                  ctaId={SPECIALTY_CTA[spec.ctaKey].ctaId}
                   variant="outline"
                   class="min-h-10 px-5 py-2 text-sm"
                 />
@@ -73,7 +75,9 @@ const [featured, secondary] = [ESPECIALIDADES.slice(0, 2), ESPECIALIDADES.slice(
                 label="Agendar avaliação"
                 location="card"
                 specialty={spec.slug}
-                message={buildSpecialtyMessage(spec.title, spec.doctor)}
+                message={WHATSAPP_MESSAGES[spec.ctaKey]}
+                eventName={SPECIALTY_CTA[spec.ctaKey].eventName}
+                ctaId={SPECIALTY_CTA[spec.ctaKey].ctaId}
                 variant="outline"
                 class="min-h-10 px-5 py-2 text-sm"
               />

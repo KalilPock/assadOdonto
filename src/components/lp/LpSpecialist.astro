@@ -1,0 +1,63 @@
+---
+import { getDoctor } from '../../data/equipe';
+import type { LpContent } from '../../data/lps';
+import MediaSlot from '../MediaSlot.astro';
+import WhatsAppCTA from '../WhatsAppCTA.astro';
+import Icon from '../ui/Icon.astro';
+
+interface Props {
+  lp: LpContent;
+}
+
+const { lp } = Astro.props;
+const doctor = getDoctor(lp.doctorSlug);
+---
+
+<section id="especialista" class="section bg-graphite text-white">
+  <div class="container-assad grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:items-center">
+    <div class="mx-auto w-full max-w-sm animate-from-left">
+      <MediaSlot
+        ratio="3/4"
+        src={doctor?.photo}
+        alt={doctor ? `Foto de ${doctor.name}` : 'Foto do especialista responsável'}
+        label={doctor ? `Foto de ${doctor.name}` : 'Foto do especialista'}
+        sizes="(min-width: 1024px) 30vw, 100vw"
+      />
+    </div>
+
+    <div class="animate-on-scroll" data-delay="120">
+      <p class="eyebrow mb-3 text-gold">Especialista responsável</p>
+      <h2 class="font-serif text-[clamp(1.75rem,3.5vw,2.5rem)] leading-tight font-semibold text-white">
+        {doctor?.name ?? 'Especialista da Assad'}
+      </h2>
+      <p class="mt-2 text-base font-medium text-gold">{doctor?.specialty}</p>
+      {doctor?.cro && !doctor.cro.includes('[') && (
+        <p class="mt-1 text-xs font-medium uppercase tracking-wide text-white/60">{doctor.cro}</p>
+      )}
+
+      <p class="mt-6 max-w-xl text-base leading-relaxed text-white/75">
+        {doctor?.bio ?? 'Profissional da equipe Assad Odontologia e Saúde.'}
+      </p>
+
+      <p class="mt-4 max-w-xl text-sm leading-relaxed text-white/60">
+        O atendimento é integrado à equipe da clínica: quando necessário, o caso é discutido com
+        outros especialistas para um plano completo.
+      </p>
+
+      <div class="mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+        <WhatsAppCTA
+          label="Agendar avaliação"
+          location="final"
+          message={lp.cta.message}
+          eventName={lp.cta.eventName}
+          ctaId={lp.cta.ctaId}
+          specialty={lp.cta.specialty}
+        />
+        <a href="/#equipe" class="btn btn-outline-dark">
+          Conhecer a equipe
+          <Icon name="arrow-right" size={18} />
+        </a>
+      </div>
+    </div>
+  </div>
+</section>

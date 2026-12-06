@@ -1,0 +1,49 @@
+---
+import { CLINIC_IMAGES } from '../../data/estrutura';
+import type { LpContent } from '../../data/lps';
+import MediaSlot from '../MediaSlot.astro';
+import SectionHeading from '../SectionHeading.astro';
+import Icon from '../ui/Icon.astro';
+
+interface Props {
+  lp: LpContent;
+}
+
+const { lp } = Astro.props;
+---
+
+<section id="diferencial" class="section bg-cream">
+  <div class="container-assad grid gap-10 lg:grid-cols-2 lg:items-center">
+    <div class="animate-on-scroll">
+      <SectionHeading
+        eyebrow={lp.method.eyebrow}
+        title={lp.method.title}
+        subtitle={lp.method.subtitle}
+        class="mb-8 md:mb-8"
+      />
+
+      <ul class="space-y-4">
+        {
+          lp.method.points.map((point) => (
+            <li class="flex items-start gap-3">
+              <span class="mt-0.5 inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-pill bg-gold-strong text-white">
+                <Icon name="check" size={14} />
+              </span>
+              <p class="text-sm leading-relaxed text-body md:text-base">{point}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+
+    <div class="animate-from-right" data-delay="120">
+      <MediaSlot
+        ratio="4/3"
+        src={CLINIC_IMAGES.consultorio1}
+        alt="Consultório da Assad Odontologia e Saúde"
+        label="Consultório"
+        sizes="(min-width: 1024px) 45vw, 100vw"
+      />
+    </div>
+  </div>
+</section>

@@ -1,8 +1,15 @@
 ---
 import { CLINIC } from '../../data/clinic';
+import { HOME_CTA, type CtaContext } from '../../lib/whatsapp';
 import MapFacade from '../MapFacade.astro';
 import WhatsAppCTA from '../WhatsAppCTA.astro';
 import Icon from '../ui/Icon.astro';
+
+interface Props {
+  cta?: CtaContext;
+}
+
+const { cta = HOME_CTA } = Astro.props;
 ---
 
 <section id="contato" class="section bg-graphite text-white">
@@ -16,7 +23,14 @@ import Icon from '../ui/Icon.astro';
         estacionamento próprio.
       </p>
       <div class="mt-7 flex justify-center">
-        <WhatsAppCTA label="Agendar pelo WhatsApp" location="final" />
+        <WhatsAppCTA
+          label="Agendar pelo WhatsApp"
+          location="final"
+          message={cta.message}
+          eventName={cta.eventName}
+          ctaId={cta.ctaId}
+          specialty={cta.specialty}
+        />
       </div>
     </div>
 

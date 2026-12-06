@@ -1,5 +1,12 @@
 ---
+import { HOME_CTA, type CtaContext } from '../lib/whatsapp';
 import WhatsAppCTA from './WhatsAppCTA.astro';
+
+interface Props {
+  cta?: CtaContext;
+}
+
+const { cta = HOME_CTA } = Astro.props;
 ---
 
 <div
@@ -10,6 +17,10 @@ import WhatsAppCTA from './WhatsAppCTA.astro';
   <WhatsAppCTA
     label="Agendar no WhatsApp"
     location="sticky_mobile"
+    message={cta.message}
+    eventName={cta.eventName}
+    ctaId={cta.ctaId}
+    specialty={cta.specialty}
     class="w-full shadow-card"
   />
 </div>

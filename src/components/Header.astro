@@ -1,14 +1,16 @@
 ---
 import { CLINIC } from '../data/clinic';
+import { HOME_CTA, type CtaContext } from '../lib/whatsapp';
 import WhatsAppCTA from './WhatsAppCTA.astro';
 import Icon from './ui/Icon.astro';
 
 interface Props {
   links?: Array<{ label: string; href: string }>;
   variant?: 'home' | 'lp';
+  cta?: CtaContext;
 }
 
-const { links = [], variant = 'home' } = Astro.props;
+const { links = [], variant = 'home', cta = HOME_CTA } = Astro.props;
 
 const isHome = Astro.url.pathname === '/';
 const isLp = variant === 'lp';
@@ -44,7 +46,15 @@ const resolve = (href: string) => (href.startsWith('#') && !isHome ? `/${href}` 
 
     <div class="flex items-center gap-2">
       <div class="hidden sm:block">
-        <WhatsAppCTA label="Agendar" location="header" class="min-h-10 px-5 py-2 text-sm" />
+        <WhatsAppCTA
+          label="Agendar"
+          location="header"
+          message={cta.message}
+          eventName={cta.eventName}
+          ctaId={cta.ctaId}
+          specialty={cta.specialty}
+          class="min-h-10 px-5 py-2 text-sm"
+        />
       </div>
 
       {
@@ -82,7 +92,15 @@ const resolve = (href: string) => (href.startsWith('#') && !isHome ? `/${href}` 
             </a>
           ))}
           <div class="mt-3">
-            <WhatsAppCTA label="Agendar no WhatsApp" location="header" class="w-full" />
+            <WhatsAppCTA
+              label="Agendar no WhatsApp"
+              location="header"
+              message={cta.message}
+              eventName={cta.eventName}
+              ctaId={cta.ctaId}
+              specialty={cta.specialty}
+              class="w-full"
+            />
           </div>
         </nav>
       </div>

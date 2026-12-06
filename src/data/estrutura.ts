@@ -10,6 +10,7 @@ function image(name: string): ImageMetadata | undefined {
 }
 
 export const CLINIC_IMAGES = {
+  fachada: image('fachada.jpg'),
   recepcao: image('recepcao.jpg'),
   salaDeEspera: image('sala-de-espera.jpg'),
   consultorio1: image('consultorio-1.jpg'),
@@ -30,17 +31,11 @@ export interface StructureSlot {
 
 export const ESTRUTURA_SLOTS: StructureSlot[] = [
   {
-    key: 'recepcao',
-    label: 'Recepção',
-    alt: 'Recepção da Assad Odontologia e Saúde',
-    ratio: '4/3',
-    span: 'md:col-span-2',
-  },
-  {
     key: 'consultorio1',
     label: 'Consultório',
-    alt: 'Consultório odontológico da clínica',
-    ratio: '1/1',
+    alt: 'Consultório odontológico da Assad Odontologia e Saúde',
+    ratio: '4/3',
+    span: 'md:col-span-2',
   },
   {
     key: 'consultorio2',
@@ -49,9 +44,15 @@ export const ESTRUTURA_SLOTS: StructureSlot[] = [
     ratio: '1/1',
   },
   {
-    key: 'salaDeEspera',
-    label: 'Sala de espera',
-    alt: 'Sala de espera da clínica',
+    key: 'consultorio3',
+    label: 'Consultório',
+    alt: 'Consultório da clínica preparado para atendimento',
+    ratio: '1/1',
+  },
+  {
+    key: 'laboratorio',
+    label: 'Laboratório',
+    alt: 'Laboratório de prótese da clínica',
     ratio: '4/3',
     ratioMd: '16/10',
   },

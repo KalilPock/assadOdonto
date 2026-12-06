@@ -3,26 +3,26 @@ import Layout from '../layouts/Layout.astro';
 import { buildDentistSchema } from '../lib/schema';
 import HomeHero from '../components/Home/HomeHero.astro';
 import HomeDifferential from '../components/Home/HomeDifferential.astro';
-import HomeInfrastructure from '../components/Home/HomeInfrastructure.astro';
 import HomeSpecialties from '../components/Home/HomeSpecialties.astro';
+import HomeDoctors from '../components/Home/HomeDoctors.astro';
+import HomeInfrastructure from '../components/Home/HomeInfrastructure.astro';
 import HomeReviews from '../components/Home/HomeReviews.astro';
 import HomeStory from '../components/Home/HomeStory.astro';
-import HomeDoctors from '../components/Home/HomeDoctors.astro';
 import HomeFAQ from '../components/Home/HomeFAQ.astro';
 import HomeContact from '../components/Home/HomeContact.astro';
 
 const jsonLd = buildDentistSchema();
 ---
 
-<Layout title="Clínica - Odontologia Integrada" jsonLd={jsonLd}>
+<Layout title="Assad Odontologia e Saúde | Dentista Particular em Curitiba" jsonLd={jsonLd}>
 	<main>
 		<HomeHero />
 		<HomeDifferential />
-		<HomeInfrastructure />
 		<HomeSpecialties />
+		<HomeDoctors />
+		<HomeInfrastructure />
 		<HomeReviews />
 		<HomeStory />
-		<HomeDoctors />
 		<HomeFAQ />
 		<HomeContact />
 	</main>

@@ -4,6 +4,19 @@ import { CLINIC_IMAGES } from '../../data/estrutura';
 import MediaSlot from '../MediaSlot.astro';
 import WhatsAppCTA from '../WhatsAppCTA.astro';
 import Icon from '../ui/Icon.astro';
+
+// Quando a foto da fachada chegar, ela assume o slot principal e a recepção
+// passa a ser o detalhe sobreposto. Sem a fachada, usamos recepção + sala de
+// espera para não repetir as imagens exibidas na seção Estrutura.
+const hasFacade = Boolean(CLINIC_IMAGES.fachada);
+const heroMain = CLINIC_IMAGES.fachada ?? CLINIC_IMAGES.recepcao;
+const heroMainAlt = hasFacade
+  ? 'Fachada da Assad Odontologia e Saúde'
+  : 'Recepção da Assad Odontologia e Saúde';
+const heroMainLabel = hasFacade ? 'Fachada' : 'Recepção';
+const heroDetail = hasFacade ? CLINIC_IMAGES.recepcao : CLINIC_IMAGES.salaDeEspera;
+const heroDetailAlt = hasFacade ? 'Recepção da clínica' : 'Sala de espera da clínica';
+const heroDetailLabel = hasFacade ? 'Recepção' : 'Sala de espera';
 ---
 
 <section id="inicio" class="relative overflow-hidden bg-cream pt-10 pb-16 md:pt-16 md:pb-24">
@@ -37,9 +50,9 @@ import Icon from '../ui/Icon.astro';
       <MediaSlot
         ratio="4/3"
         ratioMd="4/5"
-        src={CLINIC_IMAGES.recepcao}
-        alt="Recepção da Assad Odontologia e Saúde"
-        label="Recepção"
+        src={heroMain}
+        alt={heroMainAlt}
+        label={heroMainLabel}
         priority
         sizes="(min-width: 1024px) 45vw, 100vw"
       />
@@ -47,9 +60,9 @@ import Icon from '../ui/Icon.astro';
       <div class="absolute -bottom-8 -left-6 hidden w-40 md:block lg:w-52">
         <MediaSlot
           ratio="1/1"
-          src={CLINIC_IMAGES.salaDeEspera}
-          alt="Sala de espera da clínica"
-          label="Sala de espera"
+          src={heroDetail}
+          alt={heroDetailAlt}
+          label={heroDetailLabel}
           sizes="200px"
           class="border-4 border-cream shadow-card"
         />
