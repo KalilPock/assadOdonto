@@ -12,7 +12,7 @@ O controlador dos dados pessoais tratados neste site é:
 |---|---|
 | Controlador | Assad Odontologia e Saúde |
 | CNPJ | [PREENCHER] |
-| Endereço | R. Alferes Ângelo Sampaio, 542-618 — Água Verde, Curitiba/PR — CEP [PREENCHER] |
+| Endereço | R. Alferes Ângelo Sampaio, 555 — Água Verde, Curitiba/PR — CEP 80250-120 |
 | Canal de privacidade | WhatsApp oficial da clínica e e-mail [PREENCHER] |
 | Encarregado de Proteção de Dados (DPO) | [PREENCHER] |
 
@@ -144,5 +144,5 @@ Esta política pode ser atualizada para refletir mudanças nas ferramentas utili
 Para dúvidas, solicitações ou exercício de direitos relacionados aos seus dados pessoais, fale com a nossa equipe pelo WhatsApp oficial da clínica ou pelo e-mail [PREENCHER].
 
 **Assad Odontologia e Saúde**  
-R. Alferes Ângelo Sampaio, 542-618 — Água Verde, Curitiba/PR  
-CEP [PREENCHER]
+R. Alferes Ângelo Sampaio, 555 — Água Verde, Curitiba/PR  
+CEP 80250-120

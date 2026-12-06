@@ -80,6 +80,14 @@ Executado sobre `npm run preview` com Chromium 156 via DevTools Protocol, axe-co
 - Nomes acessíveis específicos nos CTAs dos cards da Home.
 - `<h1>` do 404 com tamanho de título.
 
+## Atualização — Fase 6 aplicada (6 dez 2026)
+
+- Nota do Google atualizada para **4,9 com 219 avaliações** em `src/data/clinic.ts` (Hero, `HomeReviews`, `Lp*` e `schema.ts`). Nenhum resíduo de `4,6`/`51` no conteúdo.
+- Horários atualizados para **Segunda a sexta, das 8h às 18h** (`Footer`, `HomeContact` e `openingHoursSpecification` no JSON-LD `Dentist`).
+- Endereço e CEP atualizados para **R. Alferes Ângelo Sampaio, 555 — Água Verde, Curitiba/PR — 80250-120** (`TopBar`, `HomeContact`, `Footer`, `schema.ts`, `politica-de-privacidade.md` e `mapsUrl`/`mapsEmbedUrl` provisórios).
+- Aviso “Os resultados variam de acordo com cada paciente…” removido do `Footer` (T6.5).
+- `npm run build` passou com 8 páginas geradas e `0` termos proibidos.
+
 ## Checklist obrigatório
 
 | Área | Critério | Status | Observação |
@@ -108,7 +116,8 @@ Executado sobre `npm run preview` com Chromium 156 via DevTools Protocol, axe-co
 
 ### Conteúdo e placeholders
 
-- `[PREENCHER]` restantes no `dist`: **26 ocorrências** (CRO/RT, CNPJ, endereço/CEP, contato/DPO).
+- `[PREENCHER]` restantes no `dist`: **24 ocorrências** (CRO/RT, CNPJ, e-mail/DPO); `[NOME COMPLETO]` e `[NÚMERO]` em **8 ocorrências** cada (RT no rodapé); `[CEP]` e `[HORARIOS_DE_ATENDIMENTO]`: **0 ocorrências**. Endereço (`R. Alferes Ângelo Sampaio, 555 — Água Verde`) e CEP (`80250-120`) propagados para TopBar, Contato, Rodapé, Schema e Política.
+- `mapsUrl`/`mapsEmbedUrl` atualizados para o número `555` e CEP `80250-120` (ainda provisórios por busca até o envio do link/embed oficial do perfil).
 - WhatsApp: **0 links** com `5541000000000`; **62 links** com o número oficial `5541987522366`.
 - Slots de mídia vazios:
   - Home: foto do Dr. Rodrigo e estacionamento.
@@ -151,8 +160,10 @@ A Política de Privacidade agora cobre:
 ## Insumos pendentes da Lumark / cliente
 
 - [ ] ID do container GTM (`GTM-XXXXXXXX`).
-- [ ] Endereço completo com CEP e coordenadas/link do Google Maps.
-- [ ] Horários de atendimento.
+- [x] Endereço e CEP: `R. Alferes Ângelo Sampaio, 555 — Água Verde, Curitiba/PR — 80250-120` (aplicado).
+- [ ] Coordenadas (`latitude`/`longitude`) e link/embed oficial do perfil no Google Maps + `googleReviewsUrl`.
+- [x] Nota do Google atualizada para **4,9 / 219** (Hero, Avaliações, LPs e Schema). Reconferir no perfil antes do go-live (o card chegou a mostrar 215).
+- [x] Horários: `Segunda a sexta, das 8h às 18h` aplicado em `clinic.ts`, `HomeContact`, `Footer` e `schema.ts` (confirmar pausa de almoço e sábado).
 - [ ] CRO-PR CL da clínica.
 - [ ] Nome e CRO-PR do Responsável Técnico.
 - [ ] CRO-PR dos 4 especialistas.

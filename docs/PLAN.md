@@ -9,7 +9,7 @@
 1. Leia `AGENTS.md` e este arquivo. Execute **uma etapa por vez**, na ordem da seção 6. Ao terminar, rode `npm run build`, liste os arquivos alterados e **pare** para aprovação.
 2. **Escopo deste plano:** Home (`/`), `/politica-de-privacidade`, `/404` e as 5 landing pages (`/dtm-bruxismo`, `/implantes-periodontia`, `/ortodontia`, `/harmonizacao-orofacial`, `/odontopediatria`). A partir de dez/2026 o escopo foi ampliado conforme `docs/escopo-lucas.md`; o acompanhamento está na seção 8.
 3. **Nunca invente dados do cliente** (telefone, endereço, CEP, CRO, horários, depoimentos, valores). Use os placeholders `[PREENCHER]` centralizados em `src/data/clinic.ts`.
-4. **Nunca use Lorem Ipsum.** Todo texto vem da seção 3 deste plano.
+4. **Nunca use Lorem Ipsum.** Todo texto da Home vem da seção 3 deste plano; a copy das LPs vem de `src/data/lps.ts` (rascunho, depende de aprovação da Lumark).
 5. **Termos proibidos** em qualquer texto, `alt`, meta tag ou schema: "grátis", "gratuito", "promoção", "desconto", "orçamento", tabela de preços, promessa de cura ou de resultado garantido.
 6. **Dependências:** só adicione `@fontsource/playfair-display` e `@fontsource/plus-jakarta-sans`. Nada de jQuery, Slick, FontAwesome ou CDN. Nenhum script de terceiros no código: GA4, Meta Pixel e Google Ads entram **somente via GTM**.
 7. **Antes de editar um arquivo existente, leia-o** e preserve o que for reaproveitável (estrutura, classes, animações `.animate-on-scroll` etc.).
@@ -29,13 +29,13 @@
 | `sand` | `#F2EDE4` | Seções alternadas, badges, FAQ |
 | `graphite` | `#1E1E1E` | Top bar, CTA final, rodapé; também texto de títulos |
 | `gold` | `#B58932` | Marca: ícones, estrelas, detalhes, bordas de destaque. **Não usar como fundo de botão com texto branco** (contraste ~3,2:1) |
-| `gold-strong` | `#8F691F` | Fundo do botão primário com texto branco (contraste ~5:1, AA) e texto de eyebrow |
+| `gold-strong` | `#7A5A18` | Fundo do botão primário com texto branco (~6,4:1) e texto de eyebrow (~6:1 sobre cream/sand). Escurecido de `#8F691F` no QA com axe-core; **não reverter** |
 | `espresso` | `#4A3728` | Hover do botão primário, texto de ênfase |
 | `ink` | `#1E1E1E` | Texto de títulos |
 | `body` | `#555555` | Texto corrido (~7:1 sobre `cream`) |
 | `line` | `#E2DACB` | Bordas sutis de cards, divisórias |
 
-> O briefing sugere `#B58932` no botão. Pelo próprio item de acessibilidade (WCAG AA, 4,5:1), o botão primário usa `gold-strong` (`#8F691F`) com texto branco. `gold` fica para elementos decorativos e texto grande sobre fundo escuro.
+> O briefing sugere `#B58932` no botão. Pelo próprio item de acessibilidade (WCAG AA, 4,5:1), o botão primário usa `gold-strong` (`#7A5A18`, mais escuro que as sugestões `#9B7222`/`#8F691F` do briefing, após o QA com axe-core) com texto branco. Pedir à Lumark que confirme no Figma. `gold` fica para elementos decorativos e texto grande sobre fundo escuro.
 
 ### 1.2 Tipografia (self-hosted, compatível com a CSP `font-src 'self'`)
 
@@ -69,7 +69,7 @@ Mantenha as regras existentes (`.privacy-policy`, animações) e acrescente/ajus
   --color-sand: #F2EDE4;
   --color-graphite: #1E1E1E;
   --color-gold: #B58932;
-  --color-gold-strong: #8F691F;
+  --color-gold-strong: #7A5A18;
   --color-espresso: #4A3728;
   --color-ink: #1E1E1E;
   --color-body: #555555;
@@ -196,7 +196,7 @@ Links: `Especialidades` (`#especialidades`), `Equipe` (`#equipe`), `Estrutura` (
 - Direita (**uma única vez**): `CRO-PR CL-[PREENCHER]`
 
 ### 3.2 Hero (`#inicio`)
-- Badge: `4,6 ★ · 51 avaliações no Google`
+- Badge: `4,9 ★ · 219 avaliações no Google` (valores vindos de `clinic.ts`)
 - Eyebrow: `Clínica odontológica particular · Curitiba`
 - **H1:** `Sua saúde bucal cuidada por especialistas que trabalham juntos`
 - Subheadline: `Ortodontia, implantes, DTM, harmonização orofacial e odontopediatria em um só lugar, com estacionamento próprio e atendimento sem pressa.`
@@ -214,7 +214,7 @@ Links: `Especialidades` (`#especialidades`), `Equipe` (`#equipe`), `Estrutura` (
 ### 3.4 Especialidades (`#especialidades`)
 - Eyebrow: `Especialidades` · **H2:** `Um especialista para cada necessidade`
 - Subtítulo: `Cada área é conduzida por um profissional dedicado, com planejamento individual e visão integrada do seu caso.`
-- Botão de cada card (WhatsApp): `Agendar avaliação` · Link de cada card: `Saiba mais` (só exibir se `lpReady: true`, pois as LPs ainda não existem)
+- Botão de cada card (WhatsApp): `Agendar avaliação` · Link de cada card: `Saiba mais` (as 5 LPs já existem; `lpReady: true`)
 
 | Card | Especialista | Texto |
 |---|---|---|
@@ -248,7 +248,7 @@ Rotas dos cards: `/dtm-bruxismo`, `/implantes-periodontia`, `/ortodontia`, `/har
 
 ### 3.7 Avaliações (`#avaliacoes`)
 - Eyebrow: `Avaliações` · **H2:** `O que os pacientes dizem`
-- Selo: `4,6` + 5 estrelas + `51 avaliações no Google`
+- Selo: `4,9` + 5 estrelas + `219 avaliações no Google` (valores vindos de `clinic.ts`)
 - Botão externo: `Ver todas as avaliações no Google` (`rel="noopener noreferrer"`, `target="_blank"`)
 - **Depoimentos:** somente avaliações reais do Google (6 a 8, a enviar pela Lumark). **Proibido inventar.** Ver 4.5.
 
@@ -280,7 +280,7 @@ Rotas dos cards: `/dtm-bruxismo`, `/implantes-periodontia`, `/ortodontia`, `/har
 - Bloco Localização:
   - Eyebrow `Localização` · **H2:** `Onde estamos`
   - Endereço: `[ENDERECO_COMPLETO] — [CEP] — Curitiba/PR`
-  - Horários: `[HORARIOS_DE_ATENDIMENTO]`
+  - Horários: `Segunda a sexta, das 8h às 18h` (⚠️ confirmar pausa de almoço e sábado)
   - Texto: `Estacionamento próprio no local.`
   - Botão do mapa (fachada): `Carregar mapa` · Link: `Abrir no Google Maps` (evento `click_google_maps`)
 
@@ -303,7 +303,6 @@ Rotas dos cards: `/dtm-bruxismo`, `/implantes-periodontia`, `/ortodontia`, `/har
 - Registro: `CRO-PR CL-[PREENCHER]`
 - Responsável Técnico: `[NOME COMPLETO] — CRO-PR [NÚMERO]`
 - Links: `Política de Privacidade`, âncoras das seções, `Falar no WhatsApp`
-- Aviso: `Os resultados variam de acordo com cada paciente. Todo procedimento é indicado após avaliação clínica.`
 - `© {ano} Assad Odontologia e Saúde. Todos os direitos reservados.`
 
 ### 3.13 Cookie Banner
@@ -330,7 +329,7 @@ public/videos/        tour-clinica.mp4 (a enviar)  +  tour-clinica-poster.webp
 public/og-assad.jpg   1200x630, < 300 KB
 ```
 
-> Observação: no `find` enviado, a única mídia presente é `src/imagensRaio-x/` e `src/assets/` está vazia. Ao receber as fotos dos consultórios, basta soltá-las em `src/assets/clinica/`. O código usa `import.meta.glob` e **não quebra se um arquivo estiver ausente** (o slot cai no placeholder).
+> Observação: `src/assets/clinica/` e `src/assets/equipe/` já recebem as fotos reais (faltam fachada, estacionamento e Dr. Rodrigo). Ao chegar um arquivo novo, basta soltá-lo na pasta com o nome esperado. O código usa `import.meta.glob` e **não quebra se um arquivo estiver ausente** (o slot cai no placeholder).
 
 ### 4.2 Componente `MediaSlot.astro` (contrato)
 
@@ -375,7 +374,7 @@ const files = import.meta.glob('../assets/clinica/*.{jpg,jpeg,png,webp}', { eage
 
 ### 4.5 Avaliações reais (estratégia de dados)
 - `src/data/reviews.ts` exporta `{ author, rating, text, pending?: boolean }[]`.
-- Enquanto o cliente não enviar as avaliações, manter até 3 itens com `pending: true` e texto `[DEPOIMENTO REAL PENDENTE]`. O componente **filtra `pending` quando `import.meta.env.PROD`** e, se a lista ficar vazia, mostra apenas o selo 4,6 + botão para o Google.
+- Enquanto o cliente não enviar as avaliações, manter até 3 itens com `pending: true` e texto `[DEPOIMENTO REAL PENDENTE]`. O componente **filtra `pending` quando `import.meta.env.PROD`** e, se a lista ficar vazia, mostra apenas o selo 4,9 + botão para o Google.
 - Nunca preencher com texto inventado.
 
 ---
@@ -392,7 +391,17 @@ const files = import.meta.glob('../assets/clinica/*.{jpg,jpeg,png,webp}', { eage
 
 Todas as páginas: `<link rel="canonical">` absoluto (via `Astro.site`), `og:title`, `og:description`, `og:type="website"`, `og:url`, `og:locale="pt_BR"`, `og:image` (`/og-assad.jpg`, 1200x630), `og:image:alt`, `twitter:card="summary_large_image"`. `<html lang="pt-BR">` já existe.
 
-> Títulos e descrições das LPs estão na seção 05 do briefing e serão usados no plano das LPs.
+**Landing pages** (todas `index, follow`, canonical absoluto, mesmas tags OG):
+
+| Rota | `<title>` | `<meta name="description">` |
+|---|---|---|
+| `/dtm-bruxismo` | `Especialista em DTM e Bruxismo em Curitiba | Assad Odontologia` | `Dor na face ao acordar, estalos na mandíbula ou bruxismo? Agende seu diagnóstico especializado em DTM e Dor Orofacial com a Dra. Yasmin Abdulla em Curitiba.` |
+| `/implantes-periodontia` | `Implantes Dentários e Periodontia em Curitiba | Assad Odontologia` | `Volte a mastigar e sorrir com segurança. Planejamento integrado de Periodontia e Implantes Dentários particulares com o Dr. Fábio Furquim em Curitiba.` |
+| `/ortodontia` | `Ortodontia em Curitiba para Adultos e Crianças | Assad Odontologia` | `Ortodontia com diagnóstico funcional e precisão em Curitiba. Planejamento individualizado com o Dr. Rodrigo Assad em clínica particular com estacionamento.` |
+| `/harmonizacao-orofacial` | `Harmonização Orofacial Natural em Curitiba | Assad Odontologia` | `Harmonização Orofacial consciente e toxina botulínica preventiva em Curitiba com a Dra. Márcia Assad. Naturalidade e respeito à sua identidade facial.` |
+| `/odontopediatria` | `Odontopediatria em Curitiba Sem Trauma | Assad Odontologia` | `Atendimento odontopediátrico acolhedor e preventivo no ritmo da criança em Curitiba com a Dra. Márcia Assad. Estacionamento próprio no local.` |
+
+> O título de `/ortodontia` tem 66 caracteres (limite interno de 65); aceitável. `/404` usa `noindex, nofollow`.
 
 ### 5.2 Schema.org (`Dentist`) — só na Home
 
@@ -416,14 +425,15 @@ Gerado por `src/lib/schema.ts`, injetado em `<script type="application/ld+json">
     "addressCountry": "BR"
   },
   "geo": { "@type": "GeoCoordinates", "latitude": "[LATITUDE]", "longitude": "[LONGITUDE]" },
-  "aggregateRating": { "@type": "AggregateRating", "ratingValue": "4.6", "reviewCount": "51" },
+  "aggregateRating": { "@type": "AggregateRating", "ratingValue": "4.9", "reviewCount": "219" },
+  "openingHoursSpecification": [{ "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday"], "opens": "08:00", "closes": "18:00" }],
   "amenityFeature": [{ "@type": "LocationFeatureSpecification", "name": "Estacionamento próprio", "value": true }],
   "medicalSpecialty": ["Orthodontics", "Periodontics", "Prosthodontics", "PediatricDentistry"]
 }
 ```
 
-- A função **omite** qualquer campo cujo valor ainda contenha `[`, para nunca publicar placeholder. Quando os horários chegarem, adicionar `openingHoursSpecification`.
-- Manter `aggregateRating` igual ao perfil do Google (4,6 / 51) e atualizar quando mudar. Validar no Rich Results Test: o Google pode ignorar avaliação própria em `LocalBusiness`, o que não gera erro.
+- A função **omite** qualquer campo cujo valor ainda contenha `[`, para nunca publicar placeholder. Horários definidos (seg–sex, 8h–18h): manter `openingHoursSpecification`; se o cliente informar pausa de almoço, dividir em dois períodos.
+- Manter `aggregateRating` igual ao perfil do Google (4,9 / 219) e atualizar quando mudar. Validar no Rich Results Test: o Google pode ignorar avaliação própria em `LocalBusiness`, o que não gera erro.
 
 ### 5.3 WhatsApp: links com mensagem pré-preenchida
 
@@ -432,12 +442,12 @@ Padrão: `https://wa.me/{WHATSAPP}?text={encodeURIComponent(mensagem)}`, com `ta
 | Onde | `eventName` | `data-cta-id` | Mensagem (exata) |
 |---|---|---|---|
 | Home: Header / Hero / CTA final / Sticky / Rodapé | `click_whatsapp_home` | `cta-wa-home` | `Olá! Vim pelo site da Assad Odontologia e gostaria de agendar uma avaliação.` |
-| Home: cards de especialidade ⚠️ | `click_whatsapp_home` | `cta-wa-home` | `Olá! Vim pelo site da Assad Odontologia e gostaria de agendar uma avaliação em {Especialidade} com {Profissional}.` (ex.: `...em DTM e Bruxismo com a Dra. Yasmin.`) |
-| LP `/dtm-bruxismo` (futuro) | `click_whatsapp_dtm` | `cta-wa-dtm` | `Olá! Vim pela página de DTM e Bruxismo e gostaria de agendar uma avaliação com a Dra. Yasmin.` |
-| LP `/implantes-periodontia` (futuro) | `click_whatsapp_implantes` | `cta-wa-implantes` | `Olá! Vim pela página de Implantes e Periodontia e gostaria de agendar um planejamento com o Dr. Fábio.` |
-| LP `/ortodontia` (futuro) | `click_whatsapp_ortodontia` | `cta-wa-ortodontia` | `Olá! Vim pela página de Ortodontia e gostaria de agendar uma avaliação com o Dr. Rodrigo.` |
-| LP `/harmonizacao-orofacial` (futuro) | `click_whatsapp_hof` | `cta-wa-hof` | `Olá! Vim pela página de Harmonização Orofacial e gostaria de agendar uma avaliação com a Dra. Márcia.` |
-| LP `/odontopediatria` (futuro) | `click_whatsapp_odped` | `cta-wa-odped` | `Olá! Vim pela página de Odontopediatria e gostaria de agendar a consulta preventiva do meu filho com a Dra. Márcia.` |
+| Home: cards de especialidade (decidido pelo escopo; falta ok da Lumark) | evento e `data-cta-id` **da rota da especialidade** (linhas abaixo) | idem | mesma mensagem da LP correspondente. `data-cta-location="card"` e `page_path="/"` distinguem a origem no GTM |
+| LP `/dtm-bruxismo` | `click_whatsapp_dtm` | `cta-wa-dtm` | `Olá! Vim pela página de DTM e Bruxismo e gostaria de agendar uma avaliação com a Dra. Yasmin.` |
+| LP `/implantes-periodontia` | `click_whatsapp_implantes` | `cta-wa-implantes` | `Olá! Vim pela página de Implantes e Periodontia e gostaria de agendar um planejamento com o Dr. Fábio.` |
+| LP `/ortodontia` | `click_whatsapp_ortodontia` | `cta-wa-ortodontia` | `Olá! Vim pela página de Ortodontia e gostaria de agendar uma avaliação com o Dr. Rodrigo.` |
+| LP `/harmonizacao-orofacial` | `click_whatsapp_hof` | `cta-wa-hof` | `Olá! Vim pela página de Harmonização Orofacial e gostaria de agendar uma avaliação com a Dra. Márcia.` |
+| LP `/odontopediatria` | `click_whatsapp_odped` | `cta-wa-odped` | `Olá! Vim pela página de Odontopediatria e gostaria de agendar a consulta preventiva do meu filho com a Dra. Márcia.` |
 | Mapa (qualquer rota) | `click_google_maps` | `cta-maps-rota` | (abre o link do Google Maps) |
 
 Atributos no `<a>`: `data-wa-cta`, `data-event`, `data-specialty`, `data-cta-id`, `data-cta-location` (`header` \| `hero` \| `card` \| `estrutura` \| `faq` \| `final` \| `sticky_mobile` \| `footer`).
@@ -507,6 +517,8 @@ PageSpeed Mobile ≥ 90, LCP < 2,5 s, CLS < 0,1, INP < 200 ms. Todas as `<img>` 
 
 ## 6. Checklist de Execução (5 etapas)
 
+> ✅ **Status (6 dez/2026): Etapas 1 a 5 concluídas. NÃO reexecutar.** Os valores iniciais citados abaixo (`5541000000000`, rating 4,6/51, `#8F691F`) foram substituídos; a fonte atual de verdade é `src/data/clinic.ts` e o acompanhamento está na **seção 8** (incluindo a Fase 6). Esta seção fica como histórico.
+
 > Cole no OpenCode, uma etapa por vez: `Execute a Etapa N de docs/PLAN.md (seção 6). Siga as regras da seção 0 e pare ao final para eu aprovar.`
 
 ### Etapa 1 — Fundações (tokens, dados, Layout, segurança)
@@ -574,8 +586,10 @@ PageSpeed Mobile ≥ 90, LCP < 2,5 s, CLS < 0,1, INP < 200 ms. Todas as `<img>` 
 | Insumo | Onde entra |
 |---|---|
 | ✅ Número oficial do WhatsApp: **(41) 98752-2366** (`5541987522366`) | `clinic.ts` (aplicado) |
+| ✅ Nota do Google: **4,9 com 219 avaliações** (cliente, 6 dez; aplicado na Fase 6; o card do perfil chegou a mostrar 215, reconferir antes do go-live) | `clinic.ts` (aplicado) |
+| ✅ Horários: seg a sex, 8h às 18h (⚠️ confirmar pausa de almoço e sábado) | `clinic.ts` (aplicado) |
 | ID do container GTM (`GTM-XXXXXXX`) | `clinic.ts` |
-| Endereço completo, CEP, coordenadas, link/embed do Google Maps, horários | `clinic.ts`, Top Bar, Contato, Rodapé, Schema |
+| ✅ Endereço e CEP: **R. Alferes Ângelo Sampaio, 555 — Água Verde, Curitiba/PR, 80250-120** (aplicado); faltam coordenadas e link/embed oficial do perfil no Google Maps | `clinic.ts`, Top Bar, Contato, Rodapé, Schema, Política |
 | CRO-PR CL da clínica; nome + CRO-PR do Responsável Técnico; CRO-PR dos 4 doutores | Top Bar, Rodapé, cards de equipe |
 | Fotos dos 4 doutores (3:4), fotos dos consultórios, vídeo do tour, OG image 1200x630, logo SVG | `src/assets`, `public` |
 | 6 a 8 avaliações reais do Google | `reviews.ts` |
@@ -593,8 +607,8 @@ PageSpeed Mobile ≥ 90, LCP < 2,5 s, CLS < 0,1, INP < 200 ms. Todas as `<img>` 
 
 ### Fase 0 — Insumos e decisões (bloqueia go-live, não o código)
 
-- [ ] **T0.1** Dados oficiais em `src/data/clinic.ts`: WhatsApp ✅ `5541987522366`; restam endereço completo, CEP, coordenadas, horários, CRO-PR CL, nome/CRO do RT, CRO dos 4 especialistas, GTM ID, `mapsUrl`, `mapsEmbedUrl` e `googleReviewsUrl`.
-- [ ] **T0.2** Confirmar com Lumark/Tintim a matriz das mensagens dos cards da Home (mensagem por rota + evento/`cta-id` por rota).
+- [ ] **T0.1** Dados oficiais em `src/data/clinic.ts`: WhatsApp ✅ `5541987522366`; endereço ✅ `R. Alferes Ângelo Sampaio, 555 — Água Verde` e CEP ✅ `80250-120`, com `mapsUrl`/`mapsEmbedUrl` provisórios por busca; horários ✅ seg–sex 8h–18h; rating ✅ `4,9 / 219`; restam coordenadas, CRO-PR CL, nome/CRO do RT, CRO dos 4 especialistas, GTM ID, link/embed oficial do Maps e `googleReviewsUrl`.
+- [ ] **T0.2** Confirmar com Lumark/Tintim a matriz das mensagens dos cards da Home (mensagem por rota + evento/`cta-id` por rota). Já implementado conforme o escopo; falta só o ok da Lumark.
 - [ ] **T0.3** Receber mídias: fachada, estacionamento, foto do Dr. Rodrigo e 6–8 avaliações reais do Google. (`public/og-assad.jpg` já foi criada.)
 - [ ] **T0.4** Aprovar a copy das 5 LPs (estrutura na seção 08 do briefing; texto final validado pela Lumark).
 
@@ -607,7 +621,7 @@ PageSpeed Mobile ≥ 90, LCP < 2,5 s, CLS < 0,1, INP < 200 ms. Todas as `<img>` 
 - [x] **T1.5** `HomeHero`: usa `fachada` quando existir; fallback `recepcao` + `sala-de-espera` sem repetir a Estrutura.
 - [x] **T1.6** Cards de especialidade: mensagens, eventos e `data-cta-id` alinhados à matriz por rota (`dtm`, `implantes`, `ortodontia`, `hof`, `odped`). O link “Saiba mais” foi habilitado na Fase 2.
 - [ ] **T1.7** `HomeReviews` + `reviews.ts`: inserir 6–8 avaliações reais e habilitar o link do Google.
-- [ ] **T1.8** `HomeContact` + `MapFacade`: preencher `mapsUrl` e `mapsEmbedUrl` reais.
+- [x] **T1.8** `HomeContact` + `MapFacade`: endereço preenchido e `mapsUrl`/`mapsEmbedUrl` gerados a partir dele (embed `www.google.com/maps/embed`, validado com HTTP 200). Confirmar o link oficial do Maps com o cliente.
 - [ ] **T1.9** Preencher dados legais no `TopBar`, `Footer`, `HomeContact` e `Schema`.
 - [x] **T1.10** `public/og-assad.jpg` criado em 1200x630 (56 KB) via `npm run og`; `og:image`, dimensões e `twitter:image` validados no build.
 - [x] **T1.11** Validado no build: 1 único `<h1>`, ordem das âncoras correta e título correto.
@@ -650,11 +664,25 @@ PageSpeed Mobile ≥ 90, LCP < 2,5 s, CLS < 0,1, INP < 200 ms. Todas as `<img>` 
 - [x] **T5.8** Acessibilidade: `--color-gold-strong` escurecido para 4,5:1+ sobre cream/sand, `text-body/80` trocado por `text-body`, FAQ em `<details>/<summary>` navegável por teclado e ícones com `aria-hidden`.
 - [x] **T5.9** QA automatizado em Chromium 156 + axe-core 4.14: 22 combinações de rota × viewport sem overflow, 0 violações WCAG A/AA, alvos de toque ≥ 24 px, `inert` no CTA fixo oculto, skip link funcional e 0 links/âncoras quebrados.
 
+### Fase 6 — Dados novos do cliente (6 dez/2026)
+
+> Origem: mensagem do cliente no WhatsApp. Executar após a Fase 5 e **parar para aprovação** ao final.
+
+- [x] **T6.1** Nota do Google: `rating: 4.9` e `reviewCount: 219` em `src/data/clinic.ts` como **fonte única**. Hero, `HomeReviews`, `Lp*` e `schema.ts` leem de lá; nenhum resíduo de `4,6`/`51` em `src/` ou `dist/`.
+- [x] **T6.2** Horários: `hours` em `clinic.ts` = `Segunda a sexta, das 8h às 18h`. Exibido em `HomeContact` e `Footer`, e `openingHoursSpecification` (Monday–Friday, 08:00–18:00) gerado em `schema.ts`.
+- [x] **T6.3** Endereço e CEP atualizados para `R. Alferes Ângelo Sampaio, 555 — Água Verde` e `80250-120` em `clinic.ts` (propagado para TopBar, Contato, Rodapé e Schema) e na `politica-de-privacidade.md`. Coordenadas (`geo`) permanecem pendentes do cliente.
+- [ ] **T6.4** Maps: `mapsUrl`/`mapsEmbedUrl` atualizados para o número `555` e CEP `80250-120`; falta substituir pelos links oficiais do perfil da clínica (Google Maps > Compartilhar > Incorporar mapa) e definir `googleReviewsUrl`.
+- [x] **T6.5** Removido o aviso “Os resultados variam de acordo com cada paciente…” do `Footer`, mantendo o restante do rodapé legal.
+- [x] **T6.6** `npm run build` passou (8 páginas), auditorias repetidas e `docs/QA.md` atualizado.
+
+**Pronto quando:** build passa; nenhum `4,6`/`51` relacionado à nota no `dist`; JSON-LD com `4.9`/`219` e horários; Contato e Rodapé exibem o horário; nenhum aviso de “resultados variam” no rodapé.
+**Commit:** `chore: nota 4,9/219, horarios e ajustes de rodape`
+
 ### Decisões pendentes
 
 1. Mensagem dos cards da Home: implementadas as mensagens por rota da matriz + eventos `click_whatsapp_*` da rota. Confirmar com a Lumark/Tintim.
 2. Copy das LPs: rascunho redigido a partir do briefing e já compilando; falta aprovação da Lumark antes do go-live.
 3. Fotos: `src/assets/equipe/` padronizado (já feito); falta `rodrigo-assad`, a fachada e a foto do estacionamento.
-4. Endereço oficial: o escopo traz `R. Alferes Ângelo Sampaio, 542-618 - Água Verde, Curitiba`, mas sem CEP e com numeração em faixa.
-5. Manter o aviso “Os resultados variam de acordo com cada paciente” no rodapé (exigência do briefing).
+4. Endereço oficial: `R. Alferes Ângelo Sampaio, 542-618 — Água Verde, Curitiba/PR` já publicado (TopBar, Contato, Rodapé, Schema e Política); falta o CEP e confirmar a numeração em faixa com o cliente.
+5. ~~Manter o aviso “Os resultados variam…” no rodapé~~ → **decidido: remover** (o briefing não o exige). Ver T6.5.
 6. A mini-galeria das LPs usa recepção, consultório e laboratório (fotos reais disponíveis); trocar por fachada/estacionamento/recepção quando as fotos pendentes chegarem.
