@@ -1,0 +1,40 @@
+---
+import type { LpContent } from '../../data/lps';
+import FAQAccordion from '../FAQAccordion.astro';
+import SectionHeading from '../SectionHeading.astro';
+import WhatsAppCTA from '../WhatsAppCTA.astro';
+
+interface Props {
+  lp: LpContent;
+}
+
+const { lp } = Astro.props;
+---
+
+<section id="duvidas" class="section bg-cream">
+  <div class="container-assad">
+    <SectionHeading
+      eyebrow={lp.faq.eyebrow}
+      title={lp.faq.title}
+      subtitle={lp.faq.subtitle}
+      align="center"
+    />
+
+    <FAQAccordion items={lp.faq.items} />
+
+    <div class="mt-10 text-center">
+      <p class="text-base font-semibold text-ink">Ficou com outra dúvida?</p>
+      <div class="mt-4">
+        <WhatsAppCTA
+          label="Falar com a equipe"
+          location="faq"
+          message={lp.cta.message}
+          eventName={lp.cta.eventName}
+          ctaId={lp.cta.ctaId}
+          specialty={lp.cta.specialty}
+          variant="outline"
+        />
+      </div>
+    </div>
+  </div>
+</section>

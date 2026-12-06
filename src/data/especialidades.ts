@@ -21,7 +21,7 @@ export const ESPECIALIDADES: Specialty[] = [
     route: '/dtm-bruxismo',
     icon: 'stethoscope',
     ctaKey: 'dtm',
-    lpReady: false,
+    lpReady: true,
   },
   {
     slug: 'implantes-periodontia',
@@ -32,7 +32,7 @@ export const ESPECIALIDADES: Specialty[] = [
     route: '/implantes-periodontia',
     icon: 'shield',
     ctaKey: 'implantes',
-    lpReady: false,
+    lpReady: true,
   },
   {
     slug: 'ortodontia',
@@ -43,7 +43,7 @@ export const ESPECIALIDADES: Specialty[] = [
     route: '/ortodontia',
     icon: 'smile',
     ctaKey: 'ortodontia',
-    lpReady: false,
+    lpReady: true,
   },
   {
     slug: 'harmonizacao-orofacial',
@@ -54,7 +54,7 @@ export const ESPECIALIDADES: Specialty[] = [
     route: '/harmonizacao-orofacial',
     icon: 'sparkles',
     ctaKey: 'hof',
-    lpReady: false,
+    lpReady: true,
   },
   {
     slug: 'odontopediatria',
@@ -65,6 +65,6 @@ export const ESPECIALIDADES: Specialty[] = [
     route: '/odontopediatria',
     icon: 'heart',
     ctaKey: 'odped',
-    lpReady: false,
+    lpReady: true,
   },
 ];

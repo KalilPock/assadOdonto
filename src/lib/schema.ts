@@ -39,7 +39,7 @@ export function buildDentistSchema(): Record<string, unknown> {
     name: CLINIC.name,
     url: CLINIC.domain,
     image: `${CLINIC.domain}/og-assad.jpg`,
-    telephone: '+55-41-[TELEFONE]',
+    telephone: CLINIC.phone,
     priceRange: '$$$',
     address: {
       '@type': 'PostalAddress',

@@ -1,8 +1,9 @@
 export const CLINIC = {
   name: 'Assad Odontologia e Saúde',
   domain: 'https://assadodontologia.com.br',
-  whatsapp: '5541000000000',
-  phone: '[PREENCHER]',
+  whatsapp: '5541987522366',
+  whatsappDisplay: '(41) 98752-2366',
+  phone: '+5541987522366',
   email: '[PREENCHER]',
   addressShort: '[ENDERECO_RESUMIDO]',
   addressFull: '[ENDERECO_COMPLETO]',

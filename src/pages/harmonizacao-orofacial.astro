@@ -1,0 +1,8 @@
+---
+import LpLayout from '../layouts/LpLayout.astro';
+import { getLp } from '../data/lps';
+
+const lp = getLp('harmonizacao-orofacial');
+---
+
+<LpLayout lp={lp} />

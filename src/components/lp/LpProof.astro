@@ -1,0 +1,92 @@
+---
+import { CLINIC } from '../../data/clinic';
+import { CLINIC_IMAGES } from '../../data/estrutura';
+import type { LpContent } from '../../data/lps';
+import { REVIEWS } from '../../data/reviews';
+import MediaSlot from '../MediaSlot.astro';
+import ReviewsCarousel from '../ReviewsCarousel.astro';
+import SectionHeading from '../SectionHeading.astro';
+import Icon from '../ui/Icon.astro';
+
+interface Props {
+  lp: LpContent;
+}
+
+const { lp } = Astro.props;
+const reviews = import.meta.env.PROD ? REVIEWS.filter((review) => !review.pending) : REVIEWS;
+const hasGoogleLink = /^https?:\/\//.test(CLINIC.googleReviewsUrl);
+
+const gallery = [
+  {
+    src: CLINIC_IMAGES.recepcao,
+    alt: 'Recepção da Assad Odontologia e Saúde',
+    label: 'Recepção',
+  },
+  {
+    src: CLINIC_IMAGES.consultorio1,
+    alt: 'Consultório da Assad Odontologia e Saúde',
+    label: 'Consultório',
+  },
+  {
+    src: CLINIC_IMAGES.laboratorio,
+    alt: 'Laboratório da Assad Odontologia e Saúde',
+    label: 'Laboratório',
+  },
+];
+---
+
+<section id="avaliacoes" class="section bg-sand">
+  <div class="container-assad">
+    <SectionHeading
+      eyebrow={lp.proof.eyebrow}
+      title={lp.proof.title}
+      subtitle={lp.proof.subtitle}
+    />
+
+    <div class="grid gap-4 sm:grid-cols-3">
+      {
+        gallery.map((item) => (
+          <MediaSlot
+            ratio="4/3"
+            src={item.src}
+            alt={item.alt}
+            label={item.label}
+            sizes="(min-width: 640px) 33vw, 100vw"
+          />
+        ))
+      }
+    </div>
+
+    <div class="mt-12 flex flex-col gap-8 lg:flex-row lg:items-start lg:justify-between">
+      <div class="shrink-0">
+        <p class="font-serif text-5xl font-semibold text-ink">{CLINIC.rating.displayValue}</p>
+        <div class="mt-2 flex gap-1 text-gold" aria-label={`${CLINIC.rating.displayValue} de 5 estrelas`}>
+          {Array.from({ length: 5 }).map(() => <Icon name="star" size={20} />)}
+        </div>
+        <p class="mt-2 text-sm font-medium text-body">{CLINIC.rating.count} avaliações no Google</p>
+
+        {hasGoogleLink && (
+          <a
+            href={CLINIC.googleReviewsUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            data-maps-cta
+            data-event="click_google_maps"
+            data-cta-id="cta-maps-avaliacoes"
+            data-cta-location="final"
+            class="btn btn-outline mt-5 min-h-10 px-5 py-2 text-sm"
+          >
+            <Icon name="external-link" size={16} />
+            Ver avaliações no Google
+          </a>
+        )}
+      </div>
+
+      {reviews.length > 0 && (
+        <div class="min-w-0 flex-1 lg:max-w-3xl">
+          <ReviewsCarousel reviews={reviews.slice(0, 3)} />
+        </div>
+      )}
+    </div>
+  </div>
+</section>

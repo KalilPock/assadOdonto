@@ -1,0 +1,35 @@
+---
+import type { LpContent } from '../data/lps';
+import HomeContact from '../components/Home/HomeContact.astro';
+import LpFaq from '../components/lp/LpFaq.astro';
+import LpHero from '../components/lp/LpHero.astro';
+import LpMethod from '../components/lp/LpMethod.astro';
+import LpProof from '../components/lp/LpProof.astro';
+import LpSpecialist from '../components/lp/LpSpecialist.astro';
+import LpSymptoms from '../components/lp/LpSymptoms.astro';
+import Layout from './Layout.astro';
+
+interface Props {
+  lp: LpContent;
+}
+
+const { lp } = Astro.props;
+---
+
+<Layout
+  title={lp.seo.title}
+  description={lp.seo.description}
+  canonicalPath={`${lp.route}/`}
+  headerVariant="lp"
+  cta={lp.cta}
+>
+  <main>
+    <LpHero lp={lp} />
+    <LpSymptoms lp={lp} />
+    <LpMethod lp={lp} />
+    <LpSpecialist lp={lp} />
+    <LpProof lp={lp} />
+    <LpFaq lp={lp} />
+    <HomeContact cta={lp.cta} />
+  </main>
+</Layout>

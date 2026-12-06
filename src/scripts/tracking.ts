@@ -22,7 +22,8 @@ document.addEventListener('click', (e) => {
     specialty: el.dataset.specialty ?? 'home',
     cta_location: el.dataset.ctaLocation,
     cta_id: el.dataset.ctaId,
-    event_id: 'wa_' + Date.now() + '_' + Math.random().toString(36).slice(2, 8),
+    event_id:
+      (isWa ? 'wa_' : 'maps_') + Date.now() + '_' + Math.random().toString(36).slice(2, 8),
     page_path: location.pathname,
     ...utms,
   });

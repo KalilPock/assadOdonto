@@ -573,7 +573,7 @@ PageSpeed Mobile ≥ 90, LCP < 2,5 s, CLS < 0,1, INP < 200 ms. Todas as `<img>` 
 
 | Insumo | Onde entra |
 |---|---|
-| Número oficial do WhatsApp (`5541XXXXXXXXX`) | `clinic.ts` |
+| ✅ Número oficial do WhatsApp: **(41) 98752-2366** (`5541987522366`) | `clinic.ts` (aplicado) |
 | ID do container GTM (`GTM-XXXXXXX`) | `clinic.ts` |
 | Endereço completo, CEP, coordenadas, link/embed do Google Maps, horários | `clinic.ts`, Top Bar, Contato, Rodapé, Schema |
 | CRO-PR CL da clínica; nome + CRO-PR do Responsável Técnico; CRO-PR dos 4 doutores | Top Bar, Rodapé, cards de equipe |
@@ -593,9 +593,9 @@ PageSpeed Mobile ≥ 90, LCP < 2,5 s, CLS < 0,1, INP < 200 ms. Todas as `<img>` 
 
 ### Fase 0 — Insumos e decisões (bloqueia go-live, não o código)
 
-- [ ] **T0.1** Dados oficiais em `src/data/clinic.ts`: WhatsApp `5541XXXXXXXXX`, endereço completo, CEP, coordenadas, horários, CRO-PR CL, nome/CRO do RT, CRO dos 4 especialistas, GTM ID, `mapsUrl`, `mapsEmbedUrl` e `googleReviewsUrl`.
+- [ ] **T0.1** Dados oficiais em `src/data/clinic.ts`: WhatsApp ✅ `5541987522366`; restam endereço completo, CEP, coordenadas, horários, CRO-PR CL, nome/CRO do RT, CRO dos 4 especialistas, GTM ID, `mapsUrl`, `mapsEmbedUrl` e `googleReviewsUrl`.
 - [ ] **T0.2** Confirmar com Lumark/Tintim a matriz das mensagens dos cards da Home (mensagem por rota + evento/`cta-id` por rota).
-- [ ] **T0.3** Receber mídias: fachada, estacionamento, foto do Dr. Rodrigo, `public/og-assad.jpg` 1200x630 e 6–8 avaliações reais do Google.
+- [ ] **T0.3** Receber mídias: fachada, estacionamento, foto do Dr. Rodrigo e 6–8 avaliações reais do Google. (`public/og-assad.jpg` já foi criada.)
 - [ ] **T0.4** Aprovar a copy das 5 LPs (estrutura na seção 08 do briefing; texto final validado pela Lumark).
 
 ### Fase 1 — Correções globais e Home
@@ -605,52 +605,55 @@ PageSpeed Mobile ≥ 90, LCP < 2,5 s, CLS < 0,1, INP < 200 ms. Todas as `<img>` 
 - [x] **T1.3** `src/data/equipe.ts`: fotos movidas de `src/assets/doutores/` para `src/assets/equipe/` com os slugs esperados; fontes comprimidas para ~100 KB. Dr. Rodrigo segue pendente.
 - [x] **T1.4** `src/data/estrutura.ts`: recepção/sala de espera removidas da Estrutura; incluídos `consultorio-3` e `laboratorio`; `estacionamento` fica como placeholder até a foto chegar.
 - [x] **T1.5** `HomeHero`: usa `fachada` quando existir; fallback `recepcao` + `sala-de-espera` sem repetir a Estrutura.
-- [x] **T1.6** Cards de especialidade: mensagens, eventos e `data-cta-id` alinhados à matriz por rota (`dtm`, `implantes`, `ortodontia`, `hof`, `odped`). O link “Saiba mais” fica para a Fase 2, quando as LPs existirem.
+- [x] **T1.6** Cards de especialidade: mensagens, eventos e `data-cta-id` alinhados à matriz por rota (`dtm`, `implantes`, `ortodontia`, `hof`, `odped`). O link “Saiba mais” foi habilitado na Fase 2.
 - [ ] **T1.7** `HomeReviews` + `reviews.ts`: inserir 6–8 avaliações reais e habilitar o link do Google.
 - [ ] **T1.8** `HomeContact` + `MapFacade`: preencher `mapsUrl` e `mapsEmbedUrl` reais.
 - [ ] **T1.9** Preencher dados legais no `TopBar`, `Footer`, `HomeContact` e `Schema`.
-- [ ] **T1.10** Adicionar `public/og-assad.jpg` e validar `og:image`.
+- [x] **T1.10** `public/og-assad.jpg` criado em 1200x630 (56 KB) via `npm run og`; `og:image`, dimensões e `twitter:image` validados no build.
 - [x] **T1.11** Validado no build: 1 único `<h1>`, ordem das âncoras correta e título correto.
 - [x] **T1.12** `npm run build` passou após as alterações da Fase 1.
 
 ### Fase 2 — Infraestrutura das LPs + 404
 
-- [ ] **T2.1** Criar `src/data/lps.ts` com conteúdo tipado das 5 rotas.
-- [ ] **T2.2** Criar `src/layouts/LpLayout.astro` com `headerVariant="lp"`, SEO/canonical e contexto de CTA.
-- [ ] **T2.3** Criar `src/components/lp/LpHero.astro`, `LpSymptoms.astro`, `LpMethod.astro`, `LpSpecialist.astro`, `LpProof.astro` e `LpFaq.astro`.
-- [ ] **T2.4** Parametrizar `Layout`, `Header`, `Footer` e `StickyMobileCTA` para usar mensagem/evento/`cta-id` da rota.
-- [ ] **T2.5** Criar `src/pages/404.astro` com `noindex`.
-- [ ] **T2.6** Criar as 5 páginas em `src/pages/` consumindo `LpLayout`.
-- [ ] **T2.7** Habilitar `lpReady: true` em `especialidades.ts` e exibir o link “Saiba mais” em todos os cards.
-- [ ] **T2.8** `npm run build` e validação do template.
+- [x] **T2.1** `src/data/lps.ts` criado com conteúdo tipado das 5 rotas (SEO, hero, sintomas, método, prova social, FAQ e CTA).
+- [x] **T2.2** `src/layouts/LpLayout.astro` criado com `headerVariant="lp"`, SEO/canonical e contexto de CTA.
+- [x] **T2.3** Componentes criados em `src/components/lp/`: `LpHero`, `LpSymptoms`, `LpMethod`, `LpSpecialist`, `LpProof` e `LpFaq`.
+- [x] **T2.4** `Layout`, `Header`, `Footer`, `StickyMobileCTA` e `HomeContact` parametrizados com `CtaContext`.
+- [x] **T2.5** `src/pages/404.astro` criado com `noindex`.
+- [x] **T2.6** As 5 páginas de LP criadas em `src/pages/` consumindo `LpLayout`.
+- [x] **T2.7** `lpReady: true` aplicado; os 5 cards da Home exibem “Saiba mais” apontando para a LP.
+- [x] **T2.8** `npm run build` passou: **8 páginas** geradas (Home, 5 LPs, privacidade e 404).
+- [x] **T2.9** Testes de build: 1 `<h1>` por rota, canonical e robots corretos, sitemap sem `/404`, header das LPs sem menu, 8 CTAs por LP com a mensagem da rota e cards da Home linkando para as 5 LPs.
 
 ### Fase 3 — Sprint 1
 
-- [ ] **T3.1** Finalizar `/dtm-bruxismo`.
-- [ ] **T3.2** Finalizar `/implantes-periodontia`.
-- [ ] **T3.3** QA Sprint 1 (build, links, WhatsApp UTF-8, 1 evento por clique, canonical, títulos, responsividade).
+- [x] **T3.1** `/dtm-bruxismo` criada e compilando.
+- [x] **T3.2** `/implantes-periodontia` criada e compilando.
+- [ ] **T3.3** QA Sprint 1 completo. Número oficial já configurado (`5541987522366`); falta testar o deep-link em iOS/Android/desktop e validar o GTM real no Tag Assistant.
 
 ### Fase 4 — Sprint 2 e 3
 
-- [ ] **T4.1** Finalizar `/ortodontia`.
-- [ ] **T4.2** Finalizar `/harmonizacao-orofacial`.
-- [ ] **T4.3** Finalizar `/odontopediatria`.
-- [ ] **T4.4** QA das três rotas.
+- [x] **T4.1** `/ortodontia` criada e compilando (copy draft; foto do Dr. Rodrigo pendente).
+- [x] **T4.2** `/harmonizacao-orofacial` criada e compilando.
+- [x] **T4.3** `/odontopediatria` criada e compilando.
+- [ ] **T4.4** QA final das três rotas (depende de copy aprovada pela Lumark e dados oficiais).
 
 ### Fase 5 — Privacidade, tracking e QA final
 
-- [ ] **T5.1** Atualizar `politica-de-privacidade.astro` e reescrever o `.md` com cookies, GTM, GA4, Meta Pixel, Google Ads, redirecionamento ao WhatsApp, bases legais, retenção, direitos e contato do controlador.
-- [ ] **T5.2** Validar GTM + Consent Mode v2 + CSP quando o ID real chegar.
-- [ ] **T5.3** Validar Schema `Dentist`, sitemap sem `/404`, `robots.txt`, `_headers` e canonical em todas as rotas.
-- [ ] **T5.4** Medir PageSpeed/LCP/CLS/INP; revisar contraste, foco, FAQ por teclado e `alt`.
-- [ ] **T5.5** Rodar auditorias de termos proibidos, placeholders, `<h1>` e slots vazios.
-- [ ] **T5.6** Gerar `docs/QA.md`.
+- [x] **T5.1** `politica-de-privacidade.astro` atualizada (title/description/canonical) e `.md` reescrito com controlador, dados coletados, finalidades, bases legais, cookies, GTM, GA4, Google Ads, Meta Pixel, Consent Mode v2, redirecionamento ao WhatsApp, compartilhamento, retenção, direitos, segurança e contato.
+- [ ] **T5.2** Validar GTM + Consent Mode v2 + CSP quando o ID real chegar. Código e CSP revisados; GTM permanece desativado enquanto o ID for `GTM-XXXXXXX`.
+- [x] **T5.3** Schema `Dentist`, sitemap sem `/404`, `robots.txt`, `_headers` e canonical validados no build. Canonical das LPs e da privacidade alinhado ao sitemap com barra final.
+- [ ] **T5.4** Medir PageSpeed/LCP/CLS/INP; revisar contraste, foco, FAQ por teclado e `alt`. Revisão de contraste, foco e FAQ concluída; falta apenas a medição real em preview/produção.
+- [x] **T5.5** Auditorias executadas: termos proibidos, placeholders, `<h1>`, slots vazios e links das LPs.
+- [x] **T5.6** `docs/QA.md` criado com o checklist da seção 09 do briefing.
 - [ ] **T5.7** Go-live: domínio, DNS/SSL, dados legais publicados e WhatsApp testado em iOS, Android e desktop.
+- [x] **T5.8** Acessibilidade: `--color-gold-strong` escurecido para 4,5:1+ sobre cream/sand, `text-body/80` trocado por `text-body`, FAQ em `<details>/<summary>` navegável por teclado e ícones com `aria-hidden`.
 
 ### Decisões pendentes
 
-1. Mensagem dos cards da Home: recomendação é usar as mensagens por rota da matriz + eventos `click_whatsapp_*` da rota (já implementado na Fase 1).
-2. Copy das LPs: redigir a partir do briefing e validar com a Lumark.
-3. Fotos: padronizar `src/assets/equipe/` (já feito); falta `rodrigo-assad` e a fachada.
+1. Mensagem dos cards da Home: implementadas as mensagens por rota da matriz + eventos `click_whatsapp_*` da rota. Confirmar com a Lumark/Tintim.
+2. Copy das LPs: rascunho redigido a partir do briefing e já compilando; falta aprovação da Lumark antes do go-live.
+3. Fotos: `src/assets/equipe/` padronizado (já feito); falta `rodrigo-assad`, a fachada e a foto do estacionamento.
 4. Endereço oficial: o escopo traz `R. Alferes Ângelo Sampaio, 542-618 - Água Verde, Curitiba`, mas sem CEP e com numeração em faixa.
 5. Manter o aviso “Os resultados variam de acordo com cada paciente” no rodapé (exigência do briefing).
+6. A mini-galeria das LPs usa recepção, consultório e laboratório (fotos reais disponíveis); trocar por fachada/estacionamento/recepção quando as fotos pendentes chegarem.
