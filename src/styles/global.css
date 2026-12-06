@@ -36,14 +36,31 @@
 
 @layer base {
   html { scroll-behavior: smooth; scroll-padding-top: 6rem; }
+  html, body { overflow-x: clip; }
   body { @apply bg-cream font-sans text-body antialiased; }
   h1, h2 { @apply font-serif text-ink; }
   h3, h4 { @apply font-sans font-semibold text-ink; }
   :focus-visible { outline: 2px solid var(--color-gold-strong); outline-offset: 3px; }
+  #conteudo:focus { outline: none; }
   @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 }
 
 @layer components {
+  .skip-link {
+    position: fixed;
+    top: 0.75rem;
+    left: 0.75rem;
+    z-index: 100;
+    transform: translateY(-200%);
+    border-radius: var(--radius-pill);
+    background: var(--color-graphite);
+    color: #fff;
+    padding: 0.75rem 1.25rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    box-shadow: var(--shadow-card);
+  }
+  .skip-link:focus { transform: translateY(0); }
   .btn { @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-pill px-7 py-3.5 text-base font-semibold transition-colors duration-200; }
   .btn-primary { @apply bg-gold-strong text-white shadow-card hover:bg-espresso; }
   .btn-outline { @apply border border-gold-strong text-espresso hover:bg-sand; }

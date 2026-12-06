@@ -17,7 +17,7 @@ const { reviews } = Astro.props;
     {
       reviews.map((review) => (
         <article class="card w-[85%] shrink-0 snap-start sm:w-[48%] lg:w-[32%]">
-          <div class="flex gap-0.5 text-gold" aria-label={`${review.rating} de 5 estrelas`}>
+          <div class="flex gap-0.5 text-gold" role="img" aria-label={`${review.rating} de 5 estrelas`}>
             {Array.from({ length: 5 }).map((_, i) => (
               <Icon name="star" size={16} class={i < review.rating ? 'text-gold' : 'text-line'} />
             ))}

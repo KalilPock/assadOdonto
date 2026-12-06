@@ -35,7 +35,7 @@ const year = new Date().getFullYear();
       </div>
 
       <div>
-        <h3 class="text-sm font-semibold uppercase tracking-[0.14em] text-gold">Contato</h3>
+        <h2 class="font-sans text-sm font-semibold uppercase tracking-[0.14em] text-gold">Contato</h2>
         <ul class="mt-4 space-y-3 text-sm text-white/70">
           <li class="flex items-start gap-2">
             <Icon name="map-pin" size={18} class="mt-0.5 text-gold" />
@@ -49,19 +49,19 @@ const year = new Date().getFullYear();
       </div>
 
       <div>
-        <h3 class="text-sm font-semibold uppercase tracking-[0.14em] text-gold">Navegação</h3>
+        <h2 class="font-sans text-sm font-semibold uppercase tracking-[0.14em] text-gold">Navegação</h2>
         <ul class="mt-4 space-y-2 text-sm text-white/70">
           {
             links.map((link) => (
               <li>
-                <a href={resolve(link.href)} class="transition-colors hover:text-white">
+                <a href={resolve(link.href)} class="inline-flex min-h-6 items-center transition-colors hover:text-white">
                   {link.label}
                 </a>
               </li>
             ))
           }
           <li>
-            <a href="/politica-de-privacidade" class="transition-colors hover:text-white">
+            <a href="/politica-de-privacidade" class="inline-flex min-h-6 items-center transition-colors hover:text-white">
               Política de Privacidade
             </a>
           </li>
@@ -69,7 +69,7 @@ const year = new Date().getFullYear();
       </div>
 
       <div>
-        <h3 class="text-sm font-semibold uppercase tracking-[0.14em] text-gold">Atendimento</h3>
+        <h2 class="font-sans text-sm font-semibold uppercase tracking-[0.14em] text-gold">Atendimento</h2>
         <div class="mt-4">
           <WhatsAppCTA
             label="Falar no WhatsApp"

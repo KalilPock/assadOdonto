@@ -643,11 +643,12 @@ PageSpeed Mobile ≥ 90, LCP < 2,5 s, CLS < 0,1, INP < 200 ms. Todas as `<img>` 
 - [x] **T5.1** `politica-de-privacidade.astro` atualizada (title/description/canonical) e `.md` reescrito com controlador, dados coletados, finalidades, bases legais, cookies, GTM, GA4, Google Ads, Meta Pixel, Consent Mode v2, redirecionamento ao WhatsApp, compartilhamento, retenção, direitos, segurança e contato.
 - [ ] **T5.2** Validar GTM + Consent Mode v2 + CSP quando o ID real chegar. Código e CSP revisados; GTM permanece desativado enquanto o ID for `GTM-XXXXXXX`.
 - [x] **T5.3** Schema `Dentist`, sitemap sem `/404`, `robots.txt`, `_headers` e canonical validados no build. Canonical das LPs e da privacidade alinhado ao sitemap com barra final.
-- [ ] **T5.4** Medir PageSpeed/LCP/CLS/INP; revisar contraste, foco, FAQ por teclado e `alt`. Revisão de contraste, foco e FAQ concluída; falta apenas a medição real em preview/produção.
+- [x] **T5.4** PageSpeed/LCP/CLS/INP medidos no Lighthouse local (Home mobile 94–98, LPs 99, desktop 95; LCP 1,7 s, CLS ≤ 0,032) e revisão de contraste, foco, FAQ por teclado e `alt` concluída. Repetir a medição no host real antes do go-live.
 - [x] **T5.5** Auditorias executadas: termos proibidos, placeholders, `<h1>`, slots vazios e links das LPs.
 - [x] **T5.6** `docs/QA.md` criado com o checklist da seção 09 do briefing.
 - [ ] **T5.7** Go-live: domínio, DNS/SSL, dados legais publicados e WhatsApp testado em iOS, Android e desktop.
 - [x] **T5.8** Acessibilidade: `--color-gold-strong` escurecido para 4,5:1+ sobre cream/sand, `text-body/80` trocado por `text-body`, FAQ em `<details>/<summary>` navegável por teclado e ícones com `aria-hidden`.
+- [x] **T5.9** QA automatizado em Chromium 156 + axe-core 4.14: 22 combinações de rota × viewport sem overflow, 0 violações WCAG A/AA, alvos de toque ≥ 24 px, `inert` no CTA fixo oculto, skip link funcional e 0 links/âncoras quebrados.
 
 ### Decisões pendentes
 

@@ -60,7 +60,7 @@ const gallery = [
     <div class="mt-12 flex flex-col gap-8 lg:flex-row lg:items-start lg:justify-between">
       <div class="shrink-0">
         <p class="font-serif text-5xl font-semibold text-ink">{CLINIC.rating.displayValue}</p>
-        <div class="mt-2 flex gap-1 text-gold" aria-label={`${CLINIC.rating.displayValue} de 5 estrelas`}>
+        <div class="mt-2 flex gap-1 text-gold" role="img" aria-label={`${CLINIC.rating.displayValue} de 5 estrelas`}>
           {Array.from({ length: 5 }).map(() => <Icon name="star" size={20} />)}
         </div>
         <p class="mt-2 text-sm font-medium text-body">{CLINIC.rating.count} avaliações no Google</p>

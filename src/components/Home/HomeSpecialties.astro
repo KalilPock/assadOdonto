@@ -40,13 +40,15 @@ const [featured, secondary] = [ESPECIALIDADES.slice(0, 2), ESPECIALIDADES.slice(
                   message={WHATSAPP_MESSAGES[spec.ctaKey]}
                   eventName={SPECIALTY_CTA[spec.ctaKey].eventName}
                   ctaId={SPECIALTY_CTA[spec.ctaKey].ctaId}
+                  ariaLabel={`Agendar avaliação de ${spec.title} pelo WhatsApp`}
                   variant="outline"
                   class="min-h-10 px-5 py-2 text-sm"
                 />
                 {spec.lpReady && (
                   <a
                     href={spec.route}
-                    class="text-sm font-semibold text-espresso underline-offset-4 hover:text-gold-strong hover:underline"
+                    aria-label={`Saiba mais sobre ${spec.title}`}
+                    class="inline-flex min-h-6 items-center text-sm font-semibold text-espresso underline-offset-4 hover:text-gold-strong hover:underline"
                   >
                     Saiba mais
                   </a>
@@ -78,13 +80,15 @@ const [featured, secondary] = [ESPECIALIDADES.slice(0, 2), ESPECIALIDADES.slice(
                 message={WHATSAPP_MESSAGES[spec.ctaKey]}
                 eventName={SPECIALTY_CTA[spec.ctaKey].eventName}
                 ctaId={SPECIALTY_CTA[spec.ctaKey].ctaId}
+                ariaLabel={`Agendar avaliação de ${spec.title} pelo WhatsApp`}
                 variant="outline"
                 class="min-h-10 px-5 py-2 text-sm"
               />
               {spec.lpReady && (
                 <a
                   href={spec.route}
-                  class="text-sm font-semibold text-espresso underline-offset-4 hover:text-gold-strong hover:underline"
+                  aria-label={`Saiba mais sobre ${spec.title}`}
+                  class="inline-flex min-h-6 items-center text-sm font-semibold text-espresso underline-offset-4 hover:text-gold-strong hover:underline"
                 >
                   Saiba mais
                 </a>

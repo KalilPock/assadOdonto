@@ -172,10 +172,12 @@ const hasValidGtm =
       )
     }
 
+    <a href="#conteudo" class="skip-link">Pular para o conteúdo</a>
+
     <TopBar />
     <Header links={navLinks} variant={headerVariant} cta={cta} />
 
-    <div class="flex-1">
+    <div id="conteudo" tabindex="-1" class="flex-1">
       <slot />
     </div>
 

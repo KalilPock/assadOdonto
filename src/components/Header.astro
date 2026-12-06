@@ -35,7 +35,7 @@ const resolve = (href: string) => (href.startsWith('#') && !isHome ? `/${href}` 
           {links.map((link) => (
             <a
               href={resolve(link.href)}
-              class="text-sm font-medium text-body transition-colors hover:text-gold-strong"
+              class="inline-flex min-h-6 items-center text-sm font-medium text-body transition-colors hover:text-gold-strong"
             >
               {link.label}
             </a>
@@ -45,7 +45,7 @@ const resolve = (href: string) => (href.startsWith('#') && !isHome ? `/${href}` 
     }
 
     <div class="flex items-center gap-2">
-      <div class="hidden sm:block">
+      <div class={isLp ? 'block' : 'hidden sm:block'}>
         <WhatsAppCTA
           label="Agendar"
           location="header"

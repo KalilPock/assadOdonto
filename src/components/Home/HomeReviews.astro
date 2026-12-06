@@ -18,7 +18,7 @@ const hasGoogleLink = /^https?:\/\//.test(CLINIC.googleReviewsUrl);
 
     <div class="flex flex-col items-start gap-3 text-left">
       <p class="font-serif text-5xl font-semibold text-ink">{CLINIC.rating.displayValue}</p>
-      <div class="flex gap-1 text-gold" aria-label={`${CLINIC.rating.displayValue} de 5 estrelas`}>
+      <div class="flex gap-1 text-gold" role="img" aria-label={`${CLINIC.rating.displayValue} de 5 estrelas`}>
         {Array.from({ length: 5 }).map(() => <Icon name="star" size={20} />)}
       </div>
       <p class="text-sm font-medium text-body">{CLINIC.rating.count} avaliações no Google</p>

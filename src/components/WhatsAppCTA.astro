@@ -21,6 +21,7 @@ interface Props {
   message?: string;
   variant?: 'primary' | 'outline' | 'outline-dark';
   showIcon?: boolean;
+  ariaLabel?: string;
   class?: string;
 }
 
@@ -33,6 +34,7 @@ const {
   message = WHATSAPP_MESSAGES.home,
   variant = 'primary',
   showIcon = true,
+  ariaLabel,
   class: className = '',
 } = Astro.props;
 
@@ -52,6 +54,7 @@ const variantClasses = {
   data-specialty={specialty}
   data-cta-id={ctaId}
   data-cta-location={location}
+  aria-label={ariaLabel}
   class:list={[variantClasses, className]}
 >
   {showIcon && <Icon name="whatsapp" size={18} />}

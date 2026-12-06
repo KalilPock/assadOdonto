@@ -13,4 +13,11 @@ import { Content as PrivacyPolicyContent } from '../content/politica-de-privacid
       <PrivacyPolicyContent />
     </article>
   </main>
+
+  <script is:inline>
+    // Tabelas largas rolam na horizontal; o tabindex permite rolagem por teclado.
+    document.querySelectorAll('.privacy-policy table').forEach(function (table) {
+      table.setAttribute('tabindex', '0');
+    });
+  </script>
 </Layout>

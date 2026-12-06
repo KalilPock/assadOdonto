@@ -19,15 +19,76 @@ Checklist de aceite pré-go-live espelhando a seção 09 do Briefing Técnico v1
 - Nenhuma avaliação com `pending: true` aparece no build de produção.
 - Nenhum termo proibido encontrado em `src` ou `dist` (`grátis`, `gratuito`, `promoção`, `desconto`, `orçamento`, `lorem`).
 
+## QA automatizado — 6 de dezembro de 2026
+
+Executado sobre `npm run preview` com Chromium 156 via DevTools Protocol, axe-core 4.14 e Lighthouse 12.
+
+### Navegação e layout
+
+- 8 rotas testadas em 320, 360, 390, 768, 1024 e 1440 px sem overflow horizontal.
+- 90 links internos e 29 âncoras sem destino quebrado.
+- 0 IDs duplicados; 1 `<h1>` por rota e nenhum salto de nível de heading.
+- 0 imagens sem `alt` e 0 imagens quebradas.
+- 0 links ou botões sem nome acessível.
+- Alvos de toque com no mínimo 24×24 px.
+- `robots` e canonical corretos; sitemap XML válido com 7 URLs.
+
+### Interações
+
+- Menu mobile: abre, atualiza `aria-expanded`/`aria-label`, fecha com Escape e ao clicar em um link.
+- FAQ: abre por clique e por Enter no `<summary>`, com foco preservado.
+- Banner de cookies: aparece sem consentimento, grava `granted`, desaparece e não reaparece após recarregar.
+- CTA fixo mobile: fica `inert` fora da tela e recebe foco apenas depois de aparecer.
+- Skip link: primeiro Tab revela “Pular para o conteúdo” e move o foco para `#conteudo`.
+- `prefers-reduced-motion`: animações e `scroll-behavior` desativados; conteúdo visível.
+- Sem JavaScript: conteúdo, CTAs e links de WhatsApp continuam visíveis.
+
+### Tracking e consentimento
+
+- `consent default` inicia com todas as finalidades em `denied`.
+- “Aceitar” grava `assad_consent=granted` e envia `consent update`.
+- 1 evento `click_whatsapp_*` por clique, com `event_id`, `specialty`, `cta_location`, `cta_id` e `page_path`.
+- UTMs e `gclid` preservados em `sessionStorage` e anexados ao evento.
+- `wa.me` responde 302 para `api.whatsapp.com` com o telefone `5541987522366` e a mensagem decodificada corretamente.
+
+### Acessibilidade
+
+- **0 violações** axe-core (WCAG 2.0/2.1/2.2 A/AA) em 22 combinações de rota × viewport (8 rotas em 390/1440 + Home e `/implantes-periodontia` em 360/768/1024).
+- Foco visível com contorno `#7A5A18` de 2 px e offset de 3 px.
+
+### Lighthouse (local)
+
+| Página | Performance | Acessibilidade | Boas práticas | SEO |
+|---|---|---|---|---|
+| Home mobile | 94–98 | 100 | 100 | 100 |
+| `/dtm-bruxismo` mobile | 99 | 100 | 100 | 100 |
+| `/implantes-periodontia` mobile | 99 | 100 | 100 | 100 |
+| Home desktop | 95 | 100 | 100 | 100 |
+
+> Os valores variam conforme a carga da máquina. A medição oficial deve ser feita no preview publicado.
+
+### Correções feitas durante o QA
+
+- `overflow-x: clip` em `html`/`body` para evitar rolagem horizontal durante as animações de entrada.
+- Header das LPs passou a exibir o WhatsApp também no mobile.
+- CTA fixo mobile marcado como `inert` enquanto está fora da tela.
+- Skip link + `#conteudo` com `tabindex="-1"`.
+- Títulos do rodapé promovidos a `h2` (corrige salto de heading no 404).
+- Alvos de toque de 24 px nos links do rodapé, na navegação desktop e em “Saiba mais”.
+- `role="img"` nas estrelas de avaliação.
+- Tabelas da política de privacidade focáveis para rolagem por teclado.
+- Nomes acessíveis específicos nos CTAs dos cards da Home.
+- `<h1>` do 404 com tamanho de título.
+
 ## Checklist obrigatório
 
 | Área | Critério | Status | Observação |
 |---|---|---|---|
-| Performance | PageSpeed Mobile ≥ 90 e Desktop ≥ 95 na Home e LPs da Sprint 1 | ⏳ Pendente | Medição real no PageSpeed/Lighthouse ainda não executada. Build sem JS de terceiros; imagens convertidas para WebP; vídeo com `preload="none"`. |
-| Responsividade | Sem overflow em 360/390/768/1440 | ⏳ Pendente | Teste visual em dispositivos reais ainda não executado. Código é mobile-first e usa `container-assad`. |
-| WhatsApp Deep-Link | Botões testados em iOS, Android e desktop com número correto e UTF-8 | ⏳ Parcial | Número oficial **`5541987522366`** aplicado em `clinic.ts`; os 62 links do build apontam para ele. Falta o teste em dispositivos reais e desktop. |
-| Tracking & GTM | GTM ativo em todas as rotas; `click_whatsapp_*` 1x por clique com `event_id` e UTMs | ⏳ Parcial | Código de Consent Mode, atribuição e delegação de clique implementado. GTM não é renderizado enquanto o ID for `GTM-XXXXXXX`; validação no Tag Assistant pendente. |
-| SEO & Schema | H1 único, canonical, sitemap, robots, JSON-LD e Open Graph | ⏳ Parcial | H1 único em todas as rotas, canonical e robots corretos, sitemap sem `/404`, JSON-LD válido no build. `og-assad.jpg` 1200x630 presente com `og:image`, dimensões e `twitter:image`. Falta validação no Rich Results Test e preview real no WhatsApp. |
+| Performance | PageSpeed Mobile ≥ 90 e Desktop ≥ 95 na Home e LPs da Sprint 1 | ⏳ Parcial | Lighthouse local (6 dez): Home mobile **94–98**, `/dtm-bruxismo` e `/implantes-periodontia` mobile **99**, Home desktop **95**. LCP 1,7 s, CLS 0–0,032, TBT 50–530 ms conforme carga da máquina. Falta confirmar no host real. |
+| Responsividade | Sem overflow em 360/390/768/1440 | ✅ OK | Testado no Chromium em 320, 360, 390, 768, 1024 e 1440 px: `scrollWidth` igual ao viewport em todas as rotas. |
+| WhatsApp Deep-Link | Botões testados em iOS, Android e desktop com número correto e UTF-8 | ⏳ Parcial | Número oficial **`5541987522366`** aplicado; 62 links corretos e `wa.me` responde 302 para `api.whatsapp.com` com o telefone certo. Falta o teste em aparelhos reais. |
+| Tracking & GTM | GTM ativo em todas as rotas; `click_whatsapp_*` 1x por clique com `event_id` e UTMs | ⏳ Parcial | Validado no Chromium: Consent Mode inicia `denied`, banner aceita/recusa, `consent update` dispara, 1 evento por clique, `event_id`, `cta_id`, `specialty`, `page_path` e UTMs presentes. Falta o GTM real no Tag Assistant. |
+| SEO & Schema | H1 único, canonical, sitemap, robots, JSON-LD e Open Graph | ⏳ Parcial | H1 único, canonical, robots, sitemap XML válido, JSON-LD `Dentist` parseado sem placeholders e `og-assad.jpg` 1200x630 com dimensões e `twitter:image`. Falta Rich Results Test e preview real no WhatsApp. |
 | DNS & SSL | HTTPS, certificado válido e redirect 301 http → https / www | ⏳ Pendente | Depende do apontamento do domínio `assadodontologia.com.br`. |
 | Conformidade Legal | CRO-PR CL, CRO do RT, CRO dos 4 doutores, Política de Privacidade e Cookie Banner | ⏳ Parcial | Política de Privacidade reescrita e Cookie Banner presente em todas as rotas. CROs, CNPJ, endereço/CEP e contato ainda estão em `[PREENCHER]`. |
 
@@ -36,7 +97,7 @@ Checklist de aceite pré-go-live espelhando a seção 09 do Briefing Técnico v1
 ### Estrutura e SEO
 
 - 1 `<h1>` por rota em `/`, 5 LPs, `/politica-de-privacidade` e `/404`.
-- Títulos e descriptions conferidos no `dist/`.
+- Títulos e descriptions conferidos no `dist/`. O título de `/ortodontia` tem 66 caracteres (limite interno de 65) e a description do `/404` tem 45 (texto definido no plano); ambos são aceitáveis e não truncam de forma relevante.
 - Canonical absoluto em todas as rotas.
 - `/404` com `noindex, nofollow`.
 - Header das LPs sem menu de navegação.
@@ -76,12 +137,16 @@ A Política de Privacidade agora cobre:
 ### Acessibilidade e contraste
 
 - `:focus-visible` global em `global.css` com contorno `gold-strong` e offset, aplicado a links, botões e `<summary>`.
+- Skip link “Pular para o conteúdo” no topo de todas as rotas, apontando para `#conteudo`.
 - FAQ construído com `<details>/<summary>` nativos: abre por teclado (Enter/Espaço) e expõe estado aberto/fechado ao leitor de tela.
 - Ícones do componente `Icon` usam `aria-hidden="true"`; o texto do link/botão carrega o rótulo.
-- Estrelas de avaliação têm `aria-label` com a nota.
+- Estrelas de avaliação usam `role="img"` com `aria-label` da nota.
 - Contraste ajustado: `--color-gold-strong` passou de `#8F691F` para `#7A5A18` (≈ 6,0:1 sobre cream e ≈ 5,4:1 sobre sand).
-- `text-body/80` (≈ 4,3:1) trocado por `text-body` (≈ 6,7:1) nos heroes da Home e das LPs.
+- `text-body/80` (≈ 4,3:1) trocado por `text-body` (≈ 7,0:1) nos heroes da Home e das LPs.
 - Imagens usam `alt` descritivo; logos decorativas usam `alt=""`.
+- Alvos de toque de no mínimo 24×24 px nos links de navegação, rodapé e “Saiba mais”.
+- Tabelas largas da política de privacidade recebem `tabindex="0"` para rolagem por teclado.
+- CTA fixo mobile usa `inert` enquanto está fora da tela, evitando foco em elemento invisível.
 
 ## Insumos pendentes da Lumark / cliente
 
@@ -106,6 +171,11 @@ npm run build
 grep -rniE "lorem|gratuit|grátis|promoç|desconto|orçamento" src dist
 grep -rho '\[PREENCHER\]\|GTM-XXXXXXX\|5541000000000' dist | sort | uniq -c
 grep -rl 'data-media-slot="empty"' dist | sort
+
+# Lighthouse local (preview em http://localhost:4322)
+CHROME_PATH=/usr/bin/chromium npx lighthouse@12 http://localhost:4322/ \
+  --quiet --chrome-flags="--headless=new --no-sandbox" \
+  --only-categories=performance,accessibility,best-practices,seo
 ```
 
 ## Próximos passos para fechar o go-live
