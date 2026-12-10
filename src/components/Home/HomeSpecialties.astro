@@ -1,4 +1,6 @@
 ---
+import { Image } from 'astro:assets';
+import { BANNER_ALTS, getBanner } from '../../data/banners';
 import { ESPECIALIDADES } from '../../data/especialidades';
 import { SPECIALTY_CTA, WHATSAPP_MESSAGES } from '../../lib/whatsapp';
 import SectionHeading from '../SectionHeading.astro';
@@ -18,84 +20,135 @@ const [featured, secondary] = [ESPECIALIDADES.slice(0, 2), ESPECIALIDADES.slice(
 
     <div class="grid gap-5 lg:grid-cols-2">
       {
-        featured.map((spec, index) => (
-          <article
-            class="card card-hover animate-on-scroll flex flex-col gap-6 sm:flex-row sm:items-start"
-            data-delay={index * 80}
-          >
-            <span class="inline-flex h-14 w-14 shrink-0 items-center justify-center rounded-md bg-sand text-gold">
-              <Icon name={spec.icon} size={28} />
-            </span>
+        featured.map((spec, index) => {
+          const banner = getBanner(spec.slug);
+          return (
+            <article
+              class="card-hover animate-on-scroll overflow-hidden rounded-md border border-line bg-white shadow-card"
+              data-delay={index * 80}
+            >
+              {banner && (
+                <a
+                  href={spec.lpReady ? spec.route : undefined}
+                  aria-label={spec.lpReady ? `Saiba mais sobre ${spec.title}` : undefined}
+                  class="block"
+                >
+                  <Image
+                    src={banner}
+                    alt={BANNER_ALTS[spec.slug] ?? `Imagem ilustrativa de ${spec.title}`}
+                    widths={[400, 800, 1200]}
+                    sizes="(min-width: 1024px) 50vw, 100vw"
+                    format="webp"
+                    loading="lazy"
+                    decoding="async"
+                    class="aspect-[21/9] w-full object-cover object-[50%_40%]"
+                  />
+                </a>
+              )}
 
-            <div class="flex flex-1 flex-col">
-              <h3 class="font-serif text-xl font-semibold leading-snug text-ink">{spec.title}</h3>
-              <p class="mt-1 text-sm font-medium text-gold-strong">{spec.doctor}</p>
-              <p class="mt-3 flex-1 text-sm leading-relaxed text-body">{spec.description}</p>
+              <div class="flex flex-col gap-6 p-6 sm:flex-row sm:items-start md:p-8">
+                <span class="inline-flex h-14 w-14 shrink-0 items-center justify-center rounded-md bg-sand text-gold">
+                  <Icon name={spec.icon} size={28} />
+                </span>
 
-              <div class="mt-5 flex flex-wrap items-center gap-3">
-                <WhatsAppCTA
-                  label="Agendar avaliação"
-                  location="card"
-                  specialty={spec.slug}
-                  message={WHATSAPP_MESSAGES[spec.ctaKey]}
-                  eventName={SPECIALTY_CTA[spec.ctaKey].eventName}
-                  ctaId={SPECIALTY_CTA[spec.ctaKey].ctaId}
-                  ariaLabel={`Agendar avaliação de ${spec.title} pelo WhatsApp`}
-                  variant="outline"
-                  class="min-h-10 px-5 py-2 text-sm"
-                />
-                {spec.lpReady && (
-                  <a
-                    href={spec.route}
-                    aria-label={`Saiba mais sobre ${spec.title}`}
-                    class="inline-flex min-h-6 items-center text-sm font-semibold text-espresso underline-offset-4 hover:text-gold-strong hover:underline"
-                  >
-                    Saiba mais
-                  </a>
-                )}
+                <div class="flex flex-1 flex-col">
+                  <h3 class="font-serif text-xl font-semibold leading-snug text-ink">{spec.title}</h3>
+                  <p class="mt-1 text-sm font-medium text-gold-strong">{spec.doctor}</p>
+                  <p class="mt-3 flex-1 text-sm leading-relaxed text-body">{spec.description}</p>
+
+                  <div class="mt-5 flex flex-wrap items-center gap-3">
+                    <WhatsAppCTA
+                      label="Agendar avaliação"
+                      location="card"
+                      specialty={spec.slug}
+                      message={WHATSAPP_MESSAGES[spec.ctaKey]}
+                      eventName={SPECIALTY_CTA[spec.ctaKey].eventName}
+                      ctaId={SPECIALTY_CTA[spec.ctaKey].ctaId}
+                      ariaLabel={`Agendar avaliação de ${spec.title} pelo WhatsApp`}
+                      variant="outline"
+                      class="min-h-10 px-5 py-2 text-sm"
+                    />
+                    {spec.lpReady && (
+                      <a
+                        href={spec.route}
+                        aria-label={`Saiba mais sobre ${spec.title}`}
+                        class="inline-flex min-h-6 items-center text-sm font-semibold text-espresso underline-offset-4 hover:text-gold-strong hover:underline"
+                      >
+                        Saiba mais
+                      </a>
+                    )}
+                  </div>
+                </div>
               </div>
-            </div>
-          </article>
-        ))
+            </article>
+          );
+        })
       }
     </div>
 
     <div class="mt-5 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
       {
-        secondary.map((spec, index) => (
-          <article class="card card-hover flex flex-col animate-on-scroll" data-delay={index * 80}>
-            <span class="mb-4 inline-flex h-11 w-11 items-center justify-center rounded-md bg-sand text-gold">
-              <Icon name={spec.icon} size={22} />
-            </span>
-
-            <h3 class="text-lg font-semibold text-ink">{spec.title}</h3>
-            <p class="mt-1 text-sm font-medium text-gold-strong">{spec.doctor}</p>
-            <p class="mt-3 flex-1 text-sm leading-relaxed text-body">{spec.description}</p>
-
-            <div class="mt-5 flex flex-wrap items-center gap-3">
-              <WhatsAppCTA
-                label="Agendar avaliação"
-                location="card"
-                specialty={spec.slug}
-                message={WHATSAPP_MESSAGES[spec.ctaKey]}
-                eventName={SPECIALTY_CTA[spec.ctaKey].eventName}
-                ctaId={SPECIALTY_CTA[spec.ctaKey].ctaId}
-                ariaLabel={`Agendar avaliação de ${spec.title} pelo WhatsApp`}
-                variant="outline"
-                class="min-h-10 px-5 py-2 text-sm"
-              />
-              {spec.lpReady && (
+        secondary.map((spec, index) => {
+          const banner = getBanner(spec.slug);
+          return (
+            <article
+              class="card-hover animate-on-scroll flex flex-col overflow-hidden rounded-md border border-line bg-white shadow-card"
+              data-delay={index * 80}
+            >
+              {banner && (
                 <a
-                  href={spec.route}
-                  aria-label={`Saiba mais sobre ${spec.title}`}
-                  class="inline-flex min-h-6 items-center text-sm font-semibold text-espresso underline-offset-4 hover:text-gold-strong hover:underline"
+                  href={spec.lpReady ? spec.route : undefined}
+                  aria-label={spec.lpReady ? `Saiba mais sobre ${spec.title}` : undefined}
+                  class="block"
                 >
-                  Saiba mais
+                  <Image
+                    src={banner}
+                    alt={BANNER_ALTS[spec.slug] ?? `Imagem ilustrativa de ${spec.title}`}
+                    widths={[400, 800]}
+                    sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+                    format="webp"
+                    loading="lazy"
+                    decoding="async"
+                    class="aspect-[21/9] w-full object-cover object-[50%_40%]"
+                  />
                 </a>
               )}
-            </div>
-          </article>
-        ))
+
+              <div class="flex flex-1 flex-col p-6 md:p-8">
+                <span class="mb-4 inline-flex h-11 w-11 items-center justify-center rounded-md bg-sand text-gold">
+                  <Icon name={spec.icon} size={22} />
+                </span>
+
+                <h3 class="text-lg font-semibold text-ink">{spec.title}</h3>
+                <p class="mt-1 text-sm font-medium text-gold-strong">{spec.doctor}</p>
+                <p class="mt-3 flex-1 text-sm leading-relaxed text-body">{spec.description}</p>
+
+                <div class="mt-5 flex flex-wrap items-center gap-3">
+                  <WhatsAppCTA
+                    label="Agendar avaliação"
+                    location="card"
+                    specialty={spec.slug}
+                    message={WHATSAPP_MESSAGES[spec.ctaKey]}
+                    eventName={SPECIALTY_CTA[spec.ctaKey].eventName}
+                    ctaId={SPECIALTY_CTA[spec.ctaKey].ctaId}
+                    ariaLabel={`Agendar avaliação de ${spec.title} pelo WhatsApp`}
+                    variant="outline"
+                    class="min-h-10 px-5 py-2 text-sm"
+                  />
+                  {spec.lpReady && (
+                    <a
+                      href={spec.route}
+                      aria-label={`Saiba mais sobre ${spec.title}`}
+                      class="inline-flex min-h-6 items-center text-sm font-semibold text-espresso underline-offset-4 hover:text-gold-strong hover:underline"
+                    >
+                      Saiba mais
+                    </a>
+                  )}
+                </div>
+              </div>
+            </article>
+          );
+        })
       }
     </div>
   </div>

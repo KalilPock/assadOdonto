@@ -88,6 +88,13 @@ Executado sobre `npm run preview` com Chromium 156 via DevTools Protocol, axe-co
 - Aviso “Os resultados variam de acordo com cada paciente…” removido do `Footer` (T6.5).
 - `npm run build` passou com 8 páginas geradas e `0` termos proibidos.
 
+## Atualização — briefing de 10 dez 2026 (Fase 7 pendente de execução)
+
+- Cliente reconfirmou endereço (`R. Alferes Ângelo Sampaio, 555 — Água Verde — 80250-120`) e horário (seg a sex, 8h às 18h).
+- Recebidos: EPAO-PR 1842, RT, 4 CROs, 2 telefones, 5 banners e uma nova foto de médico; drive de imagens a caminho.
+- Pedidos do cliente: telefone escrito em Onde estamos/Contato/rodapé e 3 a 4 avaliações reais na seção Avaliações.
+- Nada disso está no build auditado acima; é escopo da Fase 7 do `PLAN.md`.
+
 ## Checklist obrigatório
 
 | Área | Critério | Status | Observação |
@@ -98,7 +105,7 @@ Executado sobre `npm run preview` com Chromium 156 via DevTools Protocol, axe-co
 | Tracking & GTM | GTM ativo em todas as rotas; `click_whatsapp_*` 1x por clique com `event_id` e UTMs | ⏳ Parcial | Validado no Chromium: Consent Mode inicia `denied`, banner aceita/recusa, `consent update` dispara, 1 evento por clique, `event_id`, `cta_id`, `specialty`, `page_path` e UTMs presentes. Falta o GTM real no Tag Assistant. |
 | SEO & Schema | H1 único, canonical, sitemap, robots, JSON-LD e Open Graph | ⏳ Parcial | H1 único, canonical, robots, sitemap XML válido, JSON-LD `Dentist` parseado sem placeholders e `og-assad.jpg` 1200x630 com dimensões e `twitter:image`. Falta Rich Results Test e preview real no WhatsApp. |
 | DNS & SSL | HTTPS, certificado válido e redirect 301 http → https / www | ⏳ Pendente | Depende do apontamento do domínio `assadodontologia.com.br`. |
-| Conformidade Legal | CRO-PR CL, CRO do RT, CRO dos 4 doutores, Política de Privacidade e Cookie Banner | ⏳ Parcial | Política de Privacidade reescrita e Cookie Banner presente em todas as rotas. CROs, CNPJ, endereço/CEP e contato ainda estão em `[PREENCHER]`. |
+| Conformidade Legal | CRO-PR CL, CRO do RT, CRO dos 4 doutores, Política de Privacidade e Cookie Banner | ⏳ Parcial | Política de Privacidade reescrita e Cookie Banner presente em todas as rotas. CROs, RT, CNPJ e e-mail/DPO ainda estão em `[PREENCHER]` (CROs e RT recebidos em 10 dez, a aplicar na Fase 7). |
 
 ## Auditorias executadas
 
@@ -164,14 +171,16 @@ A Política de Privacidade agora cobre:
 - [ ] Coordenadas (`latitude`/`longitude`) e link/embed oficial do perfil no Google Maps + `googleReviewsUrl`.
 - [x] Nota do Google atualizada para **4,9 / 219** (Hero, Avaliações, LPs e Schema). Reconferir no perfil antes do go-live (o card chegou a mostrar 215).
 - [x] Horários: `Segunda a sexta, das 8h às 18h` aplicado em `clinic.ts`, `HomeContact`, `Footer` e `schema.ts` (confirmar pausa de almoço e sábado).
-- [ ] CRO-PR CL da clínica.
-- [ ] Nome e CRO-PR do Responsável Técnico.
-- [ ] CRO-PR dos 4 especialistas.
+- [x] Registro da clínica recebido: `EPAO-PR 1842` (aplicar na T7.1).
+- [x] Responsável técnico recebido: Dr. Rodrigo Assad, `CRO-PR 20353` (T7.1).
+- [x] CRO-PR dos 4 especialistas recebidos: 20353, 35245, 21087 e 13032 (T7.2).
+- [x] Telefones recebidos: recepção `(41) 99912-1255` e comercial `(41) 98752-2366` (T7.3).
+- [x] 5 banners das LPs recebidos (T7.5); fotos confirmadas como ilustrativas.
 - [ ] CNPJ, e-mail e encarregado de proteção de dados.
 - [ ] Foto do Dr. Rodrigo Assad.
 - [ ] Foto da fachada.
 - [ ] Foto do estacionamento.
-- [ ] 6 a 8 avaliações reais do Google.
+- [ ] 3 a 4 avaliações reais do Google para a Home (Kalil copia do perfil; T7.4).
 - [ ] Aprovação da copy final das 5 LPs.
 
 ## Comandos de auditoria usados

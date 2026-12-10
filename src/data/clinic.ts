@@ -4,6 +4,16 @@ export const CLINIC = {
   whatsapp: '5541987522366',
   whatsappDisplay: '(41) 98752-2366',
   phone: '+5541987522366',
+  phones: {
+    recepcao: {
+      display: '(41) 99912-1255',
+      tel: '+5541999121255',
+    },
+    comercial: {
+      display: '(41) 98752-2366',
+      tel: '+5541987522366',
+    },
+  },
   email: '[PREENCHER]',
   addressShort: 'R. Alferes Ângelo Sampaio, 555 — Água Verde',
   addressFull: 'R. Alferes Ângelo Sampaio, 555 — Água Verde',
@@ -15,10 +25,10 @@ export const CLINIC = {
     longitude: '[LONGITUDE]',
   },
   hours: 'Segunda a sexta, das 8h às 18h',
-  croCl: 'CRO-PR CL-[PREENCHER]',
-  technicalDirector: {
-    name: '[NOME COMPLETO]',
-    cro: 'CRO-PR [NÚMERO]',
+  epao: 'EPAO-PR 1842',
+  rt: {
+    name: 'Dr. Rodrigo Assad',
+    cro: 'CRO-PR 20353',
   },
   gtmId: 'GTM-XXXXXXX',
   rating: {

@@ -1,6 +1,6 @@
 ---
 import { CLINIC } from '../../data/clinic';
-import { getDoctor } from '../../data/equipe';
+import { BANNER_ALTS, getBanner } from '../../data/banners';
 import type { LpContent } from '../../data/lps';
 import MediaSlot from '../MediaSlot.astro';
 import WhatsAppCTA from '../WhatsAppCTA.astro';
@@ -11,13 +11,14 @@ interface Props {
 }
 
 const { lp } = Astro.props;
-const doctor = getDoctor(lp.doctorSlug);
-const doctorName = doctor?.name ?? 'Especialista da Assad';
+
+const banner = getBanner(lp.slug);
+const bannerAlt = BANNER_ALTS[lp.slug] ?? `Imagem ilustrativa de ${lp.specialty}`;
 ---
 
 <section id="inicio" class="relative overflow-hidden bg-cream pt-10 pb-16 md:pt-16 md:pb-24">
-  <div class="container-assad grid items-center gap-12 lg:grid-cols-2">
-    <div class="animate-on-scroll">
+  <div class="container-assad">
+    <div class="max-w-3xl animate-on-scroll">
       <p class="badge mb-5">
         <Icon name="star" size={14} class="text-gold" />
         {CLINIC.rating.displayValue} · {CLINIC.rating.count} avaliações no Google
@@ -48,23 +49,18 @@ const doctorName = doctor?.name ?? 'Especialista da Assad';
       <p class="mt-4 text-sm text-body">Atendimento particular · Estacionamento próprio</p>
     </div>
 
-    <div class="relative animate-from-right" data-delay="150">
+    <div class="mt-10 animate-on-scroll" data-delay="150">
       <MediaSlot
-        ratio="4/5"
-        src={doctor?.photo}
-        alt={doctor ? `Foto de ${doctor.name}` : `Foto de ${doctorName}`}
-        label={doctor ? `Foto de ${doctor.name}` : `Foto de ${doctorName}`}
+        ratio="4/3"
+        ratioMd="21/9"
+        src={banner}
+        alt={bannerAlt}
+        label={bannerAlt}
         priority
-        sizes="(min-width: 1024px) 45vw, 100vw"
+        imgClass="[object-position:50%_40%]"
+        sizes="(min-width: 1024px) 1100px, 100vw"
+        class="shadow-card"
       />
-
-      <div class="absolute -bottom-6 -left-4 hidden rounded-md border border-line bg-white p-4 shadow-card md:block">
-        <p class="text-sm font-semibold text-ink">{doctor?.name ?? doctorName}</p>
-        <p class="mt-0.5 text-xs font-medium text-gold-strong">{doctor?.specialty}</p>
-        {doctor?.cro && !doctor.cro.includes('[') && (
-          <p class="mt-1 text-[11px] uppercase tracking-wide text-body">{doctor.cro}</p>
-        )}
-      </div>
     </div>
   </div>
 </section>

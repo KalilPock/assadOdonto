@@ -45,6 +45,30 @@ const year = new Date().getFullYear();
             <Icon name="clock" size={18} class="mt-0.5 text-gold" />
             <span>{CLINIC.hours}</span>
           </li>
+          <li class="flex items-start gap-2">
+            <Icon name="phone" size={18} class="mt-0.5 text-gold" />
+            <span>
+              Recepção:{' '}
+              <a
+                href={`tel:${CLINIC.phones.recepcao.tel}`}
+                class="underline-offset-2 transition-colors hover:text-white hover:underline"
+              >
+                {CLINIC.phones.recepcao.display}
+              </a>
+            </span>
+          </li>
+          <li class="flex items-start gap-2">
+            <Icon name="phone" size={18} class="mt-0.5 text-gold" />
+            <span>
+              Comercial / WhatsApp:{' '}
+              <a
+                href={`tel:${CLINIC.phones.comercial.tel}`}
+                class="underline-offset-2 transition-colors hover:text-white hover:underline"
+              >
+                {CLINIC.phones.comercial.display}
+              </a>
+            </span>
+          </li>
         </ul>
       </div>
 
@@ -83,9 +107,9 @@ const year = new Date().getFullYear();
           />
         </div>
         <ul class="mt-5 space-y-2 text-sm text-white/60">
-          <li>{CLINIC.croCl}</li>
+          <li>{CLINIC.epao}</li>
           <li>
-            Responsável Técnico: {CLINIC.technicalDirector.name} — {CLINIC.technicalDirector.cro}
+            Responsável Técnico: {CLINIC.rt.name} — {CLINIC.rt.cro}
           </li>
         </ul>
       </div>

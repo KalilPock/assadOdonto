@@ -192,8 +192,8 @@ Links: `Especialidades` (`#especialidades`), `Equipe` (`#equipe`), `Estrutura` (
 > Textos prontos. Itens marcados com ⚠️ dependem de confirmação do cliente (lista na seção 7). Não alterar a redação das mensagens de WhatsApp (seção 5.3).
 
 ### 3.1 Top Bar
-- Esquerda: `[ENDERECO_RESUMIDO], Curitiba · Estacionamento próprio`
-- Direita (**uma única vez**): `CRO-PR CL-[PREENCHER]`
+- Esquerda: `R. Alferes Ângelo Sampaio, 555, Curitiba · Estacionamento próprio` (escondida no mobile)
+- Direita: `EPAO-PR 1842 · Responsável técnico: Dr. Rodrigo Assad, CRO-PR 20353`
 
 ### 3.2 Hero (`#inicio`)
 - Badge: `4,9 ★ · 219 avaliações no Google` (valores vindos de `clinic.ts`)
@@ -279,8 +279,9 @@ Rotas dos cards: `/dtm-bruxismo`, `/implantes-periodontia`, `/ortodontia`, `/har
   - Botão: `Agendar pelo WhatsApp`
 - Bloco Localização:
   - Eyebrow `Localização` · **H2:** `Onde estamos`
-  - Endereço: `[ENDERECO_COMPLETO] — [CEP] — Curitiba/PR`
-  - Horários: `Segunda a sexta, das 8h às 18h` (⚠️ confirmar pausa de almoço e sábado)
+  - Endereço: `R. Alferes Ângelo Sampaio, 555 — Água Verde — 80250-120 — Curitiba/PR`
+  - Horários: `Segunda a sexta, das 8h às 18h`
+  - Telefones (Fase 7): `Recepção: (41) 99912-1255` · `Comercial / WhatsApp: (41) 98752-2366`
   - Texto: `Estacionamento próprio no local.`
   - Botão do mapa (fachada): `Carregar mapa` · Link: `Abrir no Google Maps` (evento `click_google_maps`)
 
@@ -300,8 +301,9 @@ Rotas dos cards: `/dtm-bruxismo`, `/implantes-periodontia`, `/ortodontia`, `/har
 ### 3.12 Rodapé legal (todas as rotas)
 - Nome: `Assad Odontologia e Saúde`
 - Endereço e horários (de `clinic.ts`)
-- Registro: `CRO-PR CL-[PREENCHER]`
-- Responsável Técnico: `[NOME COMPLETO] — CRO-PR [NÚMERO]`
+- Registro: `EPAO-PR 1842`
+- Responsável Técnico: `Dr. Rodrigo Assad — CRO-PR 20353`
+- Telefones: recepção `(41) 99912-1255` e comercial `(41) 98752-2366` (Fase 7)
 - Links: `Política de Privacidade`, âncoras das seções, `Falar no WhatsApp`
 - `© {ano} Assad Odontologia e Saúde. Todos os direitos reservados.`
 
@@ -414,14 +416,14 @@ Gerado por `src/lib/schema.ts`, injetado em `<script type="application/ld+json">
   "name": "Assad Odontologia e Saúde",
   "url": "https://[DOMINIO_OFICIAL]",
   "image": "https://[DOMINIO_OFICIAL]/og-assad.jpg",
-  "telephone": "+55-41-[TELEFONE]",
+  "telephone": "+55-41-98752-2366",
   "priceRange": "$$$",
   "address": {
     "@type": "PostalAddress",
-    "streetAddress": "[ENDERECO_COMPLETO]",
+    "streetAddress": "R. Alferes Ângelo Sampaio, 555",
     "addressLocality": "Curitiba",
     "addressRegion": "PR",
-    "postalCode": "[CEP]",
+    "postalCode": "80250-120",
     "addressCountry": "BR"
   },
   "geo": { "@type": "GeoCoordinates", "latitude": "[LATITUDE]", "longitude": "[LONGITUDE]" },
@@ -587,12 +589,14 @@ PageSpeed Mobile ≥ 90, LCP < 2,5 s, CLS < 0,1, INP < 200 ms. Todas as `<img>` 
 |---|---|
 | ✅ Número oficial do WhatsApp: **(41) 98752-2366** (`5541987522366`) | `clinic.ts` (aplicado) |
 | ✅ Nota do Google: **4,9 com 219 avaliações** (cliente, 6 dez; aplicado na Fase 6; o card do perfil chegou a mostrar 215, reconferir antes do go-live) | `clinic.ts` (aplicado) |
-| ✅ Horários: seg a sex, 8h às 18h (⚠️ confirmar pausa de almoço e sábado) | `clinic.ts` (aplicado) |
+| ✅ Horários: seg a sex, 8h às 18h (reconfirmado pelo cliente em 10 dez) | `clinic.ts` (aplicado) |
 | ID do container GTM (`GTM-XXXXXXX`) | `clinic.ts` |
 | ✅ Endereço e CEP: **R. Alferes Ângelo Sampaio, 555 — Água Verde, Curitiba/PR, 80250-120** (aplicado); faltam coordenadas e link/embed oficial do perfil no Google Maps | `clinic.ts`, Top Bar, Contato, Rodapé, Schema, Política |
-| CRO-PR CL da clínica; nome + CRO-PR do Responsável Técnico; CRO-PR dos 4 doutores | Top Bar, Rodapé, cards de equipe |
+| ✅ Recebidos em 10 dez: `EPAO-PR 1842`; RT Dr. Rodrigo Assad `CRO-PR 20353`; CROs: Rodrigo `20353`, Yasmin `35245`, Fábio `21087`, Márcia `13032` (aplicar na Fase 7: T7.1 e T7.2) | Top Bar, Rodapé, cards de equipe, LPs |
+| ✅ Telefones: recepção `(41) 99912-1255`, comercial `(41) 98752-2366` (aplicar na T7.3) | Contato, Rodapé, LPs |
+| ✅ Fotos ilustrativas (banners das LPs) confirmadas como ilustrativas pelo cliente | Hero das LPs (T7.5) |
 | Fotos dos 4 doutores (3:4), fotos dos consultórios, vídeo do tour, OG image 1200x630, logo SVG | `src/assets`, `public` |
-| 6 a 8 avaliações reais do Google | `reviews.ts` |
+| 3 a 4 avaliações reais do Google para a Home (Kalil copia do perfil; T7.4) | `reviews.ts` |
 | Domínio oficial e DNS/hospedagem | `astro.config.mjs`, canonical, Schema, sitemap |
 | ⚠️ Confirmar: atendimento por convênio/reembolso (FAQ) | `faq.ts` |
 | ⚠️ Confirmar: mensagem de WhatsApp dos cards da Home (5.3) com a Lumark/Tintim | `especialidades.ts` |
@@ -607,9 +611,9 @@ PageSpeed Mobile ≥ 90, LCP < 2,5 s, CLS < 0,1, INP < 200 ms. Todas as `<img>` 
 
 ### Fase 0 — Insumos e decisões (bloqueia go-live, não o código)
 
-- [ ] **T0.1** Dados oficiais em `src/data/clinic.ts`: WhatsApp ✅ `5541987522366`; endereço ✅ `R. Alferes Ângelo Sampaio, 555 — Água Verde` e CEP ✅ `80250-120`, com `mapsUrl`/`mapsEmbedUrl` provisórios por busca; horários ✅ seg–sex 8h–18h; rating ✅ `4,9 / 219`; restam coordenadas, CRO-PR CL, nome/CRO do RT, CRO dos 4 especialistas, GTM ID, link/embed oficial do Maps e `googleReviewsUrl`.
+- [ ] **T0.1** Dados oficiais em `src/data/clinic.ts`: WhatsApp ✅ `5541987522366`; endereço ✅ `R. Alferes Ângelo Sampaio, 555 — Água Verde` e CEP ✅ `80250-120`, com `mapsUrl`/`mapsEmbedUrl` provisórios por busca; horários ✅ seg–sex 8h–18h; rating ✅ `4,9 / 219`; EPAO, RT e CROs ✅ recebidos (Fase 7); restam coordenadas, GTM ID, link/embed oficial do Maps e `googleReviewsUrl`.
 - [ ] **T0.2** Confirmar com Lumark/Tintim a matriz das mensagens dos cards da Home (mensagem por rota + evento/`cta-id` por rota). Já implementado conforme o escopo; falta só o ok da Lumark.
-- [ ] **T0.3** Receber mídias: fachada, estacionamento, foto do Dr. Rodrigo e 6–8 avaliações reais do Google. (`public/og-assad.jpg` já foi criada.)
+- [ ] **T0.3** Receber mídias: fachada, estacionamento, foto do Dr. Rodrigo (confirmar) e 3–4 avaliações reais do Google (T7.4). (`public/og-assad.jpg` já foi criada.)
 - [ ] **T0.4** Aprovar a copy das 5 LPs (estrutura na seção 08 do briefing; texto final validado pela Lumark).
 
 ### Fase 1 — Correções globais e Home
@@ -678,11 +682,60 @@ PageSpeed Mobile ≥ 90, LCP < 2,5 s, CLS < 0,1, INP < 200 ms. Todas as `<img>` 
 **Pronto quando:** build passa; nenhum `4,6`/`51` relacionado à nota no `dist`; JSON-LD com `4.9`/`219` e horários; Contato e Rodapé exibem o horário; nenhum aviso de “resultados variam” no rodapé.
 **Commit:** `chore: nota 4,9/219, horarios e ajustes de rodape`
 
+### Fase 7 — Ajustes do briefing de 10 dez/2026 (versão final)
+
+> Origem: mensagem do cliente (10 dez), 5 banners e uma nova foto de médico. Executar depois da Fase 6 (a T6.4, link oficial do Maps, segue aberta e não bloqueia esta fase). Uma tarefa por vez, `npm run build` ao final de cada uma, e **parar para aprovação** ao fim da fase. Regras da seção 0 continuam valendo.
+
+**Dados novos (fonte: cliente)**
+
+| Item | Valor |
+|---|---|
+| Registro da clínica (barra superior) | `EPAO-PR 1842` |
+| Responsável técnico | Dr. Rodrigo Assad, `CRO-PR 20353` |
+| Dr. Rodrigo Assad (Ortodontia) | `CRO-PR 20353` |
+| Dra. Yasmin Abdulla (DTM e Dor Orofacial) | `CRO-PR 35245` |
+| Dr. Fábio Furquim (Implantes) | `CRO-PR 21087` |
+| Dra. Márcia Assad (Harmonização Orofacial e Odontopediatria) | `CRO-PR 13032` |
+| Telefone comercial (WhatsApp dos botões) | `(41) 98752-2366` → `5541987522366` |
+| Telefone da recepção | `(41) 99912-1255` → `5541999121255` |
+| Endereço / horário (reconfirmados) | `R. Alferes Ângelo Sampaio, 555 — Água Verde — 80250-120 — Curitiba/PR` · seg a sex, 8h às 18h |
+
+- [x] **T7.1 Registro e responsável técnico.** Em `clinic.ts`: `epao: "EPAO-PR 1842"` e `rt: { name: "Dr. Rodrigo Assad", cro: "CRO-PR 20353" }`. TopBar: `EPAO-PR 1842 · Responsável técnico: Dr. Rodrigo Assad, CRO-PR 20353` (no mobile, esconder o endereço resumido para não quebrar linha). Rodapé legal com os mesmos dados. Remover todo `CRO-PR CL-[PREENCHER]`, `[NOME COMPLETO]` e `[NÚMERO]`.
+- [x] **T7.2 CRO dos 4 especialistas.** Campo `cro` em `equipe.ts` com os números da tabela. Exibir como `CRO-PR 20353` nos cards da Home, nas seções de especialista de cada LP e onde mais houver `CRO-PR [PREENCHER]` (a Dra. Márcia aparece nas LPs de Harmonização e Odontopediatria). Conferir com `grep -rn "\[PREENCHER\]" src dist`: só devem sobrar CNPJ, e-mail e encarregado de dados.
+- [x] **T7.3 Telefones escritos no site.** Em `clinic.ts`, `phones.comercial` e `phones.recepcao` (texto de exibição + dígitos). Exibir por extenso em `HomeContact` ("Onde estamos"), no `Footer` e na seção de contato das LPs, no formato `Recepção: (41) 99912-1255` e `Comercial / WhatsApp: (41) 98752-2366`, com `href="tel:+55…"`. Os botões de WhatsApp continuam **somente** no número comercial. Não alterar mensagens, `data-cta-id` nem eventos. ⚠️ Confirmar com o cliente se a recepção também atende por WhatsApp e qual número está no perfil do Google (o `telephone` do Schema deve ser o mesmo do perfil; padrão provisório: comercial).
+- [x] **T7.4 Avaliações reais (3 a 4).** O Kalil cola os textos copiados do Google Meu Negócio; o agente os insere em `reviews.ts` **sem editar o texto** (autor como aparece no Google, nota, `pending: false`). Preferir avaliações sobre atendimento, acolhimento e estrutura; evitar as que prometem resultado ou citam preço. Pedir ok da clínica antes do go-live. Com 3 ou mais avaliações, manter o título "O que os pacientes dizem". Com menos, trocar para "Nota dos pacientes no Google". Manter o selo 4,9 · 219 e o botão "Ver todas as avaliações no Google" (`googleReviewsUrl`, `rel="noopener noreferrer"`).
+- [x] **T7.5 Banners no Hero das 5 LPs.** Copiar `Banners.zip` (1200×515, proporção ≈21:9) para `src/assets/lps/` com estes nomes e alts:
+
+| Arquivo original | Novo nome | LP | `alt` |
+|---|---|---|---|
+| `1.jpg` | `dtm-bruxismo.jpg` | `/dtm-bruxismo` | `Mulher com a mão no rosto, sentindo desconforto na região da mandíbula` |
+| `3.jpg` | `implantes-periodontia.jpg` | `/implantes-periodontia` | `Homem de meia-idade sorrindo em ambiente claro` |
+| `5.jpg` | `ortodontia.jpg` | `/ortodontia` | `Sorriso de mulher em ambiente claro` |
+| `4.jpg` | `harmonizacao-orofacial.jpg` | `/harmonizacao-orofacial` | `Mulher com expressão serena e a mão no rosto` |
+| `2.jpg` | `odontopediatria.jpg` | `/odontopediatria` | `Criança sorrindo em ambiente claro e acolhedor` |
+
+  - Ler o componente de hero das LPs, **relatar a estrutura atual** e só então trocar a imagem pelo banner via `MediaSlot` (`ratio="4/3"`, `ratioMd="21/9"`, `priority`, `object-cover`, `object-position: 50% 40%`; todos os rostos estão centralizados).
+  - Mobile: texto e CTA primeiro, banner abaixo, para manter o botão de WhatsApp na primeira dobra. Desktop: se o hero atual for em duas colunas, o banner vira uma faixa larga abaixo do bloco de texto.
+  - Nada de texto sobre a imagem. Sem rostos cortados em 360, 390, 768 e 1440 px.
+  - Peso final do Hero < 180 KB (o `<Image>` do Astro converte para WebP).
+  - Cada LP usa só o seu banner; Home e cards ficam como estão.
+  - As fotos são ilustrativas e o cliente já aprovou o uso. Legenda "Imagem ilustrativa" sob o banner: opcional.
+- [ ] **T7.6 Nova foto de médico e imagens do drive.**
+  1. O cliente enviou uma foto de médico em 10 dez. Antes de ligar, rodar `grep -r 'data-media-slot="empty"' dist` e confirmar **qual** especialista está sem foto (os docs apontavam o Dr. Rodrigo). Salvar em `src/assets/equipe/<slug>.jpg` (ratio 3:4) e conferir que o placeholder some na Home e na LP do especialista.
+  2. O Kalil baixa o drive do cliente para uma pasta local. O agente **não acessa o drive**; deve inventariar a pasta (nome, dimensões, peso, proporção) em `docs/MIDIA.md`, sugerir o slot de cada imagem (fachada, estacionamento, consultórios, tour) e **parar para aprovação** antes de copiar para `src/assets/`.
+  3. Após a aprovação, ligar os slots e, se chegar a fachada, rodar `npm run og`.
+- [ ] **T7.7 QA da fase.** `npm run build`; `grep -rniE "lorem|gratuit|grátis|promoç|desconto|orçamento" src dist` vazio; `grep -rn "\[PREENCHER\]" dist` listando só CNPJ, e-mail/DPO e coordenadas; `grep -r 'data-media-slot="empty"' dist` listando o que ainda falta; sem overflow em 360/390/768/1440; 1 evento de WhatsApp por clique; atualizar `docs/QA.md`.
+
+**Pronto quando:** barra superior e rodapé com EPAO-PR 1842 e RT; 4 CROs nos cards e LPs; telefones escritos com `tel:`; 3 a 4 avaliações reais (ou título ajustado); 5 LPs com seu banner; foto nova no ar; `docs/MIDIA.md` entregue.
+**Commit:** `feat: epao/rt, cros, telefones, avaliacoes reais e banners das lps`
+
+**Ainda pendente com o cliente:** CNPJ, e-mail e encarregado de dados (privacidade); coordenadas e link/embed oficial do Maps (T6.4); se a recepção atende por WhatsApp e qual telefone está no perfil do Google; aprovação da copy das LPs.
+
 ### Decisões pendentes
 
 1. Mensagem dos cards da Home: implementadas as mensagens por rota da matriz + eventos `click_whatsapp_*` da rota. Confirmar com a Lumark/Tintim.
 2. Copy das LPs: rascunho redigido a partir do briefing e já compilando; falta aprovação da Lumark antes do go-live.
-3. Fotos: `src/assets/equipe/` padronizado (já feito); falta `rodrigo-assad`, a fachada e a foto do estacionamento.
-4. Endereço oficial: `R. Alferes Ângelo Sampaio, 542-618 — Água Verde, Curitiba/PR` já publicado (TopBar, Contato, Rodapé, Schema e Política); falta o CEP e confirmar a numeração em faixa com o cliente.
+3. Fotos: `src/assets/equipe/` padronizado (já feito). Antes da Fase 7 faltavam `rodrigo-assad`, a fachada e a foto do estacionamento; o cliente enviou mais uma foto de médico em 10 dez (confirmar qual) e um drive com imagens (T7.6).
+4. ~~Endereço em faixa `542-618`~~ → **resolvido**: `R. Alferes Ângelo Sampaio, 555 — Água Verde, Curitiba/PR — 80250-120` (confirmado pelo cliente em 10 dez).
 5. ~~Manter o aviso “Os resultados variam…” no rodapé~~ → **decidido: remover** (o briefing não o exige). Ver T6.5.
 6. A mini-galeria das LPs usa recepção, consultório e laboratório (fotos reais disponíveis); trocar por fachada/estacionamento/recepção quando as fotos pendentes chegarem.
