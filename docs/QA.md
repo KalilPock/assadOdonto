@@ -1,7 +1,7 @@
 # QA — Assad Odontologia e Saúde
 
 Checklist de aceite pré-go-live espelhando a seção 09 do Briefing Técnico v1.0.
-Última verificação de build: **6 de dezembro de 2026**.
+Última verificação de build: **10 de dezembro de 2026**.
 
 ## Resumo do build
 
@@ -18,6 +18,18 @@ Checklist de aceite pré-go-live espelhando a seção 09 do Briefing Técnico v1
 - Sitemap gerado sem `/404`.
 - Nenhuma avaliação com `pending: true` aparece no build de produção.
 - Nenhum termo proibido encontrado em `src` ou `dist` (`grátis`, `gratuito`, `promoção`, `desconto`, `orçamento`, `lorem`).
+
+## Atualização — Fase 7 aplicada (10 dez 2026)
+
+- **T7.1:** `EPAO-PR 1842` e RT `Dr. Rodrigo Assad, CRO-PR 20353` em `clinic.ts`; TopBar e rodapé atualizados; sem `CRO-PR CL-`, `[NOME COMPLETO]` ou `[NÚMERO]`.
+- **T7.2:** CROs dos 4 especialistas em `equipe.ts` (20353, 35245, 21087, 13032), exibidos nos cards da Home e nas LPs.
+- **T7.3:** telefones Recepção `(41) 99912-1255` e Comercial/WhatsApp `(41) 98752-2366` em Contato e rodapé com `tel:`; botões de WhatsApp seguem **somente** no comercial (**62** links `wa.me` com o número oficial).
+- **T7.4:** 4 avaliações reais no build (Gerllany Sousa, Simone Silverio, Mona Tullio, Yohanna Stogmuller), sem `pending`. Título "O que os pacientes dizem" mantido.
+- **T7.5:** banners dos 5 LPs no Hero das LPs e nos cards de Especialidades da Home; WebP entre ~5 kB e 37 kB.
+- **Mapa:** o `MapFacade` agora renderiza o iframe do Google Maps direto (`loading="lazy"`), sem clique extra; a CSP já permitia `frame-src https://www.google.com`.
+- **T7.6 (parcial):** a foto nova é do **Dr. Fábio Furquim** e está aplicada; os 4 especialistas têm foto (0 slots de médico vazios). Drive de imagens não enviado; fachada e estacionamento pendentes.
+- **T7.7:** build com 8 páginas; 0 termos proibidos; `[PREENCHER]` apenas na Política (CNPJ, e-mail e DPO — 4 ocorrências); único slot vazio é **Estacionamento próprio** na Home; 1 evento `click_whatsapp_*` por clique (listener delegado em `scripts/tracking.ts`).
+- Overflow horizontal contido por `overflow-x: clip` em `html`/`body` (`global.css`); revalidar no navegador (360/390/768/1440) antes do go-live.
 
 ## QA automatizado — 6 de dezembro de 2026
 
@@ -88,12 +100,11 @@ Executado sobre `npm run preview` com Chromium 156 via DevTools Protocol, axe-co
 - Aviso “Os resultados variam de acordo com cada paciente…” removido do `Footer` (T6.5).
 - `npm run build` passou com 8 páginas geradas e `0` termos proibidos.
 
-## Atualização — briefing de 10 dez 2026 (Fase 7 pendente de execução)
+## Atualização — briefing de 10 dez 2026 (Fase 7 aplicada)
 
-- Cliente reconfirmou endereço (`R. Alferes Ângelo Sampaio, 555 — Água Verde — 80250-120`) e horário (seg a sex, 8h às 18h).
-- Recebidos: EPAO-PR 1842, RT, 4 CROs, 2 telefones, 5 banners e uma nova foto de médico; drive de imagens a caminho.
-- Pedidos do cliente: telefone escrito em Onde estamos/Contato/rodapé e 3 a 4 avaliações reais na seção Avaliações.
-- Nada disso está no build auditado acima; é escopo da Fase 7 do `PLAN.md`.
+- Endereço (`R. Alferes Ângelo Sampaio, 555 — Água Verde — 80250-120`) e horário (seg a sex, 8h às 18h) mantidos.
+- Aplicados: EPAO-PR 1842, RT, 4 CROs, 2 telefones, 5 banners, 4 avaliações reais e a nova foto do Dr. Fábio Furquim.
+- Pendente de insumo do cliente: drive de imagens, fachada e estacionamento; CNPJ, e-mail/DPO; coordenadas e link/embed oficial do Maps + `googleReviewsUrl`; GTM ID; aprovação da copy das LPs.
 
 ## Checklist obrigatório
 
@@ -105,7 +116,7 @@ Executado sobre `npm run preview` com Chromium 156 via DevTools Protocol, axe-co
 | Tracking & GTM | GTM ativo em todas as rotas; `click_whatsapp_*` 1x por clique com `event_id` e UTMs | ⏳ Parcial | Validado no Chromium: Consent Mode inicia `denied`, banner aceita/recusa, `consent update` dispara, 1 evento por clique, `event_id`, `cta_id`, `specialty`, `page_path` e UTMs presentes. Falta o GTM real no Tag Assistant. |
 | SEO & Schema | H1 único, canonical, sitemap, robots, JSON-LD e Open Graph | ⏳ Parcial | H1 único, canonical, robots, sitemap XML válido, JSON-LD `Dentist` parseado sem placeholders e `og-assad.jpg` 1200x630 com dimensões e `twitter:image`. Falta Rich Results Test e preview real no WhatsApp. |
 | DNS & SSL | HTTPS, certificado válido e redirect 301 http → https / www | ⏳ Pendente | Depende do apontamento do domínio `assadodontologia.com.br`. |
-| Conformidade Legal | CRO-PR CL, CRO do RT, CRO dos 4 doutores, Política de Privacidade e Cookie Banner | ⏳ Parcial | Política de Privacidade reescrita e Cookie Banner presente em todas as rotas. CROs, RT, CNPJ e e-mail/DPO ainda estão em `[PREENCHER]` (CROs e RT recebidos em 10 dez, a aplicar na Fase 7). |
+| Conformidade Legal | CRO-PR CL, CRO do RT, CRO dos 4 doutores, Política de Privacidade e Cookie Banner | ⏳ Parcial | Política de Privacidade e Cookie Banner em todas as rotas. EPAO-PR 1842, RT e 4 CROs **aplicados**; restam CNPJ, e-mail e DPO em `[PREENCHER]`. |
 
 ## Auditorias executadas
 
@@ -123,13 +134,11 @@ Executado sobre `npm run preview` com Chromium 156 via DevTools Protocol, axe-co
 
 ### Conteúdo e placeholders
 
-- `[PREENCHER]` restantes no `dist`: **24 ocorrências** (CRO/RT, CNPJ, e-mail/DPO); `[NOME COMPLETO]` e `[NÚMERO]` em **8 ocorrências** cada (RT no rodapé); `[CEP]` e `[HORARIOS_DE_ATENDIMENTO]`: **0 ocorrências**. Endereço (`R. Alferes Ângelo Sampaio, 555 — Água Verde`) e CEP (`80250-120`) propagados para TopBar, Contato, Rodapé, Schema e Política.
+- `[PREENCHER]` restantes no `dist`: **4 ocorrências** na Política (CNPJ, e-mail e DPO); `[NOME COMPLETO]`, `[NÚMERO]` e `CRO-PR CL-`: **0 ocorrências**. Endereço (`R. Alferes Ângelo Sampaio, 555 — Água Verde`) e CEP (`80250-120`) propagados para TopBar, Contato, Rodapé, Schema e Política.
 - `mapsUrl`/`mapsEmbedUrl` atualizados para o número `555` e CEP `80250-120` (ainda provisórios por busca até o envio do link/embed oficial do perfil).
 - WhatsApp: **0 links** com `5541000000000`; **62 links** com o número oficial `5541987522366`.
-- Slots de mídia vazios:
-  - Home: foto do Dr. Rodrigo e estacionamento.
-  - `/ortodontia`: foto do Dr. Rodrigo no Hero e na seção do especialista.
-- Depoimentos reais: **0** no build de produção (lista `pending` filtrada).
+- Slots de mídia vazios: somente **Estacionamento próprio** na Home (`/`); os especialistas têm foto e as LPs não têm slot vazio.
+- Depoimentos reais: **4** no build de produção, sem `pending`.
 - `public/og-assad.jpg`: **presente** (1200x630, ~56 KB), gerado por `npm run og`.
 
 ### Privacidade
@@ -168,19 +177,21 @@ A Política de Privacidade agora cobre:
 
 - [ ] ID do container GTM (`GTM-XXXXXXXX`).
 - [x] Endereço e CEP: `R. Alferes Ângelo Sampaio, 555 — Água Verde, Curitiba/PR — 80250-120` (aplicado).
-- [ ] Coordenadas (`latitude`/`longitude`) e link/embed oficial do perfil no Google Maps + `googleReviewsUrl`.
+- [ ] Coordenadas (`latitude`/`longitude`) e link/embed oficial do perfil no Google Maps + `googleReviewsUrl` (embed provisório por busca em uso).
 - [x] Nota do Google atualizada para **4,9 / 219** (Hero, Avaliações, LPs e Schema). Reconferir no perfil antes do go-live (o card chegou a mostrar 215).
 - [x] Horários: `Segunda a sexta, das 8h às 18h` aplicado em `clinic.ts`, `HomeContact`, `Footer` e `schema.ts` (confirmar pausa de almoço e sábado).
-- [x] Registro da clínica recebido: `EPAO-PR 1842` (aplicar na T7.1).
-- [x] Responsável técnico recebido: Dr. Rodrigo Assad, `CRO-PR 20353` (T7.1).
-- [x] CRO-PR dos 4 especialistas recebidos: 20353, 35245, 21087 e 13032 (T7.2).
-- [x] Telefones recebidos: recepção `(41) 99912-1255` e comercial `(41) 98752-2366` (T7.3).
-- [x] 5 banners das LPs recebidos (T7.5); fotos confirmadas como ilustrativas.
+- [x] Registro da clínica: `EPAO-PR 1842` aplicado (T7.1).
+- [x] Responsável técnico: Dr. Rodrigo Assad, `CRO-PR 20353` aplicado (T7.1).
+- [x] CRO-PR dos 4 especialistas aplicados: 20353, 35245, 21087 e 13032 (T7.2).
+- [x] Telefones aplicados: recepção `(41) 99912-1255` e comercial `(41) 98752-2366` (T7.3).
+- [x] 5 banners das LPs aplicados no Hero e nos cards da Home (T7.5); fotos confirmadas como ilustrativas.
+- [x] Foto do Dr. Rodrigo Assad (aplicada).
+- [x] Nova foto do Dr. Fábio Furquim recebida e aplicada (T7.6, parte 1).
 - [ ] CNPJ, e-mail e encarregado de proteção de dados.
-- [ ] Foto do Dr. Rodrigo Assad.
+- [ ] Drive de imagens da clínica (cliente ainda não enviou).
 - [ ] Foto da fachada.
 - [ ] Foto do estacionamento.
-- [ ] 3 a 4 avaliações reais do Google para a Home (Kalil copia do perfil; T7.4).
+- [x] 4 avaliações reais do Google aplicadas na Home (T7.4).
 - [ ] Aprovação da copy final das 5 LPs.
 
 ## Comandos de auditoria usados
@@ -200,11 +211,11 @@ CHROME_PATH=/usr/bin/chromium npx lighthouse@12 http://localhost:4322/ \
 
 ## Próximos passos para fechar o go-live
 
-1. Preencher `src/data/clinic.ts` com os dados oficiais.
-2. Testar os deep-links do número oficial em iOS, Android e desktop (incluindo acentuação).
-3. Inserir o GTM ID e validar os eventos no Tag Assistant.
-4. Adicionar as fotos pendentes e rodar `npm run og` novamente com a fachada.
-5. Inserir as avaliações reais em `src/data/reviews.ts`.
-6. Rodar PageSpeed/Lighthouse em produção de preview.
+1. Preencher CNPJ, e-mail e encarregado de dados (DPO) na Política de Privacidade.
+2. Receber o drive de imagens da clínica e adicionar fachada e estacionamento; rodar `npm run og` com a fachada.
+3. Inserir GTM ID e validar os eventos no Tag Assistant.
+4. Trocar `googleReviewsUrl` e o embed do Maps pelo link/oficial do perfil + coordenadas.
+5. Testar os deep-links do WhatsApp em iOS, Android e desktop (incluindo acentuação).
+6. Rodar PageSpeed/Lighthouse e checagem de overflow (360/390/768/1440) no preview publicado.
 7. Validar JSON-LD no Rich Results Test e o preview Open Graph no WhatsApp.
 8. Apontar o DNS e validar HTTPS/redirects.

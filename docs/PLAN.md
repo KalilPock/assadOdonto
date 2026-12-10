@@ -720,11 +720,11 @@ PageSpeed Mobile ≥ 90, LCP < 2,5 s, CLS < 0,1, INP < 200 ms. Todas as `<img>` 
   - Peso final do Hero < 180 KB (o `<Image>` do Astro converte para WebP).
   - Cada LP usa só o seu banner; Home e cards ficam como estão.
   - As fotos são ilustrativas e o cliente já aprovou o uso. Legenda "Imagem ilustrativa" sob o banner: opcional.
-- [ ] **T7.6 Nova foto de médico e imagens do drive.**
-  1. O cliente enviou uma foto de médico em 10 dez. Antes de ligar, rodar `grep -r 'data-media-slot="empty"' dist` e confirmar **qual** especialista está sem foto (os docs apontavam o Dr. Rodrigo). Salvar em `src/assets/equipe/<slug>.jpg` (ratio 3:4) e conferir que o placeholder some na Home e na LP do especialista.
-  2. O Kalil baixa o drive do cliente para uma pasta local. O agente **não acessa o drive**; deve inventariar a pasta (nome, dimensões, peso, proporção) em `docs/MIDIA.md`, sugerir o slot de cada imagem (fachada, estacionamento, consultórios, tour) e **parar para aprovação** antes de copiar para `src/assets/`.
-  3. Após a aprovação, ligar os slots e, se chegar a fachada, rodar `npm run og`.
-- [ ] **T7.7 QA da fase.** `npm run build`; `grep -rniE "lorem|gratuit|grátis|promoç|desconto|orçamento" src dist` vazio; `grep -rn "\[PREENCHER\]" dist` listando só CNPJ, e-mail/DPO e coordenadas; `grep -r 'data-media-slot="empty"' dist` listando o que ainda falta; sem overflow em 360/390/768/1440; 1 evento de WhatsApp por clique; atualizar `docs/QA.md`.
+- [ ] **T7.6 Nova foto de médico e imagens do drive.** _(parte 1 concluída; demais itens **pendentes**: cliente ainda não enviou o drive nem fotos de fachada/estacionamento)_
+  1. ✅ O cliente enviou uma foto de médico em 10 dez. Antes de ligar, rodar `grep -r 'data-media-slot="empty"' dist` e confirmar **qual** especialista está sem foto (os docs apontavam o Dr. Rodrigo). Salvar em `src/assets/equipe/<slug>.jpg` (ratio 3:4) e conferir que o placeholder some na Home e na LP do especialista. **Feito:** a foto nova é do **Dr. Fábio Furquim** e está em `fabio-furquim.jpeg`; os 4 especialistas têm foto.
+  2. ⏳ O Kalil baixa o drive do cliente para uma pasta local. O agente **não acessa o drive**; deve inventariar a pasta (nome, dimensões, peso, proporção) em `docs/MIDIA.md`, sugerir o slot de cada imagem (fachada, estacionamento, consultórios, tour) e **parar para aprovação** antes de copiar para `src/assets/`. **Pendente:** drive não enviado; fachada e estacionamento ainda inexistentes.
+  3. ⏳ Após a aprovação, ligar os slots e, se chegar a fachada, rodar `npm run og`.
+- [x] **T7.7 QA da fase.** `npm run build`; `grep -rniE "lorem|gratuit|grátis|promoç|desconto|orçamento" src dist` vazio; `grep -rn "\[PREENCHER\]" dist` listando só CNPJ, e-mail/DPO e coordenadas; `grep -r 'data-media-slot="empty"' dist` listando o que ainda falta; sem overflow em 360/390/768/1440; 1 evento de WhatsApp por clique; atualizar `docs/QA.md`. _(executado em 10 dez: só resta o slot "Estacionamento próprio"; overflow contido por `overflow-x: clip`, revalidar no navegador antes do go-live)_
 
 **Pronto quando:** barra superior e rodapé com EPAO-PR 1842 e RT; 4 CROs nos cards e LPs; telefones escritos com `tel:`; 3 a 4 avaliações reais (ou título ajustado); 5 LPs com seu banner; foto nova no ar; `docs/MIDIA.md` entregue.
 **Commit:** `feat: epao/rt, cros, telefones, avaliacoes reais e banners das lps`
