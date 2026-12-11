@@ -1,6 +1,7 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import { Content as PrivacyPolicyContent } from '../content/politica-de-privacidade.md';
+import Icon from '../components/ui/Icon.astro';
 ---
 
 <Layout
@@ -9,14 +10,39 @@ import { Content as PrivacyPolicyContent } from '../content/politica-de-privacid
   canonicalPath="/politica-de-privacidade/"
 >
   <main class="py-12 md:py-16">
-    <article class="privacy-policy container-assad max-w-4xl">
-      <PrivacyPolicyContent />
-    </article>
+    <div class="container-assad max-w-4xl">
+      <a
+        href="/"
+        class="mb-8 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-espresso transition-colors hover:text-gold-strong"
+      >
+        <Icon name="chevron-left" size={18} />
+        Voltar para o início
+      </a>
+
+      <article class="privacy-policy">
+        <PrivacyPolicyContent />
+      </article>
+    </div>
   </main>
 
   <script is:inline>
-    // Tabelas largas rolam na horizontal; o tabindex permite rolagem por teclado.
+    // Prepara as tabelas da política: no mobile elas viram cartões (CSS).
+    // No desktop, tabelas largas continuam roláveis e focáveis por teclado.
     document.querySelectorAll('.privacy-policy table').forEach(function (table) {
+      var headers = Array.prototype.map.call(table.querySelectorAll('thead th'), function (th) {
+        return th.textContent.trim();
+      });
+      var cols = 0;
+
+      table.querySelectorAll('tr').forEach(function (row) {
+        cols = Math.max(cols, row.cells.length);
+        Array.prototype.forEach.call(row.cells, function (cell, index) {
+          if (headers[index]) cell.setAttribute('data-label', headers[index]);
+        });
+      });
+
+      table.setAttribute('data-cols', String(cols));
+      table.setAttribute('data-labels', 'true');
       table.setAttribute('tabindex', '0');
     });
   </script>

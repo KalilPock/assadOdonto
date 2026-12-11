@@ -1,6 +1,6 @@
 # Política de Privacidade
 
-**Última atualização:** 6 de dezembro de 2026
+**Última atualização:** 11 de dezembro de 2026
 
 Esta política explica como a **Assad Odontologia e Saúde** trata os dados pessoais coletados pelo site, pelos botões de WhatsApp e pelos canais de atendimento da clínica, em conformidade com a Lei Geral de Proteção de Dados Pessoais (Lei nº 13.709/2018 — LGPD), o Marco Civil da Internet (Lei nº 12.965/2014) e o Código de Defesa do Consumidor.
 
@@ -11,10 +11,10 @@ O controlador dos dados pessoais tratados neste site é:
 | Informação | Dados |
 |---|---|
 | Controlador | Assad Odontologia e Saúde |
-| CNPJ | [PREENCHER] |
+| CNPJ | 11.205.456/0001-04 |
 | Endereço | R. Alferes Ângelo Sampaio, 555 — Água Verde, Curitiba/PR — CEP 80250-120 |
-| Canal de privacidade | WhatsApp oficial da clínica e e-mail [PREENCHER] |
-| Encarregado de Proteção de Dados (DPO) | [PREENCHER] |
+| Canal de privacidade | E-mail [odontologia.assad@gmail.com](mailto:odontologia.assad@gmail.com) e WhatsApp oficial da clínica |
+| Encarregado de Proteção de Dados (DPO) | Atendimento pelo e-mail [odontologia.assad@gmail.com](mailto:odontologia.assad@gmail.com) |
 
 O canal de privacidade é o meio pelo qual você pode tirar dúvidas, solicitar informações ou exercer os direitos previstos na LGPD.
 
@@ -69,7 +69,7 @@ Cookies são pequenos arquivos ou registros armazenados no seu navegador. També
 
 O site utiliza o **Google Tag Manager (GTM)** para centralizar as tags de medição. O GA4, o Google Ads e o Meta Pixel são carregados por meio do GTM, e não diretamente no código do site.
 
-O GTM é ativado somente quando o identificador oficial do container está configurado. Enquanto isso, nenhuma tag de terceiros é carregada.
+O GTM só é carregado quando o identificador oficial do container está configurado, e nenhuma tag de terceiros é inserida diretamente no código do site.
 
 ### 5.3 Consent Mode v2
 
@@ -141,8 +141,10 @@ Esta política pode ser atualizada para refletir mudanças nas ferramentas utili
 
 ## 13. Contato
 
-Para dúvidas, solicitações ou exercício de direitos relacionados aos seus dados pessoais, fale com a nossa equipe pelo WhatsApp oficial da clínica ou pelo e-mail [PREENCHER].
+Para dúvidas, solicitações ou exercício de direitos relacionados aos seus dados pessoais, fale com a nossa equipe pelo WhatsApp oficial da clínica ou pelo e-mail [odontologia.assad@gmail.com](mailto:odontologia.assad@gmail.com).
 
 **Assad Odontologia e Saúde**  
+CNPJ 11.205.456/0001-04  
 R. Alferes Ângelo Sampaio, 555 — Água Verde, Curitiba/PR  
-CEP 80250-120
+CEP 80250-120  
+E-mail: [odontologia.assad@gmail.com](mailto:odontologia.assad@gmail.com)

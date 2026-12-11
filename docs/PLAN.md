@@ -594,6 +594,7 @@ PageSpeed Mobile ≥ 90, LCP < 2,5 s, CLS < 0,1, INP < 200 ms. Todas as `<img>` 
 | ✅ Endereço e CEP: **R. Alferes Ângelo Sampaio, 555 — Água Verde, Curitiba/PR, 80250-120** (aplicado); faltam coordenadas e link/embed oficial do perfil no Google Maps | `clinic.ts`, Top Bar, Contato, Rodapé, Schema, Política |
 | ✅ Recebidos em 10 dez: `EPAO-PR 1842`; RT Dr. Rodrigo Assad `CRO-PR 20353`; CROs: Rodrigo `20353`, Yasmin `35245`, Fábio `21087`, Márcia `13032` (aplicar na Fase 7: T7.1 e T7.2) | Top Bar, Rodapé, cards de equipe, LPs |
 | ✅ Telefones: recepção `(41) 99912-1255`, comercial `(41) 98752-2366` (aplicar na T7.3) | Contato, Rodapé, LPs |
+| ✅ E-mail `odontologia.assad@gmail.com` e CNPJ `11.205.456/0001-04` (recebidos em 11 dez; aplicados na Fase 8) | `clinic.ts`, Rodapé, Contato, Política |
 | ✅ Fotos ilustrativas (banners das LPs) confirmadas como ilustrativas pelo cliente | Hero das LPs (T7.5) |
 | Fotos dos 4 doutores (3:4), fotos dos consultórios, vídeo do tour, OG image 1200x630, logo SVG | `src/assets`, `public` |
 | 3 a 4 avaliações reais do Google para a Home (Kalil copia do perfil; T7.4) | `reviews.ts` |
@@ -729,7 +730,30 @@ PageSpeed Mobile ≥ 90, LCP < 2,5 s, CLS < 0,1, INP < 200 ms. Todas as `<img>` 
 **Pronto quando:** barra superior e rodapé com EPAO-PR 1842 e RT; 4 CROs nos cards e LPs; telefones escritos com `tel:`; 3 a 4 avaliações reais (ou título ajustado); 5 LPs com seu banner; foto nova no ar; `docs/MIDIA.md` entregue.
 **Commit:** `feat: epao/rt, cros, telefones, avaliacoes reais e banners das lps`
 
-**Ainda pendente com o cliente:** CNPJ, e-mail e encarregado de dados (privacidade); coordenadas e link/embed oficial do Maps (T6.4); se a recepção atende por WhatsApp e qual telefone está no perfil do Google; aprovação da copy das LPs.
+**Ainda pendente com o cliente:** coordenadas e link/embed oficial do Maps (T6.4); se a recepção atende por WhatsApp e qual telefone está no perfil do Google; aprovação da copy das LPs; fachada e estacionamento.
+
+### Fase 8 — Dados legais e Política de Privacidade (11 dez/2026)
+
+> Origem: mensagem do cliente (11 dez) com e-mail e CNPJ. Executar depois da Fase 7. Uma tarefa por vez e `npm run build` ao final.
+
+**Dados novos (fonte: cliente)**
+
+| Item | Valor |
+|---|---|
+| E-mail da clínica | `odontologia.assad@gmail.com` |
+| CNPJ | `11.205.456/0001-04` |
+
+- [x] **T8.1 Fonte única.** `src/data/clinic.ts`: `email: "odontologia.assad@gmail.com"` e `cnpj: "11.205.456/0001-04"`; `[PREENCHER]` de e-mail removido.
+- [x] **T8.2 Rodapé.** E-mail clicável (`mailto:`) na coluna Contato (ícone `mail` novo em `ui/Icon.astro`) e linha `CNPJ …` no bloco legal, abaixo do copyright.
+- [x] **T8.3 Contato.** E-mail clicável em “Onde estamos” (`HomeContact`), abaixo dos telefones, com `break-all` para não gerar overflow.
+- [x] **T8.4 Política de Privacidade (conteúdo).** `politica-de-privacidade.md`: data para 11 dez/2026; CNPJ na tabela do controlador; canal de privacidade e Encarregado (DPO) com o e-mail da clínica; contato final com e-mail e CNPJ; texto do GTM sem detalhe interno de implementação.
+- [x] **T8.5 Política de Privacidade (página e estilo).** Link “Voltar para o início” no topo; `.privacy-policy` migrada para os tokens do tema (`body`, `ink`, `line`, `sand`, `gold`) com títulos responsivos, `h3` (subseções 5.1–5.4) com espaçamento, links sublinhados e tabelas com cabeçalho `sand`.
+- [x] **T8.6 QA da fase.** `npm run build` (8 páginas); `grep -rhoI '\[[A-ZÇÃÁÊ ]\+\]' dist` vazio; e-mail e CNPJ presentes em todas as rotas; nenhum termo proibido. axe-core 4.14: 8 rotas × 390/1440 px com 0 violações WCAG A/AA; sem overflow em 360/390/768/1440. O carrossel de avaliações (`#reviews-track`) recebeu `tabindex="0"` e `role="region"` com nome acessível.
+
+**Pronto quando:** nenhum `[PREENCHER]` no `dist`, e-mail/CNPJ publicados e Política legível nos tokens do site.
+**Commit:** `feat: cnpj, email e revisao da politica de privacidade`
+
+**Observação:** o DPO está publicado como canal de e-mail (sem nome de pessoa). Se o cliente indicar formalmente um encarregado, basta trocar a linha na tabela da seção 1.
 
 ### Decisões pendentes
 

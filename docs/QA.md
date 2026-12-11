@@ -1,7 +1,7 @@
 # QA — Assad Odontologia e Saúde
 
 Checklist de aceite pré-go-live espelhando a seção 09 do Briefing Técnico v1.0.
-Última verificação de build: **10 de dezembro de 2026**.
+Última verificação de build: **11 de dezembro de 2026**.
 
 ## Resumo do build
 
@@ -30,6 +30,19 @@ Checklist de aceite pré-go-live espelhando a seção 09 do Briefing Técnico v1
 - **T7.6 (parcial):** a foto nova é do **Dr. Fábio Furquim** e está aplicada; os 4 especialistas têm foto (0 slots de médico vazios). Drive de imagens não enviado; fachada e estacionamento pendentes.
 - **T7.7:** build com 8 páginas; 0 termos proibidos; `[PREENCHER]` apenas na Política (CNPJ, e-mail e DPO — 4 ocorrências); único slot vazio é **Estacionamento próprio** na Home; 1 evento `click_whatsapp_*` por clique (listener delegado em `scripts/tracking.ts`).
 - Overflow horizontal contido por `overflow-x: clip` em `html`/`body` (`global.css`); revalidar no navegador (360/390/768/1440) antes do go-live.
+
+## Atualização — Fase 8 aplicada (11 dez 2026)
+
+- **T8.1:** `clinic.ts` recebeu `email: odontologia.assad@gmail.com` e `cnpj: 11.205.456/0001-04`; nenhum `[PREENCHER]` restante no projeto.
+- **T8.2:** rodapé com e-mail `mailto:` (ícone `mail` adicionado ao `ui/Icon.astro`) e linha `CNPJ 11.205.456/0001-04` no bloco legal, presente em todas as 8 rotas.
+- **T8.3:** e-mail também exibido em “Onde estamos” no `HomeContact`.
+- **T8.4:** Política de Privacidade atualizada: data 11/12/2026, CNPJ na tabela do controlador, canal de privacidade e DPO pelo e-mail da clínica, contato final com e-mail e CNPJ.
+- **T8.5:** página da política com link “Voltar para o início” e estilos alinhados aos tokens do tema (títulos responsivos, `h3` com espaçamento, links sublinhados, tabelas com cabeçalho `sand`).
+- **T8.6:** build com 8 páginas; `grep -rhoI '\[[A-ZÇÃÁÊ ]\+\]' dist` retornou vazio; 0 termos proibidos.
+- **QA axe-core 4.14 (Chromium, 11 dez):** 8 rotas × 390/1440 px com **0 violações** WCAG 2.0/2.1/2.2 A/AA. Sem overflow horizontal em 360/390/768/1440 (`documentElement.scrollWidth` = viewport em todas as rotas).
+- Tabelas da Política: no mobile viram cartões (2 colunas exibem rótulo/valor; 3+ colunas repetem o cabeçalho em cada célula via `data-label`), com o `thead` mantido para leitores de tela.
+- Corrigido no QA: `#reviews-track` (carrossel de avaliações) recebeu `tabindex="0"` + `role="region"` com nome acessível, eliminando a violação `scrollable-region-focusable` na Home.
+- Pendente de insumo do cliente: fachada e estacionamento; coordenadas e link/embed oficial do Maps + `googleReviewsUrl`; GTM ID; aprovação da copy das LPs.
 
 ## QA automatizado — 6 de dezembro de 2026
 
@@ -116,7 +129,7 @@ Executado sobre `npm run preview` com Chromium 156 via DevTools Protocol, axe-co
 | Tracking & GTM | GTM ativo em todas as rotas; `click_whatsapp_*` 1x por clique com `event_id` e UTMs | ⏳ Parcial | Validado no Chromium: Consent Mode inicia `denied`, banner aceita/recusa, `consent update` dispara, 1 evento por clique, `event_id`, `cta_id`, `specialty`, `page_path` e UTMs presentes. Falta o GTM real no Tag Assistant. |
 | SEO & Schema | H1 único, canonical, sitemap, robots, JSON-LD e Open Graph | ⏳ Parcial | H1 único, canonical, robots, sitemap XML válido, JSON-LD `Dentist` parseado sem placeholders e `og-assad.jpg` 1200x630 com dimensões e `twitter:image`. Falta Rich Results Test e preview real no WhatsApp. |
 | DNS & SSL | HTTPS, certificado válido e redirect 301 http → https / www | ⏳ Pendente | Depende do apontamento do domínio `assadodontologia.com.br`. |
-| Conformidade Legal | CRO-PR CL, CRO do RT, CRO dos 4 doutores, Política de Privacidade e Cookie Banner | ⏳ Parcial | Política de Privacidade e Cookie Banner em todas as rotas. EPAO-PR 1842, RT e 4 CROs **aplicados**; restam CNPJ, e-mail e DPO em `[PREENCHER]`. |
+| Conformidade Legal | CRO-PR CL, CRO do RT, CRO dos 4 doutores, CNPJ, e-mail, Política de Privacidade e Cookie Banner | ✅ OK | Política de Privacidade e Cookie Banner em todas as rotas. EPAO-PR 1842, RT, 4 CROs, CNPJ `11.205.456/0001-04` e e-mail `odontologia.assad@gmail.com` aplicados. DPO publicado como canal de e-mail; trocar pelo nome se o cliente indicar formalmente um encarregado. |
 
 ## Auditorias executadas
 
@@ -134,7 +147,7 @@ Executado sobre `npm run preview` com Chromium 156 via DevTools Protocol, axe-co
 
 ### Conteúdo e placeholders
 
-- `[PREENCHER]` restantes no `dist`: **4 ocorrências** na Política (CNPJ, e-mail e DPO); `[NOME COMPLETO]`, `[NÚMERO]` e `CRO-PR CL-`: **0 ocorrências**. Endereço (`R. Alferes Ângelo Sampaio, 555 — Água Verde`) e CEP (`80250-120`) propagados para TopBar, Contato, Rodapé, Schema e Política.
+- `[PREENCHER]` restantes no `dist`: **0 ocorrências** (CNPJ, e-mail e DPO preenchidos na Fase 8); `[NOME COMPLETO]`, `[NÚMERO]` e `CRO-PR CL-`: **0 ocorrências**. Endereço (`R. Alferes Ângelo Sampaio, 555 — Água Verde`) e CEP (`80250-120`) propagados para TopBar, Contato, Rodapé, Schema e Política. E-mail e CNPJ aparecem nas 8 rotas.
 - `mapsUrl`/`mapsEmbedUrl` atualizados para o número `555` e CEP `80250-120` (ainda provisórios por busca até o envio do link/embed oficial do perfil).
 - WhatsApp: **0 links** com `5541000000000`; **62 links** com o número oficial `5541987522366`.
 - Slots de mídia vazios: somente **Estacionamento próprio** na Home (`/`); os especialistas têm foto e as LPs não têm slot vazio.
@@ -145,7 +158,7 @@ Executado sobre `npm run preview` com Chromium 156 via DevTools Protocol, axe-co
 
 A Política de Privacidade agora cobre:
 
-- controlador e canal de privacidade;
+- controlador, CNPJ, endereço e canal de privacidade;
 - dados coletados;
 - finalidades;
 - bases legais;
@@ -187,7 +200,7 @@ A Política de Privacidade agora cobre:
 - [x] 5 banners das LPs aplicados no Hero e nos cards da Home (T7.5); fotos confirmadas como ilustrativas.
 - [x] Foto do Dr. Rodrigo Assad (aplicada).
 - [x] Nova foto do Dr. Fábio Furquim recebida e aplicada (T7.6, parte 1).
-- [ ] CNPJ, e-mail e encarregado de proteção de dados.
+- [x] CNPJ, e-mail e encarregado de proteção de dados (CNPJ `11.205.456/0001-04`, e-mail `odontologia.assad@gmail.com`; DPO pelo mesmo e-mail — Fase 8).
 - [ ] Drive de imagens da clínica (cliente ainda não enviou).
 - [ ] Foto da fachada.
 - [ ] Foto do estacionamento.
@@ -211,7 +224,7 @@ CHROME_PATH=/usr/bin/chromium npx lighthouse@12 http://localhost:4322/ \
 
 ## Próximos passos para fechar o go-live
 
-1. Preencher CNPJ, e-mail e encarregado de dados (DPO) na Política de Privacidade.
+1. ~~Preencher CNPJ, e-mail e encarregado de dados (DPO) na Política de Privacidade.~~ **Feito (Fase 8).** Se o cliente indicar um encarregado nominal, atualizar a linha do DPO.
 2. Receber o drive de imagens da clínica e adicionar fachada e estacionamento; rodar `npm run og` com a fachada.
 3. Inserir GTM ID e validar os eventos no Tag Assistant.
 4. Trocar `googleReviewsUrl` e o embed do Maps pelo link/oficial do perfil + coordenadas.

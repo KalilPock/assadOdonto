@@ -69,6 +69,17 @@ const year = new Date().getFullYear();
               </a>
             </span>
           </li>
+          <li class="flex items-start gap-2">
+            <Icon name="mail" size={18} class="mt-0.5 text-gold" />
+            <span>
+              <a
+                href={`mailto:${CLINIC.email}`}
+                class="break-all underline-offset-2 transition-colors hover:text-white hover:underline"
+              >
+                {CLINIC.email}
+              </a>
+            </span>
+          </li>
         </ul>
       </div>
 
@@ -117,6 +128,7 @@ const year = new Date().getFullYear();
 
     <div class="mt-12 border-t border-white/15 pt-6 text-xs leading-relaxed text-white/60">
       <p>© {year} {CLINIC.name}. Todos os direitos reservados.</p>
+      <p class="mt-1">CNPJ {CLINIC.cnpj}</p>
     </div>
   </div>
 </footer>

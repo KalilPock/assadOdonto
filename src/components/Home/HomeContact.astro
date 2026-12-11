@@ -74,6 +74,17 @@ const { cta = HOME_CTA } = Astro.props;
               </a>
             </span>
           </li>
+          <li class="flex items-start gap-2">
+            <Icon name="mail" size={18} class="mt-0.5 text-gold" />
+            <span>
+              <a
+                href={`mailto:${CLINIC.email}`}
+                class="break-all underline-offset-2 transition-colors hover:text-white hover:underline"
+              >
+                {CLINIC.email}
+              </a>
+            </span>
+          </li>
         </ul>
 
         <p class="mt-4 text-sm text-white/60">Estacionamento próprio no local.</p>

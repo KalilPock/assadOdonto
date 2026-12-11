@@ -12,6 +12,9 @@ const { reviews } = Astro.props;
 <div class="relative">
   <div
     id="reviews-track"
+    role="region"
+    aria-label="Avaliações de pacientes"
+    tabindex="0"
     class="flex snap-x snap-mandatory gap-4 overflow-x-auto pb-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
   >
     {
