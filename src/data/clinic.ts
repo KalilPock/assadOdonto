@@ -40,6 +40,6 @@ export const CLINIC = {
   mapsUrl:
     'https://www.google.com/maps/search/?api=1&query=R.+Alferes+%C3%82ngelo+Sampaio%2C+555+-+%C3%81gua+Verde%2C+Curitiba+-+PR%2C+80250-120',
   mapsEmbedUrl:
-    'https://www.google.com/maps/embed?origin=mfe&pb=!1m2!2m1!1sR.+Alferes+%C3%82ngelo+Sampaio,+555+-+%C3%81gua+Verde,+Curitiba+-+PR,+80250-120',
+    'https://www.google.com/maps?q=R.+Alferes+%C3%82ngelo+Sampaio,+555+-+%C3%81gua+Verde,+Curitiba+-+PR,+80250-120&z=17&hl=pt-BR&output=embed',
   googleReviewsUrl: '[PREENCHER]',
 } as const;

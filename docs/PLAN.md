@@ -749,6 +749,21 @@ PageSpeed Mobile ≥ 90, LCP < 2,5 s, CLS < 0,1, INP < 200 ms. Todas as `<img>` 
 - [x] **T8.4 Política de Privacidade (conteúdo).** `politica-de-privacidade.md`: data para 11 dez/2026; CNPJ na tabela do controlador; canal de privacidade e Encarregado (DPO) com o e-mail da clínica; contato final com e-mail e CNPJ; texto do GTM sem detalhe interno de implementação.
 - [x] **T8.5 Política de Privacidade (página e estilo).** Link “Voltar para o início” no topo; `.privacy-policy` migrada para os tokens do tema (`body`, `ink`, `line`, `sand`, `gold`) com títulos responsivos, `h3` (subseções 5.1–5.4) com espaçamento, links sublinhados e tabelas com cabeçalho `sand`.
 - [x] **T8.6 QA da fase.** `npm run build` (8 páginas); `grep -rhoI '\[[A-ZÇÃÁÊ ]\+\]' dist` vazio; e-mail e CNPJ presentes em todas as rotas; nenhum termo proibido. axe-core 4.14: 8 rotas × 390/1440 px com 0 violações WCAG A/AA; sem overflow em 360/390/768/1440. O carrossel de avaliações (`#reviews-track`) recebeu `tabindex="0"` e `role="region"` com nome acessível.
+- [x] **T8.7 Otimização do retrato do Dr. Fábio.** O arquivo original (3744×5616, 1412 KB) foi reduzido para 1200×1800 / 121 KB; o derivado WebP de 1200 px caiu de **713 KB para 68 KB**, alinhando o card às demais fotos da equipe.
+- [x] **T8.8 Embed provisório do mapa.** `mapsEmbedUrl` passou a usar `https://www.google.com/maps?q=…&z=17&hl=pt-BR&output=embed`, que centraliza o endereço com marcador (o embed anterior exibia só o bairro, com o pino cortado). Continua provisório até o cliente enviar o embed oficial; a CSP já permite `frame-src https://www.google.com`.
+
+### Pendências para a versão final (11 dez/2026)
+
+| Item | Situação | Quem resolve | Impacto |
+|---|---|---|---|
+| Container GTM | `GTM-XXXXXXX` | Lumark/cliente | Tracking e Tag Assistant desativados |
+| `googleReviewsUrl` | `[PREENCHER]` | Cliente (copiar do perfil Google) | Botão “Ver todas as avaliações” oculto na Home e nas 5 LPs |
+| Embed/link oficial do Maps + coordenadas | provisórios por endereço | Cliente | Mapa e Schema sem o pino oficial |
+| Domínio/DNS/hospedagem | assume `assadodontologia.com.br` | Cliente | Canonical, sitemap, robots e OG dependem do domínio |
+| Telefone do perfil Google | Schema usa o comercial | Cliente | `telephone` do JSON-LD pode divergir do perfil |
+| Copy das 5 LPs | rascunho aprovado? | Lumark | Texto final das LPs |
+| 4 avaliações do Google | reais, sem edição | Cliente/Lumark | Uma cita “Dra. Alessandra, endocrinopediatra”; confirmar se pode ficar |
+| Fachada e estacionamento | não enviadas | Cliente | Hero segue com recepção; slot do estacionamento vazio |
 
 **Pronto quando:** nenhum `[PREENCHER]` no `dist`, e-mail/CNPJ publicados e Política legível nos tokens do site.
 **Commit:** `feat: cnpj, email e revisao da politica de privacidade`

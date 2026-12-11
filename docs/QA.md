@@ -119,6 +119,42 @@ Executado sobre `npm run preview` com Chromium 156 via DevTools Protocol, axe-co
 - Aplicados: EPAO-PR 1842, RT, 4 CROs, 2 telefones, 5 banners, 4 avaliações reais e a nova foto do Dr. Fábio Furquim.
 - Pendente de insumo do cliente: drive de imagens, fachada e estacionamento; CNPJ, e-mail/DPO; coordenadas e link/embed oficial do Maps + `googleReviewsUrl`; GTM ID; aprovação da copy das LPs.
 
+## Auditoria da versão final — 11 de dezembro de 2026
+
+### Estado do código
+
+- **0 placeholders** no `dist` (`[PREENCHER]`, `[LATITUDE]`, `GTM-XXXXXXX`, `5541000000000`), exceto os campos funcionais de `src/data/clinic.ts` que ainda aguardam o cliente.
+- 1 `<h1>` por rota, canonical e Open Graph em todas as 8 páginas; títulos entre 49 e 66 caracteres; descriptions entre 45 e 158.
+- `[PREENCHER]` restantes em `src`: `googleReviewsUrl`, `geo.latitude`/`geo.longitude` e `gtmId` (todos ignorados com segurança pelo build).
+- 0 imagens sem `alt`, 0 links internos quebrados, 62 links de WhatsApp no número oficial, 4 avaliações reais no build.
+- `npm run build`: 8 páginas.
+- axe-core 4.14: 0 violações nas 8 rotas em 390 e 1440 px.
+- Tabelas da Política: cartões no mobile; `#reviews-track` focável por teclado.
+
+### O que ainda falta (fora fachada/estacionamento)
+
+| Item | Onde | Impacto hoje |
+|---|---|---|
+| ID do container GTM | `clinic.ts` | Nenhuma tag de terceiros é carregada; QA de tracking/Tag Assistant bloqueado |
+| `googleReviewsUrl` | `clinic.ts` | Botões “Ver todas as avaliações no Google” (Home e LPs) não são renderizados |
+| Embed/link oficial do Maps + coordenadas | `clinic.ts` | Embed provisório por endereço (já centraliza o pino); `geo` omitido do JSON-LD |
+| Domínio/DNS/hospedagem | `astro.config.mjs` e `robots.txt` | Canonical, sitemap, robots e texto do OG assumem `assadodontologia.com.br` |
+| Telefone do perfil Google | `clinic.ts` (`phone`) | Schema usa o comercial; confirmar se é o número do perfil |
+| Copy das 5 LPs | `lps.ts` | Texto em rascunho; falta aprovação da Lumark |
+| Avaliações reais | `reviews.ts` | A de Gerllany Sousa cita “Dra. Alessandra, endocrinopediatra” e “atendimento médico”; confirmar se permanece |
+| Bios com formação | `equipe.ts` (`bioExtra`) | Opcional; não bloqueia |
+
+### Mídia
+
+- `fabio-furquim.jpeg` otimizado de 1412 KB para 121 KB (1200×1800); WebP de 1200 px caiu de 713 KB para 68 KB.
+- Banners das LPs: derivados WebP entre 5 e 37 KB.
+- Vídeo do tour (5,9 MB) com `preload="none"`; poster de 28 KB.
+
+### Desempenho — medição de 11 dez
+
+- Lighthouse local executado com a máquina sob carga (load average 4,6–8): **LCP 2,0 s e CLS 0–0,027 estáveis**; TBT variou de 970 ms a 2.150 ms e a nota de performance de 71 a 77 — números **não conclusivos** por contenção de CPU.
+- Repetir a medição em ambiente ocioso e no preview publicado antes do go-live.
+
 ## Checklist obrigatório
 
 | Área | Critério | Status | Observação |
