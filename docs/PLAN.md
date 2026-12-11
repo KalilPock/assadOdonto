@@ -591,7 +591,7 @@ PageSpeed Mobile ≥ 90, LCP < 2,5 s, CLS < 0,1, INP < 200 ms. Todas as `<img>` 
 | ✅ Nota do Google: **4,9 com 219 avaliações** (cliente, 6 dez; aplicado na Fase 6; o card do perfil chegou a mostrar 215, reconferir antes do go-live) | `clinic.ts` (aplicado) |
 | ✅ Horários: seg a sex, 8h às 18h (reconfirmado pelo cliente em 10 dez) | `clinic.ts` (aplicado) |
 | ID do container GTM (`GTM-XXXXXXX`) | `clinic.ts` |
-| ✅ Endereço e CEP: **R. Alferes Ângelo Sampaio, 555 — Água Verde, Curitiba/PR, 80250-120** (aplicado); faltam coordenadas e link/embed oficial do perfil no Google Maps | `clinic.ts`, Top Bar, Contato, Rodapé, Schema, Política |
+| ✅ Endereço, CEP e link oficial do Maps: **R. Alferes Ângelo Sampaio, 555 — Água Verde, Curitiba/PR, 80250-120** e `maps.app.goo.gl/SHAexg1CNjy3QAmQA`, com coordenadas `-25.4484541, -49.2803211` (recebido em 11 dez) | `clinic.ts`, Top Bar, Contato, Rodapé, Schema, Política |
 | ✅ Recebidos em 10 dez: `EPAO-PR 1842`; RT Dr. Rodrigo Assad `CRO-PR 20353`; CROs: Rodrigo `20353`, Yasmin `35245`, Fábio `21087`, Márcia `13032` (aplicar na Fase 7: T7.1 e T7.2) | Top Bar, Rodapé, cards de equipe, LPs |
 | ✅ Telefones: recepção `(41) 99912-1255`, comercial `(41) 98752-2366` (aplicar na T7.3) | Contato, Rodapé, LPs |
 | ✅ E-mail `odontologia.assad@gmail.com` e CNPJ `11.205.456/0001-04` (recebidos em 11 dez; aplicados na Fase 8) | `clinic.ts`, Rodapé, Contato, Política |
@@ -612,7 +612,9 @@ PageSpeed Mobile ≥ 90, LCP < 2,5 s, CLS < 0,1, INP < 200 ms. Todas as `<img>` 
 
 ### Fase 0 — Insumos e decisões (bloqueia go-live, não o código)
 
-- [ ] **T0.1** Dados oficiais em `src/data/clinic.ts`: WhatsApp ✅ `5541987522366`; endereço ✅ `R. Alferes Ângelo Sampaio, 555 — Água Verde` e CEP ✅ `80250-120`, com `mapsUrl`/`mapsEmbedUrl` provisórios por busca; horários ✅ seg–sex 8h–18h; rating ✅ `4,9 / 219`; EPAO, RT e CROs ✅ recebidos (Fase 7); restam coordenadas, GTM ID, link/embed oficial do Maps e `googleReviewsUrl`.
+- [x] **T0.1** Dados oficiais em `src/data/clinic.ts`: WhatsApp ✅ `5541987522366`; endereço ✅ `R. Alferes Ângelo Sampaio, 555 — Água Verde` e CEP ✅ `80250-120`; link oficial do Maps ✅ + coordenadas ✅ `-25.4484541, -49.2803211`; horários ✅ seg–sex 8h–18h; rating ✅ `4,9 / 219`; EPAO, RT e CROs ✅; `googleReviewsUrl` ✅ (T8.9). Resta o GTM ID.
+- [x] **T0.3** Receber mídias: fotos dos 4 doutores ✅ e 3–4 avaliações reais ✅ (T7.4). Restam fachada e estacionamento.
+- [x] **T0.4** Aprovar a copy das 5 LPs (aprovada pelo cliente em 11 dez).
 - [ ] **T0.2** Confirmar com Lumark/Tintim a matriz das mensagens dos cards da Home (mensagem por rota + evento/`cta-id` por rota). Já implementado conforme o escopo; falta só o ok da Lumark.
 - [ ] **T0.3** Receber mídias: fachada, estacionamento, foto do Dr. Rodrigo (confirmar) e 3–4 avaliações reais do Google (T7.4). (`public/og-assad.jpg` já foi criada.)
 - [ ] **T0.4** Aprovar a copy das 5 LPs (estrutura na seção 08 do briefing; texto final validado pela Lumark).
@@ -626,7 +628,7 @@ PageSpeed Mobile ≥ 90, LCP < 2,5 s, CLS < 0,1, INP < 200 ms. Todas as `<img>` 
 - [x] **T1.5** `HomeHero`: usa `fachada` quando existir; fallback `recepcao` + `sala-de-espera` sem repetir a Estrutura.
 - [x] **T1.6** Cards de especialidade: mensagens, eventos e `data-cta-id` alinhados à matriz por rota (`dtm`, `implantes`, `ortodontia`, `hof`, `odped`). O link “Saiba mais” foi habilitado na Fase 2.
 - [ ] **T1.7** `HomeReviews` + `reviews.ts`: inserir 6–8 avaliações reais e habilitar o link do Google.
-- [x] **T1.8** `HomeContact` + `MapFacade`: endereço preenchido e `mapsUrl`/`mapsEmbedUrl` gerados a partir dele (embed `www.google.com/maps/embed`, validado com HTTP 200). Confirmar o link oficial do Maps com o cliente.
+- [x] **T1.8** `HomeContact` + `MapFacade`: endereço preenchido e `mapsUrl`/`mapsEmbedUrl` gerados a partir dele; link oficial e coordenadas aplicados na T8.9.
 - [ ] **T1.9** Preencher dados legais no `TopBar`, `Footer`, `HomeContact` e `Schema`.
 - [x] **T1.10** `public/og-assad.jpg` criado em 1200x630 (56 KB) via `npm run og`; `og:image`, dimensões e `twitter:image` validados no build.
 - [x] **T1.11** Validado no build: 1 único `<h1>`, ordem das âncoras correta e título correto.
@@ -675,8 +677,8 @@ PageSpeed Mobile ≥ 90, LCP < 2,5 s, CLS < 0,1, INP < 200 ms. Todas as `<img>` 
 
 - [x] **T6.1** Nota do Google: `rating: 4.9` e `reviewCount: 219` em `src/data/clinic.ts` como **fonte única**. Hero, `HomeReviews`, `Lp*` e `schema.ts` leem de lá; nenhum resíduo de `4,6`/`51` em `src/` ou `dist/`.
 - [x] **T6.2** Horários: `hours` em `clinic.ts` = `Segunda a sexta, das 8h às 18h`. Exibido em `HomeContact` e `Footer`, e `openingHoursSpecification` (Monday–Friday, 08:00–18:00) gerado em `schema.ts`.
-- [x] **T6.3** Endereço e CEP atualizados para `R. Alferes Ângelo Sampaio, 555 — Água Verde` e `80250-120` em `clinic.ts` (propagado para TopBar, Contato, Rodapé e Schema) e na `politica-de-privacidade.md`. Coordenadas (`geo`) permanecem pendentes do cliente.
-- [ ] **T6.4** Maps: `mapsUrl`/`mapsEmbedUrl` atualizados para o número `555` e CEP `80250-120`; falta substituir pelos links oficiais do perfil da clínica (Google Maps > Compartilhar > Incorporar mapa) e definir `googleReviewsUrl`.
+- [x] **T6.3** Endereço e CEP atualizados para `R. Alferes Ângelo Sampaio, 555 — Água Verde` e `80250-120` em `clinic.ts` (propagado para TopBar, Contato, Rodapé e Schema) e na `politica-de-privacidade.md`. Coordenadas preenchidas depois, na T8.9.
+- [x] **T6.4** Maps: `mapsUrl`/`mapsEmbedUrl` atualizados para o número `555` e CEP `80250-120`; o link oficial do perfil e a `googleReviewsUrl` chegaram em 11 dez e foram aplicados na **T8.9**.
 - [x] **T6.5** Removido o aviso “Os resultados variam de acordo com cada paciente…” do `Footer`, mantendo o restante do rodapé legal.
 - [x] **T6.6** `npm run build` passou (8 páginas), auditorias repetidas e `docs/QA.md` atualizado.
 
@@ -730,7 +732,7 @@ PageSpeed Mobile ≥ 90, LCP < 2,5 s, CLS < 0,1, INP < 200 ms. Todas as `<img>` 
 **Pronto quando:** barra superior e rodapé com EPAO-PR 1842 e RT; 4 CROs nos cards e LPs; telefones escritos com `tel:`; 3 a 4 avaliações reais (ou título ajustado); 5 LPs com seu banner; foto nova no ar; `docs/MIDIA.md` entregue.
 **Commit:** `feat: epao/rt, cros, telefones, avaliacoes reais e banners das lps`
 
-**Ainda pendente com o cliente:** coordenadas e link/embed oficial do Maps (T6.4); se a recepção atende por WhatsApp e qual telefone está no perfil do Google; aprovação da copy das LPs; fachada e estacionamento.
+**Ainda pendente com o cliente:** GTM ID; DNS/ponteiro do domínio; fachada e estacionamento. _(Resolvidos em 11 dez: link do Maps e coordenadas — ver T8.9; telefones confirmados; copy das 5 LPs aprovada.)_
 
 ### Fase 8 — Dados legais e Política de Privacidade (11 dez/2026)
 
@@ -750,20 +752,20 @@ PageSpeed Mobile ≥ 90, LCP < 2,5 s, CLS < 0,1, INP < 200 ms. Todas as `<img>` 
 - [x] **T8.5 Política de Privacidade (página e estilo).** Link “Voltar para o início” no topo; `.privacy-policy` migrada para os tokens do tema (`body`, `ink`, `line`, `sand`, `gold`) com títulos responsivos, `h3` (subseções 5.1–5.4) com espaçamento, links sublinhados e tabelas com cabeçalho `sand`.
 - [x] **T8.6 QA da fase.** `npm run build` (8 páginas); `grep -rhoI '\[[A-ZÇÃÁÊ ]\+\]' dist` vazio; e-mail e CNPJ presentes em todas as rotas; nenhum termo proibido. axe-core 4.14: 8 rotas × 390/1440 px com 0 violações WCAG A/AA; sem overflow em 360/390/768/1440. O carrossel de avaliações (`#reviews-track`) recebeu `tabindex="0"` e `role="region"` com nome acessível.
 - [x] **T8.7 Otimização do retrato do Dr. Fábio.** O arquivo original (3744×5616, 1412 KB) foi reduzido para 1200×1800 / 121 KB; o derivado WebP de 1200 px caiu de **713 KB para 68 KB**, alinhando o card às demais fotos da equipe.
-- [x] **T8.8 Embed provisório do mapa.** `mapsEmbedUrl` passou a usar `https://www.google.com/maps?q=…&z=17&hl=pt-BR&output=embed`, que centraliza o endereço com marcador (o embed anterior exibia só o bairro, com o pino cortado). Continua provisório até o cliente enviar o embed oficial; a CSP já permite `frame-src https://www.google.com`.
+- [x] **T8.8 Embed provisório do mapa.** `mapsEmbedUrl` passou a usar `https://www.google.com/maps?q=…&z=17&hl=pt-BR&output=embed`, que centraliza o endereço com marcador (o embed anterior exibia só o bairro, com o pino cortado). A CSP já permite `frame-src https://www.google.com`.
+- [x] **T8.9 Link oficial do Maps + coordenadas.** O cliente enviou o link de compartilhamento `https://maps.app.goo.gl/SHAexg1CNjy3QAmQA` (11 dez). O redirecionamento foi resolvido e revelou o place ID `0x94dce5ac2dfeb27b:0xec00ec9fc0bcbbd7` e as coordenadas **-25.4484541, -49.2803211**. `mapsUrl` e `googleReviewsUrl` passaram a usar o link oficial; `geo` foi preenchido em `clinic.ts` e agora aparece no JSON-LD. O embed passou a usar o endereço + nome do perfil com `iwloc=near`, que mostra o rótulo “Assad Odontologia e Saúde” sobre o pino sem cartão de informações cobrindo o mapa.
+- [x] **T8.10 Confirmações do cliente (11 dez).** Telefones aprovados (schema mantém o comercial `(41) 98752-2366`); copy das 5 LPs aprovada até o momento; domínio confirmado como `assadodontologia.com.br`, com o ponteiro/DNS ainda a cargo da Lumark. Botões “Ver todas as avaliações no Google” voltaram a renderizar na Home e nas 5 LPs.
 
 ### Pendências para a versão final (11 dez/2026)
 
 | Item | Situação | Quem resolve | Impacto |
 |---|---|---|---|
 | Container GTM | `GTM-XXXXXXX` | Lumark/cliente | Tracking e Tag Assistant desativados |
-| `googleReviewsUrl` | `[PREENCHER]` | Cliente (copiar do perfil Google) | Botão “Ver todas as avaliações” oculto na Home e nas 5 LPs |
-| Embed/link oficial do Maps + coordenadas | provisórios por endereço | Cliente | Mapa e Schema sem o pino oficial |
-| Domínio/DNS/hospedagem | assume `assadodontologia.com.br` | Cliente | Canonical, sitemap, robots e OG dependem do domínio |
-| Telefone do perfil Google | Schema usa o comercial | Cliente | `telephone` do JSON-LD pode divergir do perfil |
-| Copy das 5 LPs | rascunho aprovado? | Lumark | Texto final das LPs |
-| 4 avaliações do Google | reais, sem edição | Cliente/Lumark | Uma cita “Dra. Alessandra, endocrinopediatra”; confirmar se pode ficar |
+| DNS/ponteiro do domínio | `assadodontologia.com.br` confirmado, ainda não apontado | Lumark | Canonical, sitemap, robots e OG só respondem no domínio final |
 | Fachada e estacionamento | não enviadas | Cliente | Hero segue com recepção; slot do estacionamento vazio |
+| 4 avaliações do Google | reais, sem edição | Cliente/Lumark | Uma cita “Dra. Alessandra, endocrinopediatra”; confirmar se pode ficar |
+| Contagem de avaliações | 219 no site; conferir no perfil antes do go-live | Cliente | Hero, Home e Schema usam o mesmo número |
+| Bios com formação (`bioExtra`) | opcional | Cliente | Não bloqueia |
 
 **Pronto quando:** nenhum `[PREENCHER]` no `dist`, e-mail/CNPJ publicados e Política legível nos tokens do site.
 **Commit:** `feat: cnpj, email e revisao da politica de privacidade`
@@ -773,7 +775,7 @@ PageSpeed Mobile ≥ 90, LCP < 2,5 s, CLS < 0,1, INP < 200 ms. Todas as `<img>` 
 ### Decisões pendentes
 
 1. Mensagem dos cards da Home: implementadas as mensagens por rota da matriz + eventos `click_whatsapp_*` da rota. Confirmar com a Lumark/Tintim.
-2. Copy das LPs: rascunho redigido a partir do briefing e já compilando; falta aprovação da Lumark antes do go-live.
+2. ~~Copy das LPs: rascunho redigido a partir do briefing e já compilando; falta aprovação da Lumark antes do go-live.~~ → **aprovada pelo cliente em 11 dez** (até o momento).
 3. Fotos: `src/assets/equipe/` padronizado (já feito). Antes da Fase 7 faltavam `rodrigo-assad`, a fachada e a foto do estacionamento; o cliente enviou mais uma foto de médico em 10 dez (confirmar qual) e um drive com imagens (T7.6).
 4. ~~Endereço em faixa `542-618`~~ → **resolvido**: `R. Alferes Ângelo Sampaio, 555 — Água Verde, Curitiba/PR — 80250-120` (confirmado pelo cliente em 10 dez).
 5. ~~Manter o aviso “Os resultados variam…” no rodapé~~ → **decidido: remover** (o briefing não o exige). Ver T6.5.

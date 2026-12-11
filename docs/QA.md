@@ -42,7 +42,7 @@ Checklist de aceite pré-go-live espelhando a seção 09 do Briefing Técnico v1
 - **QA axe-core 4.14 (Chromium, 11 dez):** 8 rotas × 390/1440 px com **0 violações** WCAG 2.0/2.1/2.2 A/AA. Sem overflow horizontal em 360/390/768/1440 (`documentElement.scrollWidth` = viewport em todas as rotas).
 - Tabelas da Política: no mobile viram cartões (2 colunas exibem rótulo/valor; 3+ colunas repetem o cabeçalho em cada célula via `data-label`), com o `thead` mantido para leitores de tela.
 - Corrigido no QA: `#reviews-track` (carrossel de avaliações) recebeu `tabindex="0"` + `role="region"` com nome acessível, eliminando a violação `scrollable-region-focusable` na Home.
-- Pendente de insumo do cliente: fachada e estacionamento; coordenadas e link/embed oficial do Maps + `googleReviewsUrl`; GTM ID; aprovação da copy das LPs.
+- Pendente de insumo do cliente: fachada e estacionamento; GTM ID. _(Link/embed do Maps, coordenadas, `googleReviewsUrl` e copy das LPs resolvidos em 11 dez.)_
 
 ## QA automatizado — 6 de dezembro de 2026
 
@@ -117,7 +117,7 @@ Executado sobre `npm run preview` com Chromium 156 via DevTools Protocol, axe-co
 
 - Endereço (`R. Alferes Ângelo Sampaio, 555 — Água Verde — 80250-120`) e horário (seg a sex, 8h às 18h) mantidos.
 - Aplicados: EPAO-PR 1842, RT, 4 CROs, 2 telefones, 5 banners, 4 avaliações reais e a nova foto do Dr. Fábio Furquim.
-- Pendente de insumo do cliente: drive de imagens, fachada e estacionamento; CNPJ, e-mail/DPO; coordenadas e link/embed oficial do Maps + `googleReviewsUrl`; GTM ID; aprovação da copy das LPs.
+- Pendente de insumo do cliente: drive de imagens, fachada e estacionamento; GTM ID. _(CNPJ, e-mail/DPO, link do Maps, coordenadas, telefones e copy das LPs resolvidos em 11 dez — Fases 8 e T8.9.)_
 
 ## Auditoria da versão final — 11 de dezembro de 2026
 
@@ -125,8 +125,9 @@ Executado sobre `npm run preview` com Chromium 156 via DevTools Protocol, axe-co
 
 - **0 placeholders** no `dist` (`[PREENCHER]`, `[LATITUDE]`, `GTM-XXXXXXX`, `5541000000000`), exceto os campos funcionais de `src/data/clinic.ts` que ainda aguardam o cliente.
 - 1 `<h1>` por rota, canonical e Open Graph em todas as 8 páginas; títulos entre 49 e 66 caracteres; descriptions entre 45 e 158.
-- `[PREENCHER]` restantes em `src`: `googleReviewsUrl`, `geo.latitude`/`geo.longitude` e `gtmId` (todos ignorados com segurança pelo build).
+- `[PREENCHER]` restantes em `src`: apenas `gtmId` (`GTM-XXXXXXX`, ignorado com segurança pelo build). `geo` e `googleReviewsUrl` foram preenchidos em 11 dez.
 - 0 imagens sem `alt`, 0 links internos quebrados, 62 links de WhatsApp no número oficial, 4 avaliações reais no build.
+- `googleReviewsUrl` habilitou os botões “Ver todas as avaliações no Google” na Home e nas 5 LPs.
 - `npm run build`: 8 páginas.
 - axe-core 4.14: 0 violações nas 8 rotas em 390 e 1440 px.
 - Tabelas da Política: cartões no mobile; `#reviews-track` focável por teclado.
@@ -136,11 +137,8 @@ Executado sobre `npm run preview` com Chromium 156 via DevTools Protocol, axe-co
 | Item | Onde | Impacto hoje |
 |---|---|---|
 | ID do container GTM | `clinic.ts` | Nenhuma tag de terceiros é carregada; QA de tracking/Tag Assistant bloqueado |
-| `googleReviewsUrl` | `clinic.ts` | Botões “Ver todas as avaliações no Google” (Home e LPs) não são renderizados |
-| Embed/link oficial do Maps + coordenadas | `clinic.ts` | Embed provisório por endereço (já centraliza o pino); `geo` omitido do JSON-LD |
-| Domínio/DNS/hospedagem | `astro.config.mjs` e `robots.txt` | Canonical, sitemap, robots e texto do OG assumem `assadodontologia.com.br` |
-| Telefone do perfil Google | `clinic.ts` (`phone`) | Schema usa o comercial; confirmar se é o número do perfil |
-| Copy das 5 LPs | `lps.ts` | Texto em rascunho; falta aprovação da Lumark |
+| DNS/ponteiro do domínio | Lumark | Domínio `assadodontologia.com.br` confirmado, mas ainda não aponta para o preview |
+| Contagem de avaliações | `clinic.ts` | 219 no site; conferir no perfil antes do go-live |
 | Avaliações reais | `reviews.ts` | A de Gerllany Sousa cita “Dra. Alessandra, endocrinopediatra” e “atendimento médico”; confirmar se permanece |
 | Bios com formação | `equipe.ts` (`bioExtra`) | Opcional; não bloqueia |
 
@@ -224,10 +222,10 @@ A Política de Privacidade agora cobre:
 
 ## Insumos pendentes da Lumark / cliente
 
-- [ ] ID do container GTM (`GTM-XXXXXXXX`).
+- [ ] ID do container GTM (`GTM-XXXXXXXX`) — pendente (Lumark/cliente).
 - [x] Endereço e CEP: `R. Alferes Ângelo Sampaio, 555 — Água Verde, Curitiba/PR — 80250-120` (aplicado).
-- [ ] Coordenadas (`latitude`/`longitude`) e link/embed oficial do perfil no Google Maps + `googleReviewsUrl` (embed provisório por busca em uso).
-- [x] Nota do Google atualizada para **4,9 / 219** (Hero, Avaliações, LPs e Schema). Reconferir no perfil antes do go-live (o card chegou a mostrar 215).
+- [x] Coordenadas `-25.4484541, -49.2803211` (extraídas do link oficial), `mapsUrl`/`googleReviewsUrl` com o link de compartilhamento e embed por endereço + nome do perfil (T8.9).
+- [x] Nota do Google mantida em **4,9 / 219** (Hero, Avaliações, LPs e Schema). Reconferir a contagem no perfil antes do go-live.
 - [x] Horários: `Segunda a sexta, das 8h às 18h` aplicado em `clinic.ts`, `HomeContact`, `Footer` e `schema.ts` (confirmar pausa de almoço e sábado).
 - [x] Registro da clínica: `EPAO-PR 1842` aplicado (T7.1).
 - [x] Responsável técnico: Dr. Rodrigo Assad, `CRO-PR 20353` aplicado (T7.1).
@@ -241,7 +239,7 @@ A Política de Privacidade agora cobre:
 - [ ] Foto da fachada.
 - [ ] Foto do estacionamento.
 - [x] 4 avaliações reais do Google aplicadas na Home (T7.4).
-- [ ] Aprovação da copy final das 5 LPs.
+- [x] Aprovação da copy das 5 LPs (cliente, 11 dez).
 
 ## Comandos de auditoria usados
 
@@ -263,7 +261,7 @@ CHROME_PATH=/usr/bin/chromium npx lighthouse@12 http://localhost:4322/ \
 1. ~~Preencher CNPJ, e-mail e encarregado de dados (DPO) na Política de Privacidade.~~ **Feito (Fase 8).** Se o cliente indicar um encarregado nominal, atualizar a linha do DPO.
 2. Receber o drive de imagens da clínica e adicionar fachada e estacionamento; rodar `npm run og` com a fachada.
 3. Inserir GTM ID e validar os eventos no Tag Assistant.
-4. Trocar `googleReviewsUrl` e o embed do Maps pelo link/oficial do perfil + coordenadas.
+4. ~~Trocar `googleReviewsUrl` e o embed do Maps pelo link/oficial do perfil + coordenadas.~~ **Feito (T8.9):** link oficial, coordenadas e `geo` no JSON-LD.
 5. Testar os deep-links do WhatsApp em iOS, Android e desktop (incluindo acentuação).
 6. Rodar PageSpeed/Lighthouse e checagem de overflow (360/390/768/1440) no preview publicado.
 7. Validar JSON-LD no Rich Results Test e o preview Open Graph no WhatsApp.

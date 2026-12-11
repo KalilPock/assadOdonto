@@ -22,8 +22,8 @@ export const CLINIC = {
   city: 'Curitiba',
   state: 'PR',
   geo: {
-    latitude: '[LATITUDE]',
-    longitude: '[LONGITUDE]',
+    latitude: '-25.4484541',
+    longitude: '-49.2803211',
   },
   hours: 'Segunda a sexta, das 8h às 18h',
   epao: 'EPAO-PR 1842',
@@ -37,9 +37,8 @@ export const CLINIC = {
     displayValue: '4,9',
     count: '219',
   },
-  mapsUrl:
-    'https://www.google.com/maps/search/?api=1&query=R.+Alferes+%C3%82ngelo+Sampaio%2C+555+-+%C3%81gua+Verde%2C+Curitiba+-+PR%2C+80250-120',
+  mapsUrl: 'https://maps.app.goo.gl/SHAexg1CNjy3QAmQA',
   mapsEmbedUrl:
-    'https://www.google.com/maps?q=R.+Alferes+%C3%82ngelo+Sampaio,+555+-+%C3%81gua+Verde,+Curitiba+-+PR,+80250-120&z=17&hl=pt-BR&output=embed',
-  googleReviewsUrl: '[PREENCHER]',
+    'https://www.google.com/maps?q=Assad+Odontologia+e+Sa%C3%BAde,+R.+Alferes+%C3%82ngelo+Sampaio,+555+-+%C3%81gua+Verde,+Curitiba+-+PR,+80250-120&z=17&hl=pt-BR&output=embed&iwloc=near',
+  googleReviewsUrl: 'https://maps.app.goo.gl/SHAexg1CNjy3QAmQA',
 } as const;
